@@ -18,7 +18,7 @@ export function DoomMaskMesh({
   metal = '#c5ccd1',
   glowOpacity = 0.08,
 }: DoomMaskMeshProps) {
-  const sourceGeometry = useLoader(STLLoader, '/models/doom-mask-full.stl') as BufferGeometry;
+  const sourceGeometry = useLoader(STLLoader, '/models/doom-mask.stl') as BufferGeometry;
 
   const normalized = useMemo(() => {
     const geometry = sourceGeometry.clone();
