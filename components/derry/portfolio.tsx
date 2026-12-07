@@ -6,7 +6,6 @@ import {fadeInUpSmall,VIEWPORT_ONCE} from '@/animations/scroll-animations';
 import {portfolio,worlds,type Chapter} from './data';
 import {SceneLayer} from './scene-layer';
 import {AboutMe} from './about-me';
-import aboutStyles from './about-me.module.css';
 import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
 import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './collapse';
@@ -44,8 +43,8 @@ export default function Portfolio(){
     const headings=Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
     if(!('IntersectionObserver' in window))return;
     const io=new IntersectionObserver(entries=>{if(skipMark.current)return;for(const e of entries){if(!e.isIntersecting)continue;const i=Number((e.target as HTMLElement).dataset.chapter);if(Number.isInteger(i)&&i>=0&&i<4){mark(i);setCurrent(worlds[i].id)}}},{rootMargin:'-10% 0px -40% 0px',threshold:0});
-    headings.forEach(h=>io.observe(h));const hero=document.getElementById('home');const about=document.getElementById('about-heading');const aboutIO=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting&&!skipMark.current)setCurrent('about')},{rootMargin:'-10% 0px -40% 0px',threshold:0});if(about)aboutIO.observe(about);const homeIO=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)setCurrent('home')},{threshold:.45});if(hero)homeIO.observe(hero);
-    return()=>{io.disconnect();homeIO.disconnect();aboutIO.disconnect()};
+    headings.forEach(h=>io.observe(h));const hero=document.getElementById('home');const homeIO=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)setCurrent('home')},{threshold:.45});if(hero)homeIO.observe(hero);
+    return()=>{io.disconnect();homeIO.disconnect()};
   },[]);
   useEffect(()=>{if(image){lightboxClose.current?.focus();}const e=(ev:KeyboardEvent)=>{if(ev.key==='Escape'){setImage(null);lastFocused.current?.focus()}};if(image)window.addEventListener('keydown',e);return()=>window.removeEventListener('keydown',e)},[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
@@ -54,10 +53,7 @@ export default function Portfolio(){
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const pct=visited.length*25;
-  return <><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/><header className="site-header" inert={showCollapse||image?true:undefined}><a href="#home" className="brand" onClick={e=>{e.preventDefault();go('home')}}><span className="brand-monogram">D.</span><span style={{color:'#e8b44c'}}>Derry Parmanto<small>Millennia World School</small></span></a>
-    <nav className={`main-nav ${aboutStyles.nav}`} aria-label="Navigasi utama"><a className={current==='home'?'current':''} aria-current={current==='home'?'location':undefined} href="#home" onClick={e=>{e.preventDefault();go('home')}}>Home</a><a className={current==='about'?'current':''} aria-current={current==='about'?'location':undefined} href="#about" onClick={e=>{e.preventDefault();go('about')}}>About Me</a>{worlds.map((w,i)=><a key={w.id} href={`#${w.id}`} className={current===w.id?'current':''} aria-current={current===w.id?'location':undefined} onClick={e=>{e.preventDefault();go(w.id,i)}}>{portfolio.chapters[i].n}</a>)}</nav>
-    <div className="progress-mini" role="progressbar" aria-label="Realitas dikunjungi" aria-valuenow={visited.length} aria-valuemin={0} aria-valuemax={4}><span>{visited.length}/4 <small>realities</small></span><div><i style={{width:`${pct}%`}}/></div></div>
-  </header>
+  return <><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
   <main id="site-content" inert={showCollapse||image?true:undefined}>
     <section className="hero" id="home" aria-label="Halaman utama">
       <div className="hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
