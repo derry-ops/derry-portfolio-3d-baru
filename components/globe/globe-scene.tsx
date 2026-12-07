@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type FC } from "react";
-import { useFrame, type GroupProps } from "@react-three/fiber";
+import { useFrame, type ThreeElements } from "@react-three/fiber";
 import { Group, MathUtils } from "three";
 import { useNormalizedPointer } from "@/hooks/use-normalized-pointer";
 import { type GlobeSceneProps } from "@/types/globe-types";
@@ -38,7 +38,7 @@ function EnergyRings({ compact }: { compact: boolean }) {
     { rotation: [Math.PI / 2.45, 0.25, 0.22], radius: compact ? 1.34 : 1.56 },
     { rotation: [Math.PI / 2, -0.6, -0.18], radius: compact ? 1.58 : 1.92 },
     { rotation: [Math.PI / 1.7, 0.15, 0.55], radius: compact ? 1.82 : 2.22 },
-  ] as { rotation: GroupProps['rotation']; radius: number }[], [compact]);
+  ] as { rotation: ThreeElements['group']['rotation']; radius: number }[], [compact]);
 
   return (
     <group>
