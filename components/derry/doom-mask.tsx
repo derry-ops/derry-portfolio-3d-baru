@@ -44,9 +44,9 @@ export function DoomMaskMesh({
   }, [sourceGeometry, targetSize]);
 
   return (
-    <group rotation={[-Math.PI / 2, Math.PI, 0]}>
+    <group rotation={[-Math.PI / 2, 0, 0]}>
       <mesh geometry={normalized.geometry} scale={normalized.scale} castShadow receiveShadow>
-        <meshStandardMaterial color={metal} metalness={0.92} roughness={0.24} envMapIntensity={1.15} />
+        <meshStandardMaterial color={metal} metalness={0.55} roughness={0.35} envMapIntensity={1.15} />
       </mesh>
       <mesh geometry={normalized.geometry} scale={normalized.scale * 1.012}>
         <meshBasicMaterial color={accent} transparent opacity={glowOpacity} />
