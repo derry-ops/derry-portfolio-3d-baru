@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, type FC } from "react";
+import { Suspense, useCallback, useEffect, useState, type FC } from "react";
 import { Canvas, type RootState } from "@react-three/fiber";
 import { useReducedMotion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
@@ -14,13 +14,26 @@ import { type ThemedGlobeProps } from "@/types/portfolio-types";
 import { useSceneActive } from "@/hooks/use-scene-active";
 import { GlobeScene } from "./globe-scene";
 import { GlobeScrim } from "./globe-scrim";
-import { WorldPoster } from "@/components/derry/world-poster";
+import { MaskLoading } from "@/components/derry/world-poster";
+
+// The effect runs only once the whole Suspense subtree, including the STL,
+// has committed. The loading bar is not dismissed just because JS loaded.
+function SceneReady({onReady}:{onReady:()=>void}) {
+  useEffect(()=>{onReady()},[onReady]);
+  return null;
+}
+function CanvasUnavailable({onUnavailable}:{onUnavailable:()=>void}) {
+  useEffect(()=>{onUnavailable()},[onUnavailable]);
+  return null;
+}
 
 export const ThemedGlobe: FC<ThemedGlobeProps> = ({ className }) => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
   const isTablet = useMediaQuery({ maxWidth: 1280 });
   const prefersReducedMotion = useReducedMotion();
   const active = useSceneActive();
+  const [loading,setLoading] = useState(true);
+  const finishLoading = useCallback(()=>setLoading(false),[]);
 
   const count = isMobile
     ? INSTANCE_COUNT.mobile
@@ -38,7 +51,7 @@ export const ThemedGlobe: FC<ThemedGlobeProps> = ({ className }) => {
       className={twMerge("pointer-events-none fixed inset-0 z-0", className)}
     >
       <Canvas
-        fallback={<WorldPoster/>}
+        fallback={<CanvasUnavailable onUnavailable={finishLoading}/> }
         dpr={[1, 1.5]}
         camera={{
           position: [0, 0, CAMERA_DISTANCE],
@@ -55,14 +68,18 @@ export const ThemedGlobe: FC<ThemedGlobeProps> = ({ className }) => {
         frameloop={active ? "always" : "never"}
         onCreated={handleCreated}
       >
-        <GlobeScene
-          count={count}
-          paused={Boolean(prefersReducedMotion)}
-          compact={isMobile}
-        />
+        <Suspense fallback={null}>
+          <GlobeScene
+            count={count}
+            paused={Boolean(prefersReducedMotion)}
+            compact={isMobile}
+          />
+          <SceneReady onReady={finishLoading}/>
+        </Suspense>
       </Canvas>
 
       <GlobeScrim />
+      {loading&&<MaskLoading/>}
     </div>
   );
 };

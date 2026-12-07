@@ -9,9 +9,9 @@ import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
 import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './collapse';
 
-// Latveria emblem is the visited-state marker, not an extra navigation action.
-function VisitEmblem(){
-  return <img src="/images/latveria-emblem.webp" alt="Sudah dikunjungi" width={22} height={22} style={{display:'inline-block',width:'clamp(17px, 2vw, 22px)',height:'clamp(17px, 2vw, 22px)',objectFit:'cover',borderRadius:'50%',verticalAlign:'middle',flexShrink:0}}/>;
+// Keep the emblem in place; only its white halo reflects visited progress.
+function VisitEmblem({visited}:{visited:boolean}){
+  return <img src="/images/latveria-emblem.webp" alt={visited?'Sudah dikunjungi':'Belum dikunjungi'} width={22} height={22} style={{display:'inline-block',width:'clamp(17px, 2vw, 22px)',height:'clamp(17px, 2vw, 22px)',objectFit:'cover',borderRadius:'50%',verticalAlign:'middle',flexShrink:0,opacity:visited?1:.74,filter:visited?'drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.55))':'none',transition:'filter .25s ease, opacity .25s ease'}}/>;
 }
 const goldTitle: CSSProperties = {
   backgroundImage:'linear-gradient(100deg, #e8b44c 5%, #f3e6c4 48%, #d6a44b 95%)',
@@ -22,7 +22,7 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
   const w=worlds[index];const [active,setActive]=useState(0);const reduced=useReducedMotion();
   return <section id={w.id} className={`chapter chapter-${index}`} style={{'--accent':w.accent} as CSSProperties} aria-labelledby={`${w.id}-heading`}>
     <motion.div className="chapter-heading" initial={reduced?false:'hidden'} whileInView="visible" viewport={VIEWPORT_ONCE} variants={fadeInUpSmall}>
-      <div className="chapter-label"><span className="index-line"/>{w.tag} {visited&&<span className="visited-mark"><VisitEmblem/></span>}</div>
+      <div className="chapter-label"><span className="index-line"/>{w.tag} <span className="visited-mark"><VisitEmblem visited={visited}/></span></div>
       <h2 id={`${w.id}-heading`} data-chapter={index}>{chapter.n}</h2><p>{w.subtitle}</p>
       <nav className="section-tabs" aria-label={`Bagian ${chapter.n}`}>
         {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>{setActive(k);mark()}}>{b.h}</button>)}
@@ -63,7 +63,7 @@ export default function Portfolio(){
         <p className="hero-lead">Four realities.<br className="desktop-break"/> One story.</p><p className="hero-description">Sosial media, desain, pembelajaran, dan dokumentasi perjalanan di Millennia World School.</p>
         <div className="hero-actions"><button className="primary-button" onClick={()=>go('social',0)}>Jelajahi portofolio <span aria-hidden="true">↗</span></button><a href="#scope" className="outline-button" onClick={e=>{e.preventDefault();go('scope',1)}}>Lihat scope</a></div>
       </motion.div></div><div className="hero-caption" aria-hidden="true"><i/> THE MULTIVERSAL ARCHIVE <span>VOL. 01</span></div>
-      <div className="hero-bottom"><div className="realm-nav" aria-label="Empat realitas">{worlds.map((w,i)=><button key={w.id} onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span className="realm-number">0{i+1}</span><span>{portfolio.chapters[i].n}</span>{visited.includes(i)?<b style={{lineHeight:0}}><VisitEmblem/></b>:<b aria-hidden="true">↗</b>}</button>)}</div><div className="scroll-hint">SCROLL <span>↓</span></div></div>
+      <div className="hero-bottom"><div className="realm-nav" aria-label="Empat realitas">{worlds.map((w,i)=><button key={w.id} onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span className="realm-number">0{i+1}</span><span>{portfolio.chapters[i].n}</span><b style={{lineHeight:0}}><VisitEmblem visited={visited.includes(i)}/></b></button>)}</div><div className="scroll-hint">SCROLL <span>↓</span></div></div>
     </section>
     <div className="chapters">{portfolio.chapters.map((c,i)=><ChapterView key={c.n} chapter={c} index={i} onImage={openImage} visited={visited.includes(i)} mark={()=>mark(i)}/>)}</div>
     <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow">THE FINAL INCURSION</p><h2>Multiversal<br/>Collapse<span>.</span></h2><p>Jelajahi keempat realitas untuk membuka ending portofolio.</p><div className="finale-progress" aria-label={`${visited.length} dari 4 realitas`}><div className="finale-progress-text"><span>{visited.length} dari 4 realitas</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
