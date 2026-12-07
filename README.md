@@ -28,3 +28,11 @@ Buka http://localhost:3000. Untuk mengecek produksi: `npm run build`, lalu `npm 
 - `public/audio/backsound.mp3`: file backsound yang disediakan pengguna; loop native dengan percobaan autoplay + klik pertama, tombol pause/resume.
 - File desain/video dari folder Windows belum disalin. Tambahkan file terpilih ke `public/media/` atau storage yang memiliki izin; gunakan URL/relative path, jangan path C:\\ atau D:\\. File besar sebaiknya memakai layanan video atau storage. `imgs` data lama berisi ID Drive, `photos` dan `badges` berisi URL.
 - Akses dan hak publikasi media sekolah, logo, foto, dan audio perlu diperiksa sebelum deploy. Repository private tidak otomatis membuat situs Vercel private. Robots metadata noindex tidak melindungi akses; jika konten privat, gunakan pembatasan akses nyata. Tidak ada data akun atau kredensial yang diperlukan untuk versi ini.
+
+
+## V21 theme update
+
+- Hero globe replaced with a loaded STL Doctor Doom mask from `public/models/doom-mask.stl`.
+- Background uses `public/images/doom-bg.webp`.
+- Multiversal Collapse scene now uses four Doom masks instead of abstract spheres.
+- If Vercel shows stale visuals, redeploy after confirming the new `public/models` and `public/images` assets exist in GitHub.

@@ -7,8 +7,12 @@ export function useWebGL(){
   const [supported,setSupported]=useState(false);
   useEffect(()=>{
     const id=window.setTimeout(()=>{try{
-      const c=document.createElement('canvas'); const gl=c.getContext('webgl2');
-      if(gl){gl.getExtension('WEBGL_lose_context')?.loseContext();setSupported(true);}
+      const c=document.createElement('canvas');
+      const gl=c.getContext('webgl2')||c.getContext('webgl');
+      if(gl){
+        gl.getExtension?.('WEBGL_lose_context')?.loseContext?.();
+        setSupported(true);
+      }
     }catch{/* poster remains */}},200);
     return ()=>window.clearTimeout(id);
   },[]);
