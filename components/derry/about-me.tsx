@@ -67,6 +67,7 @@ export function AboutMe(){
           <button type="button" className={styles.portraitFrame} onClick={()=>setMasked(v=>!v)} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
             <span className={styles.portraitArt} aria-hidden="true">
               <img className={styles.portrait} src="/images/doom-profile-v30.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
+              <span className={`${styles.maskLining} ${!masked?styles.liningHidden:''}`}/>
               <img className={`${styles.maskOverlay} ${!masked?styles.maskHidden:''}`} src="/images/doom-mask-v30.webp" width={234} height={281} alt="" loading="eager" decoding="async" draggable={false}/>
             </span>
             <span className={styles.revealLabel}>{masked?'Click to reveal':'Click to mask'} <span aria-hidden="true">↗</span></span>

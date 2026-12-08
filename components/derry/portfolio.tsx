@@ -6,6 +6,7 @@ import {fadeInUpSmall,VIEWPORT_ONCE} from '@/animations/scroll-animations';
 import {portfolio,worlds,type Chapter} from './data';
 import {SceneLayer} from './scene-layer';
 import {AboutMe} from './about-me';
+import profileStyles from './about-me.module.css';
 import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
 import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './collapse';
@@ -44,7 +45,10 @@ export default function Portfolio(){
     if(!('IntersectionObserver' in window))return;
     const io=new IntersectionObserver(entries=>{if(skipMark.current)return;for(const e of entries){if(!e.isIntersecting)continue;const i=Number((e.target as HTMLElement).dataset.chapter);if(Number.isInteger(i)&&i>=0&&i<4){mark(i);setCurrent(worlds[i].id)}}},{rootMargin:'-10% 0px -40% 0px',threshold:0});
     headings.forEach(h=>io.observe(h));const hero=document.getElementById('home');const homeIO=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)setCurrent('home')},{threshold:.45});if(hero)homeIO.observe(hero);
-    return()=>{io.disconnect();homeIO.disconnect()};
+    const about=document.getElementById('about-heading');
+    const aboutIO=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!skipMark.current)setCurrent('about')},{rootMargin:'-10% 0px -40% 0px',threshold:0});
+    if(about)aboutIO.observe(about);
+    return()=>{io.disconnect();homeIO.disconnect();aboutIO.disconnect()};
   },[]);
   useEffect(()=>{if(image){lightboxClose.current?.focus();}const e=(ev:KeyboardEvent)=>{if(ev.key==='Escape'){setImage(null);lastFocused.current?.focus()}};if(image)window.addEventListener('keydown',e);return()=>window.removeEventListener('keydown',e)},[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
@@ -54,6 +58,14 @@ export default function Portfolio(){
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const pct=visited.length*25;
   return <><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
+  <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
+    <nav className={profileStyles.centerNav} aria-label="Navigasi utama">
+      <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>
+      <a href="#about" aria-current={current==='about'?'location':undefined} onClick={e=>{e.preventDefault();go('about')}}>About Me</a>
+      {worlds.map((w,i)=><a key={w.id} href={`#${w.id}`} aria-current={current===w.id?'location':undefined} onClick={e=>{e.preventDefault();go(w.id,i)}}>{portfolio.chapters[i].n}</a>)}
+    </nav>
+    <div className={profileStyles.centerProgress} role="progressbar" aria-label="Realitas dikunjungi" aria-valuemin={0} aria-valuemax={4} aria-valuenow={visited.length}><i style={{width:`${pct}%`}}/></div>
+  </header>
   <main id="site-content" inert={showCollapse||image?true:undefined}>
     <section className="hero" id="home" aria-label="Halaman utama">
       <div className="hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
