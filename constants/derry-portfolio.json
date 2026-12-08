@@ -189,20 +189,24 @@
           "imgs": [],
           "stats": [
             [
-              "1,500",
-              "Total penayangan"
+              "2,739",
+              "Penayangan"
             ],
             [
-              "16.700+",
-              "Impression (thumbnail ditampilkan)"
+              "23,723",
+              "Tayangan thumbnail"
             ],
             [
-              "15.3",
-              "Jam watch time"
+              "5.09%",
+              "Rasio klik-tayang thumbnail"
             ],
             [
-              "521",
-              "Subscriber"
+              "43.4",
+              "Jam waktu tonton"
+            ],
+            [
+              "+8",
+              "Subscriber baru"
             ]
           ],
           "links": [
@@ -214,7 +218,30 @@
           "embed": {
             "src": "https://www.youtube.com/embed/videoseries?list=UUSgRKUJq-sklG1an_FjHdCQ",
             "w": 1000
-          }
+          },
+          "p": "Data YouTube Studio, 1 Juli–6 Desember 2026",
+          "items": [
+            [
+              "Open House 2026 – Magnifica Humanitas and a Better World",
+              "233 views"
+            ],
+            [
+              "Quality Time with Parents – Growing Together",
+              "209 views"
+            ],
+            [
+              "Family Day | Millennia World School",
+              "209 views"
+            ],
+            [
+              "Millennia World School – MakerSpace!",
+              "103 views"
+            ],
+            [
+              "Recap of Millennia Cultural Week",
+              "74 views"
+            ]
+          ]
         },
         {
           "h": "TikTok",
@@ -259,24 +286,36 @@
           "imgs": [],
           "stats": [
             [
-              "11.700+",
-              "Pelanggan melihat bisnis di Google"
+              "15,161",
+              "Orang melihat profil bisnis"
             ],
             [
-              "5,4k+",
-              "Meminta rute (Google Maps)"
+              "7,620",
+              "Interaksi profil"
             ],
             [
-              "60+",
-              "Menelepon"
+              "7K+",
+              "Permintaan rute"
             ],
             [
-              "5.7K",
-              "Interaksi profil bisnis"
+              "220",
+              "Klik situs web"
             ],
             [
-              "171+",
-              "Klik situs"
+              "108",
+              "Klik chat"
+            ],
+            [
+              "85",
+              "Panggilan telepon"
+            ],
+            [
+              "66%",
+              "Dilihat via Google Maps (seluler)"
+            ],
+            [
+              "23%",
+              "Dilihat via Google Penelusuran (seluler)"
             ]
           ],
           "links": [
@@ -288,7 +327,8 @@
           "embed": {
             "src": "https://maps.google.com/maps?q=-6.2998397,106.7320369(Millennia+World+School)&z=16&output=embed",
             "w": 1000
-          }
+          },
+          "p": "Google Business Profile, Juli–Desember 2026"
         },
         {
           "h": "Data Master Semester 1",

@@ -1,0 +1,3 @@
+PATCH V36 - Data YouTube dan Google Business Profile (Juli-Desember 2026)
+Hanya 1 file: constants/derry-portfolio.json. Pasang setelah V35 (file ini sudah memuat semua perubahan V34 dan V35).
+Upload folder constants ke GitHub (Add file > Upload files), commit, cek Vercel.
