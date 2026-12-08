@@ -82,14 +82,38 @@
           "p": "46 reel (40 Story Time, 6 Studio Hour), data 24 Juli–29 November 2026. Story Time menyumbang 88% dari seluruh views.",
           "ph": 0,
           "imgs": [
-            ["Studio Hour — Integral Education","1hv3o4HdQ3hEMlj8ZvRNFebfzkQuOhvid"],
-            ["Studio Hour — Growth Mindset","1_1XSd5evMeSOTXuOldGfE4hgtGcgq6vk"],
-            ["Studio Hour — Digital Citizenship","1ILyn0AlfLJLtAe-O1_w_iGKB_8KIemex"],
-            ["Studio Hour — Rhythm in Kindergarten","1zKtbMw5nixR_TKrfeichRNuIi8CklneI"],
-            ["Studio Hour — Millennia Cultural Week","1vMauU-pYcb6B5xOm7EQGDQosNxZ4KO9v"],
-            ["Studio Hour — Inclusive School","1EPmmewZrs2q0vpadXnsc3mKVr0ZuUr8a"],
-            ["Studio Hour — Nurturing Kindness in Our School","12nKofZJACu5rPDprx7i7sHcTsPHT9AiR"],
-            ["Studio Hour — Small Actions, Big Impact","1eqMJfoHBbkQeWZNjKl-NUxKGm4O1JPPp"]
+            [
+              "Studio Hour — Integral Education",
+              "1hv3o4HdQ3hEMlj8ZvRNFebfzkQuOhvid"
+            ],
+            [
+              "Studio Hour — Growth Mindset",
+              "1_1XSd5evMeSOTXuOldGfE4hgtGcgq6vk"
+            ],
+            [
+              "Studio Hour — Digital Citizenship",
+              "1ILyn0AlfLJLtAe-O1_w_iGKB_8KIemex"
+            ],
+            [
+              "Studio Hour — Rhythm in Kindergarten",
+              "1zKtbMw5nixR_TKrfeichRNuIi8CklneI"
+            ],
+            [
+              "Studio Hour — Millennia Cultural Week",
+              "1vMauU-pYcb6B5xOm7EQGDQosNxZ4KO9v"
+            ],
+            [
+              "Studio Hour — Inclusive School",
+              "1EPmmewZrs2q0vpadXnsc3mKVr0ZuUr8a"
+            ],
+            [
+              "Studio Hour — Nurturing Kindness in Our School",
+              "12nKofZJACu5rPDprx7i7sHcTsPHT9AiR"
+            ],
+            [
+              "Studio Hour — Small Actions, Big Impact",
+              "1eqMJfoHBbkQeWZNjKl-NUxKGm4O1JPPp"
+            ]
           ],
           "stats": [
             [
@@ -424,8 +448,6 @@
         {
           "h": "Canva Trainer",
           "p": "Pelatihan Canva dirancang ulang agar lebih tepat untuk kebutuhan praktis guru dan staf, dengan judul \"Building Essential Canva Skills for Classroom and Daily Use.\"",
-          "ph": 3,
-          "imgs": [],
           "links": [
             [
               "Grading Canva 1.0",
@@ -451,6 +473,12 @@
               "Grading Canva Skills 6.0",
               "https://docs.google.com/spreadsheets/d/13b1JvJIKBIS-5vxAt0IX_3QUqrwxBje9eAQN01uxYH4/edit"
             ]
+          ],
+          "photos": [
+            "/media/canva-trainer/canva-trainer-01.webp",
+            "/media/canva-trainer/canva-trainer-02.webp",
+            "/media/canva-trainer/canva-trainer-03.webp",
+            "/media/canva-trainer/canva-trainer-04.webp"
           ]
         },
         {
@@ -496,20 +524,180 @@
             "overview": "/media/trello/porto-kebutuhan-2026.webp",
             "projects": [
               {
-                "number": 39,
-                "title": "Script video for School Community",
-                "status": "Work In Progress",
-                "date": "2026-08-05",
-                "dateLabel": "Aktivitas terakhir",
-                "fallback": "Tanpa lampiran pada ekspor"
+                "number": 195,
+                "title": "Keychains 2026",
+                "status": "Approved",
+                "date": "2026-11-30",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-195.webp",
+                  "alt": "Pratinjau Keychains 2026"
+                }
               },
               {
-                "number": 99,
-                "title": "Student Pickup Card Holder mockup",
-                "status": "Backlog/To DO",
-                "date": "2026-07-31",
-                "dateLabel": "Aktivitas terakhir",
-                "fallback": "Pratinjau belum tersedia"
+                "number": 171,
+                "title": "Magnifica Humanitas_carousel",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-171.webp",
+                  "alt": "Pratinjau Magnifica Humanitas_carousel"
+                }
+              },
+              {
+                "number": 170,
+                "title": "Open House Digital",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-170.webp",
+                  "alt": "Pratinjau Open House Digital"
+                }
+              },
+              {
+                "number": 166,
+                "title": "Open House",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-166.webp",
+                  "alt": "Pratinjau Open House"
+                }
+              },
+              {
+                "number": 162,
+                "title": "Compassion In Action",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-162.webp",
+                  "alt": "Pratinjau Compassion In Action"
+                }
+              },
+              {
+                "number": 157,
+                "title": "Comppasion",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-157.webp",
+                  "alt": "Pratinjau Comppasion"
+                }
+              },
+              {
+                "number": 137,
+                "title": "Story Templates- kick off.png",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-137.webp",
+                  "alt": "Pratinjau Story Templates- kick off.png"
+                }
+              },
+              {
+                "number": 135,
+                "title": "Back to School",
+                "status": "DONE",
+                "date": "2026-11-16",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-135.webp",
+                  "alt": "Pratinjau Back to School"
+                }
+              },
+              {
+                "number": 189,
+                "title": "Presentasi PBL 201",
+                "status": "Approved",
+                "date": "2026-11-13",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-189.webp",
+                  "alt": "Pratinjau Presentasi PBL 201"
+                }
+              },
+              {
+                "number": 185,
+                "title": "Video Reels-TikTok",
+                "status": "Approved",
+                "date": "2026-11-11",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-185.webp",
+                  "alt": "Pratinjau Video Reels-TikTok"
+                }
+              },
+              {
+                "number": 184,
+                "title": "Stiker Parkir Prioritas",
+                "status": "Approved",
+                "date": "2026-11-11",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-184.webp",
+                  "alt": "Template stiker parkir tanpa data kendaraan"
+                }
+              },
+              {
+                "number": 177,
+                "title": "Signage MWS Front - Design Mockup",
+                "status": "Work for Approval",
+                "date": "2026-10-28",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-177.webp",
+                  "alt": "Pratinjau Signage MWS Front - Design Mockup"
+                }
+              },
+              {
+                "number": 168,
+                "title": "Gate Renew",
+                "status": "Approved",
+                "date": "2026-09-17",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/card-168.webp",
+                  "alt": "Pratinjau Gate Renew"
+                }
+              },
+              {
+                "number": 143,
+                "title": "School Culture HandPrint_Carousel Content.pdf",
+                "status": "DONE",
+                "date": "2026-08-03",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-143.webp",
+                  "alt": "Pratinjau School Culture HandPrint_Carousel Content.pdf"
+                }
+              },
+              {
+                "number": 136,
+                "title": "gapura",
+                "status": "DONE",
+                "date": "2026-08-03",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-136.webp",
+                  "alt": "Pratinjau gapura"
+                }
+              },
+              {
+                "number": 134,
+                "title": "Kick-Off Week 2026",
+                "status": "DONE",
+                "date": "2026-08-03",
+                "dateLabel": "Selesai",
+                "thumbnail": {
+                  "src": "/media/trello/card-134.webp",
+                  "alt": "Pratinjau Kick-Off Week 2026"
+                }
               },
               {
                 "number": 145,
@@ -519,16 +707,19 @@
                 "dateLabel": "Dibuat",
                 "thumbnail": {
                   "src": "/media/trello/inside-our-makerspace.webp",
-                  "alt": "Sampul carousel Inside Our Makerspace"
+                  "alt": "Pratinjau Instagram Content Plan (New)"
                 }
               },
               {
-                "number": 88,
-                "title": "Content planner - Instagram",
+                "number": 133,
+                "title": "Gate & Giant Banner",
                 "status": "DONE",
                 "date": "2026-07-27",
                 "dateLabel": "Selesai",
-                "fallback": "Pratinjau belum tersedia"
+                "thumbnail": {
+                  "src": "/media/trello/card-133.webp",
+                  "alt": "Pratinjau Gate & Giant Banner"
+                }
               },
               {
                 "number": 61,
@@ -536,7 +727,10 @@
                 "status": "Approved",
                 "date": "2026-07-17",
                 "dateLabel": "Aktivitas terakhir",
-                "fallback": "Pratinjau belum tersedia"
+                "thumbnail": {
+                  "src": "/media/trello/card-61.webp",
+                  "alt": "Pratinjau School Corridor Poster MWS dari tangkapan layar board Trello"
+                }
               }
             ]
           },
@@ -552,10 +746,22 @@
           "p": "Mockup desain dibuat untuk agenda, ID card, pin, tumbler, plakat, kaos, wheel of choice, dan beberapa item lain.",
           "ph": 4,
           "imgs": [
-            ["Denah drop-off sekolah","1ryjFg_t69cNCa_Gv3GzvBmBnRDfxMJsa"],
-            ["Stiker parkir","19FrSPhffQv2uMi_TbJbfmgxmeInoBRoE"],
-            ["Desain signage sekolah","1i49rrvZrCu5ZX_dSk0jfu5gB89-1wZ_2"],
-            ["Mockup merchandise Millennia","1dG1aEBDBATRBW8ciOxYUPqVho9sM-gVN"]
+            [
+              "Denah drop-off sekolah",
+              "1ryjFg_t69cNCa_Gv3GzvBmBnRDfxMJsa"
+            ],
+            [
+              "Stiker parkir",
+              "19FrSPhffQv2uMi_TbJbfmgxmeInoBRoE"
+            ],
+            [
+              "Desain signage sekolah",
+              "1i49rrvZrCu5ZX_dSk0jfu5gB89-1wZ_2"
+            ],
+            [
+              "Mockup merchandise Millennia",
+              "1dG1aEBDBATRBW8ciOxYUPqVho9sM-gVN"
+            ]
           ],
           "links": [
             [
@@ -573,12 +779,24 @@
           "p": "Pengembangan profesional dan capaian saya selama semester ini.",
           "ph": 1,
           "imgs": [
-            ["Pelatihan pilot drone — praktik lapangan","1WNXfFjQMfzXPDK7XVRrf5j0Cd4BSix5j"],
-            ["Pelatihan pilot drone — dokumentasi penyerahan sertifikat","1V4QQq-go4Zjz8eyTVbjwN7pFuR0hI1Yu"],
-            ["Sertifikat apresiasi — Millennia World School","1Z5l4TsAd7dudUKKInW281ky-HG3ghgwb"]
+            [
+              "Pelatihan pilot drone — praktik lapangan",
+              "1WNXfFjQMfzXPDK7XVRrf5j0Cd4BSix5j"
+            ],
+            [
+              "Pelatihan pilot drone — dokumentasi penyerahan sertifikat",
+              "1V4QQq-go4Zjz8eyTVbjwN7pFuR0hI1Yu"
+            ],
+            [
+              "Sertifikat apresiasi — Millennia World School",
+              "1Z5l4TsAd7dudUKKInW281ky-HG3ghgwb"
+            ]
           ],
           "links": [
-            ["Pilot Drone Certification", "https://drive.google.com/drive/folders/1k28ZfRCmIvcniwtp8FuZ5CtGQTbeWGhn"]
+            [
+              "Pilot Drone Certification",
+              "https://drive.google.com/drive/folders/1k28ZfRCmIvcniwtp8FuZ5CtGQTbeWGhn"
+            ]
           ]
         },
         {
@@ -586,11 +804,20 @@
           "p": "Materi proyek dan kursus semester ini: PBL 201 Workshop, kartu Positive Discipline Parenting Tools, AMANAH Millennia, serta kursus internasional dan naskah video proyek komunitas sekolah.",
           "ph": 0,
           "imgs": [
-            ["Mitigating Workplace Stress — pratinjau materi kursus","10aq3G5GrCX5QB5veLeHssdR2DLPrmZ4rbRfsHFhY0Mk"],
-            ["PBL 201 Workshop — sampul presentasi","170gVNPMXGLst0ZGWkswNIjBr1DLwFY5D"]
+            [
+              "Mitigating Workplace Stress — pratinjau materi kursus",
+              "10aq3G5GrCX5QB5veLeHssdR2DLPrmZ4rbRfsHFhY0Mk"
+            ],
+            [
+              "PBL 201 Workshop — sampul presentasi",
+              "170gVNPMXGLst0ZGWkswNIjBr1DLwFY5D"
+            ]
           ],
           "links": [
-            ["Mitigating Workplace Stress", "https://drive.google.com/drive/folders/1GYRKKTwaxnJXquiU82zN6L9QONaCNpqt"]
+            [
+              "Mitigating Workplace Stress",
+              "https://drive.google.com/drive/folders/1GYRKKTwaxnJXquiU82zN6L9QONaCNpqt"
+            ]
           ],
           "folders": [
             [
