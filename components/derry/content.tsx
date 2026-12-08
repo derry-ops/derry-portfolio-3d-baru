@@ -38,6 +38,7 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
   const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
   return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
     {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
+    {block.items&&<ul className="work-log" data-scroll-reveal="fade">{block.items.map(([title,status])=><li key={title}><span>{title}</span><small>{status}</small></li>)}</ul>}
     {block.links&&<div className="link-list" data-scroll-reveal="fade">{block.links.map(p=><External key={p[0]} pair={p}/>)}</div>}
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}

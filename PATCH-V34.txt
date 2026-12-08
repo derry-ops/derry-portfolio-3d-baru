@@ -1,0 +1,15 @@
+PATCH V34 - Pembaruan konten Semester 1 (Juli-Desember 2026)
+Hanya 4 file yang berubah. Struktur folder dipertahankan.
+
+PEMASANGAN
+1. Ekstrak ZIP ini.
+2. Di repository GitHub, pilih Add file > Upload files.
+3. Seret folder app, components, dan constants dari hasil ekstrak (subfolder tetap sama).
+4. Commit changes, lalu cek deployment terbaru di Vercel.
+Tidak perlu mengunggah ulang public, audio, gambar, atau package.json. Tidak ada dependency baru.
+
+FILE
+constants/derry-portfolio.json  - periode, folder Scope/Gallery, blok Work Log Trello, link grading Canva, folder Course
+components/derry/data.ts        - tambah field items pada tipe Block
+components/derry/content.tsx    - render daftar items (work log)
+app/globals.css                 - gaya .work-log
