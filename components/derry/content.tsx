@@ -34,6 +34,22 @@ function RemoteEmbed({block}:{block:Block}){
     {open?<><iframe src={embed.src} title={`${block.h} preview`} loading="lazy" allowFullScreen allow="encrypted-media; fullscreen" style={{maxWidth:embed.w??1000}}/><p className="media-note">Jika preview tidak tampil, gunakan tautan resmi di atas.</p></>:<button className="outline-button" onClick={()=>setOpen(true)}>Tampilkan preview {block.h} <span aria-hidden="true">↗</span></button>}
   </div>;
 }
+function DriveThumbnail({id,label,contain,delay,onImage}:{
+  id:string;
+  label:string;
+  contain:boolean;
+  delay:number;
+  onImage:(src:string,alt:string)=>void;
+}){
+  const [unavailable,setUnavailable]=useState(false);
+  const src=`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}`;
+  if(unavailable) return <a className="photo-placeholder" target="_blank" rel="noopener noreferrer" href={`https://drive.google.com/open?id=${encodeURIComponent(id)}`}>
+    <span>{label}</span><small>Buka di Google Drive ↗</small>
+  </a>;
+  return <button type="button" data-scroll-reveal="rise" data-scroll-delay={delay} className="photo" onClick={()=>onImage(`${src}&sz=w1600`,label)}>
+    <img src={`${src}&sz=w800`} alt={label} loading="lazy" referrerPolicy="no-referrer" style={contain?{objectFit:'contain'}:undefined} onError={()=>setUnavailable(true)}/>
+  </button>;
+}
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
   const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
   return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
@@ -45,7 +61,13 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
-    {(images.length>0||placeholders>0)&&<div className="photo-grid">{images.map((id,i)=>{const src=`https://drive.google.com/thumbnail?id=${id}&sz=w1600`;return <button key={id} data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} className="photo" onClick={()=>onImage(src,`Gambar ${i+1}`)}><img src={src} alt={`Gambar ${i+1}`} loading="lazy"/></button>})}{Array.from({length:placeholders},(_,i)=><div className="photo-placeholder" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} key={i}><span>Gambar {images.length+i+1}</span><small>Menunggu aset</small></div>)}</div>}
+    {(images.length>0||placeholders>0)&&<div className="photo-grid">
+      {images.map((item,i)=>{
+        const [label,id]=typeof item==='string'?[`Gambar ${i+1}`,item]:item;
+        return <DriveThumbnail key={id} id={id} label={label} contain={typeof item!=='string'} delay={(i%2)*70} onImage={onImage}/>;
+      })}
+      {Array.from({length:placeholders},(_,i)=><div className="photo-placeholder" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} key={i}><span>Gambar {images.length+i+1}</span><small>Menunggu aset</small></div>)}
+    </div>}
     {block.photos&&<div className="photo-grid">{block.photos.map((src,i)=><button key={src} data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} className="photo" onClick={()=>onImage(src,`Foto ${i+1}`)}><img src={src} alt={`Foto kegiatan ${i+1}`} loading="lazy" referrerPolicy="no-referrer"/></button>)}</div>}
     {block.more&&<div className="link-list" data-scroll-reveal="fade"><External pair={block.more}/></div>}
   </div>;

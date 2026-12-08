@@ -81,7 +81,16 @@
           "h": "Story Time & Studio Hour",
           "p": "46 reel (40 Story Time, 6 Studio Hour), data 24 Juli–29 November 2026. Story Time menyumbang 88% dari seluruh views.",
           "ph": 0,
-          "imgs": [],
+          "imgs": [
+            ["Studio Hour — Integral Education","1hv3o4HdQ3hEMlj8ZvRNFebfzkQuOhvid"],
+            ["Studio Hour — Growth Mindset","1_1XSd5evMeSOTXuOldGfE4hgtGcgq6vk"],
+            ["Studio Hour — Digital Citizenship","1ILyn0AlfLJLtAe-O1_w_iGKB_8KIemex"],
+            ["Studio Hour — Rhythm in Kindergarten","1zKtbMw5nixR_TKrfeichRNuIi8CklneI"],
+            ["Studio Hour — Millennia Cultural Week","1vMauU-pYcb6B5xOm7EQGDQosNxZ4KO9v"],
+            ["Studio Hour — Inclusive School","1EPmmewZrs2q0vpadXnsc3mKVr0ZuUr8a"],
+            ["Studio Hour — Nurturing Kindness in Our School","12nKofZJACu5rPDprx7i7sHcTsPHT9AiR"],
+            ["Studio Hour — Small Actions, Big Impact","1eqMJfoHBbkQeWZNjKl-NUxKGm4O1JPPp"]
+          ],
           "stats": [
             [
               "46",
@@ -614,7 +623,12 @@
           "h": "Mockup & Design Produk",
           "p": "Mockup desain dibuat untuk agenda, ID card, pin, tumbler, plakat, kaos, wheel of choice, dan beberapa item lain.",
           "ph": 4,
-          "imgs": [],
+          "imgs": [
+            ["Denah drop-off sekolah","1ryjFg_t69cNCa_Gv3GzvBmBnRDfxMJsa"],
+            ["Stiker parkir","19FrSPhffQv2uMi_TbJbfmgxmeInoBRoE"],
+            ["Desain signage sekolah","1i49rrvZrCu5ZX_dSk0jfu5gB89-1wZ_2"],
+            ["Mockup merchandise Millennia","1dG1aEBDBATRBW8ciOxYUPqVho9sM-gVN"]
+          ],
           "links": [
             [
               "Meta Rubric Workshop (English) – Full Agenda",
@@ -630,13 +644,26 @@
           "h": "Professional Development & Achievements",
           "p": "Pengembangan profesional dan capaian saya selama semester ini.",
           "ph": 1,
-          "imgs": []
+          "imgs": [
+            ["Pelatihan pilot drone — praktik lapangan","1WNXfFjQMfzXPDK7XVRrf5j0Cd4BSix5j"],
+            ["Pelatihan pilot drone — dokumentasi penyerahan sertifikat","1V4QQq-go4Zjz8eyTVbjwN7pFuR0hI1Yu"],
+            ["Sertifikat apresiasi — Millennia World School","1Z5l4TsAd7dudUKKInW281ky-HG3ghgwb"]
+          ],
+          "links": [
+            ["Pilot Drone Certification", "https://drive.google.com/drive/folders/1k28ZfRCmIvcniwtp8FuZ5CtGQTbeWGhn"]
+          ]
         },
         {
           "h": "Projects & Courses",
           "p": "Materi proyek dan kursus semester ini: PBL 201 Workshop, kartu Positive Discipline Parenting Tools, AMANAH Millennia, serta kursus internasional dan naskah video proyek komunitas sekolah.",
           "ph": 0,
-          "imgs": [],
+          "imgs": [
+            ["Mitigating Workplace Stress — pratinjau materi kursus","10aq3G5GrCX5QB5veLeHssdR2DLPrmZ4rbRfsHFhY0Mk"],
+            ["PBL 201 Workshop — sampul presentasi","170gVNPMXGLst0ZGWkswNIjBr1DLwFY5D"]
+          ],
+          "links": [
+            ["Mitigating Workplace Stress", "https://drive.google.com/drive/folders/1GYRKKTwaxnJXquiU82zN6L9QONaCNpqt"]
+          ],
           "folders": [
             [
               "Finish Editing",

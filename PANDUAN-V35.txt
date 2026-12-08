@@ -1,0 +1,30 @@
+V35 — Deskripsi Skills dan thumbnail Semester 1
+
+Patch ini memakai commit V34 2f5fcff (Fix V34 Block TypeScript definition).
+
+Cara pasang
+1. Ekstrak ZIP. Di salinan repo derry-ops/derry-portfolio-3d-baru, salin
+   lima file di folder components dan constants ke lokasi yang sama.
+   Bila file tujuan sudah kamu edit setelah 2f5fcff, gabungkan perubahannya
+   lewat diff agar edit terbarumu ikut terbawa.
+2. Jalankan npm ci dan npm run build untuk menguji build lokal.
+3. Jalankan npm run dev. Di About Me, pilih tiap aplikasi dengan klik,
+   sentuh, atau Tab lalu Enter/Spasi. Nama, kategori, dan penjelasan aplikasi
+   terpilih tampil tepat di samping logo, termasuk pada layar HP.
+
+Thumbnail Drive
+- Sosial Media / Story Time & Studio Hour — delapan poster Studio Hour.
+- Highlights / Mockup & Design Produk — empat pratinjau desain.
+- Highlights / Professional Development & Achievements — dua foto
+  dokumentasi pilot drone dan satu sertifikat apresiasi sekolah.
+- Highlights / Projects & Courses — pratinjau materi Mitigating Workplace
+  Stress dan sampul PBL 201 Workshop.
+
+Gambar dimuat dari Google Drive dan mengikuti akses Drive. Jika pratinjau
+gagal, gunakan tautan Buka di Google Drive pada kartu tersebut.
+
+Canva Training tidak menampilkan file di folder Thumbnail. Pratinjau
+Positive Discipline Cards dan Roll Banner tidak tersedia. Pratinjau
+video Story Time menampilkan frame kosong atau transisi. Untuk drone,
+patch menampilkan dokumentasi pelatihan agar nomor kredensial dan kode QR
+pada scan sertifikat tidak tampil di halaman.

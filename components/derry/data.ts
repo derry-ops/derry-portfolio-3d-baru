@@ -4,7 +4,7 @@ export type Block = {
   h: string;
   p?: string;
   ph?: number;
-  imgs?: string[];
+  imgs?: (string | Pair)[];
   stats?: Pair[];
   links?: Pair[];
   embed?: {
