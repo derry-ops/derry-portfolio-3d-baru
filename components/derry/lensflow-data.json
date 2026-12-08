@@ -1,0 +1,838 @@
+{
+  "months": [
+    {
+      "month": "2026-07",
+      "nonVideo": 13,
+      "videoRequests": 0,
+      "albums": 11,
+      "videos": 1
+    },
+    {
+      "month": "2026-08",
+      "nonVideo": 22,
+      "videoRequests": 1,
+      "albums": 20,
+      "videos": 8
+    },
+    {
+      "month": "2026-09",
+      "nonVideo": 21,
+      "videoRequests": 1,
+      "albums": 15,
+      "videos": 17
+    },
+    {
+      "month": "2026-10",
+      "nonVideo": 24,
+      "videoRequests": 2,
+      "albums": 29,
+      "videos": 9
+    },
+    {
+      "month": "2026-11",
+      "nonVideo": 23,
+      "videoRequests": 0,
+      "albums": 27,
+      "videos": 3
+    },
+    {
+      "month": "2026-12",
+      "nonVideo": 5,
+      "videoRequests": 0,
+      "albums": 5,
+      "videos": 1
+    }
+  ],
+  "albums": [
+    {
+      "date": "2026-07-17",
+      "title": "New Employee Photoshoot (2026)",
+      "count": 1
+    },
+    {
+      "date": "2026-07-15",
+      "title": "Building Millennia Culture Together Training 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Kick-off Week 2026 - Day 0",
+      "count": 1
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Kick-off Week 2026 - Day 1",
+      "count": 1
+    },
+    {
+      "date": "2026-07-22",
+      "title": "Kick-off Week 2026 - Day 2",
+      "count": 1
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Kick-off Week 2026 - Day 3",
+      "count": 1
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Kick-off Week Day 4",
+      "count": 1
+    },
+    {
+      "date": "2026-07-28",
+      "title": "School Culture and Handprint - Lower Grade",
+      "count": 1
+    },
+    {
+      "date": "2026-07-28",
+      "title": "School Culture and Handprint - Upper Grade & JH",
+      "count": 1
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Kindergarten - New student Photo Session",
+      "count": 1
+    },
+    {
+      "date": "2026-07-31",
+      "title": "Elementary - New Student Photo Session",
+      "count": 1
+    },
+    {
+      "date": "2026-08-03",
+      "title": "Junior High - New Student Photo Session",
+      "count": 1
+    },
+    {
+      "date": "2026-08-06",
+      "title": "Grade 9 Social Studies Thematic Trip – Museum Proklamasi",
+      "count": 1
+    },
+    {
+      "date": "2026-08-11",
+      "title": "Thematic Trip Kindergarten - Visiting My Friend's House - Snowdon",
+      "count": 1
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Grade 8 Roraima Science Thematic Trip – FKUI",
+      "count": 1
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Thematic Trip Kindergarten - Visiting My Friend's House - Djebel Chelia",
+      "count": 1
+    },
+    {
+      "date": "2026-08-13",
+      "title": "Thematic Trip Kindergarten - Visiting My Friend's House - Mauna Kea",
+      "count": 1
+    },
+    {
+      "date": "2026-08-13",
+      "title": "Independence Day Celebration 2026 - Day 1",
+      "count": 1
+    },
+    {
+      "date": "2026-08-14",
+      "title": "Independence Day Celebration 2026 - Day 2",
+      "count": 1
+    },
+    {
+      "date": "2026-08-17",
+      "title": "Independence Day - 17 an - Dirgahayu Indonesia",
+      "count": 1
+    },
+    {
+      "date": "2026-08-17",
+      "title": "Elementary 2026/2027 -  Photo Session (batch2)",
+      "count": 1
+    },
+    {
+      "date": "2026-08-19",
+      "title": "OSIS - Student Council Debate 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-08-20",
+      "title": "Voting Day! - MWS Student Council",
+      "count": 1
+    },
+    {
+      "date": "2026-08-20",
+      "title": "Kindergarten - Mauna Kea (Reshoot Old Students)",
+      "count": 1
+    },
+    {
+      "date": "2026-08-21",
+      "title": "Committee Handover for the 2026/2027 Term",
+      "count": 1
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Thematic Trip Grade 3 Carstensz Pyramid - Aviary Park",
+      "count": 1
+    },
+    {
+      "date": "2026-08-26",
+      "title": "Thematic Trip to Aviary Park - G3 Mt. Everest",
+      "count": 1
+    },
+    {
+      "date": "2026-08-27",
+      "title": "Thematic Trip to BPDB Tangsel - Grade 6 Mt. Fuji",
+      "count": 1
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Social Responsibility: Yayasan Kasih Orang Tua dan Peduli Anak PNIEL - G8 Mt. Roraima",
+      "count": 1
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Afternoon Tea - August 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-08-29",
+      "title": "Quality Time with Parents - Growing Together: Supporting Your Child Through Change and New Beginnings",
+      "count": 1
+    },
+    {
+      "date": "2026-09-02",
+      "title": "Thematic Trip - Museum Fatahillah - Grade 7 English Final Project.",
+      "count": 1
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Social Responsibility: Yayasan Kasih Orang Tua dan Peduli Anak PNIEL - G9 Monte Rosa",
+      "count": 1
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Student Council LDKS 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Social Responsibility - Grade 7 Huangshan - Yayasan Kasih Orang Tua dan Peduli Anak PNIEL",
+      "count": 1
+    },
+    {
+      "date": "2026-09-17",
+      "title": "Compassionate Action 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-09-18",
+      "title": "CONNEXT Grade 5",
+      "count": 1
+    },
+    {
+      "date": "2026-09-18",
+      "title": "Closing Ceremony - Compassionate Action",
+      "count": 1
+    },
+    {
+      "date": "2026-09-18",
+      "title": "Afternoon Tea - Team 2 (2026)",
+      "count": 1
+    },
+    {
+      "date": "2026-09-21",
+      "title": "Connext Grade 4 - Echoes of the Kingdoms",
+      "count": 1
+    },
+    {
+      "date": "2026-09-21",
+      "title": "G3 PBL Exhibition - Young Naturalist Research Fair",
+      "count": 1
+    },
+    {
+      "date": "2026-09-22",
+      "title": "Connext Grade 2 - Behind The Mic, Speak and Shine",
+      "count": 1
+    },
+    {
+      "date": "2026-09-24",
+      "title": "Grade 6 PBL Exhibition",
+      "count": 1
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Connext Grade 1 - What Makes Me, Me?",
+      "count": 1
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Integral Showcase - Junior High",
+      "count": 1
+    },
+    {
+      "date": "2026-09-26",
+      "title": "Millennia World School Open House 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-10-05",
+      "title": "Kindergarten - Festival Around the World",
+      "count": 1
+    },
+    {
+      "date": "2026-10-06",
+      "title": "Pra-Camping - Upper Grade EL",
+      "count": 1
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Camping Elementary 2026 - Lower Grade  · Oct 8 – 9",
+      "count": 1
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Camping Elementary 2026 - Upper Grade · Oct 8 – 9",
+      "count": 1
+    },
+    {
+      "date": "2026-10-12",
+      "title": "Grade 3 Thematic Trip - Mt. Everest Diversity",
+      "count": 1
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Grade 3 Carstensz Pyramid Thematic Trip -  Diversity",
+      "count": 1
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Kindergarten Snowdon - Connext: Creating Meaningful Celebration",
+      "count": 1
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Kindergarten Djebel Chelia - CONNEXT: Creating Meaningful Celebration",
+      "count": 1
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Connext : Creating Meaningful Celebration - Kindergarten - Mauna Kea",
+      "count": 1
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Exhibition Grade 1 - Kinabalu- What makes Me, Me?",
+      "count": 1
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Exhibition Grade 1 - Makalu- What makes Me, Me?",
+      "count": 1
+    },
+    {
+      "date": "2026-10-17",
+      "title": "Camping Junior High 2026 - Kebon Pines, Cikole, Bandung Barat · Oct 15 – 16",
+      "count": 1
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Kindergarten Thematic Trip - Pizza Marzano - Mauna Kea",
+      "count": 1
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Kindergarten Thematic Trip - Pizza Marzano - Snowdon Class",
+      "count": 1
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Grade 2 Exhibition - Our Environment, Our Responsibility",
+      "count": 1
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Elementary Grade 4 - PBL  \"Echoes of the Kingdoms\" and Integral Exhibition",
+      "count": 1
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Elementary Grade 5 - PBL \"Life Cycle and Energy\" and Integral Exhibition",
+      "count": 1
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Kindergarten Thematic Trip - Pizza Marzano - Djebel Chelia",
+      "count": 1
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Grade 6 Thematic Trip - Ladang Farm",
+      "count": 1
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Kindergarten - Acara Bulan Bahasa 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Junior High - Acara Bulan Bahasa 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Elementary Grade 3 - Integral Exhibition & Workshop",
+      "count": 1
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Afternoon Tea - Group 3 - ROCKTOBER!",
+      "count": 1
+    },
+    {
+      "date": "2026-10-26",
+      "title": "Acara Bulan Bahasa 2026 - Elementary",
+      "count": 1
+    },
+    {
+      "date": "2026-10-30",
+      "title": "MCW Pawai Rehearsals 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Millennia Cultural Week 2026 - Sesi 1 - Part 1",
+      "count": 1
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Millennia Cultural Week 2026 - Sesi 1 - Part 2",
+      "count": 1
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Millennia Cultural Week 2026 - Sesi 2 - Part 1",
+      "count": 1
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Millennia Cultural Week 2026 - Sesi 2 - Part 2",
+      "count": 1
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Kindy Entry Event - Transportation Theme",
+      "count": 1
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Digital Citizenship Week 2026 - EL Lower Grade",
+      "count": 1
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Sharing is Caring - Kampung Walk Upper Grade - Elementary",
+      "count": 1
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Digital Citizenship Week 2026 - Upper Grade & Junior High",
+      "count": 1
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Digital Citizenship Week 2026 - Junior High",
+      "count": 1
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Thematic Trip to Manggrove Forest PIK - Grade 7 Huangshan",
+      "count": 1
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Entrepreneurship Day - Grade 5 Mt. Kilimanjaro & Grade 8 Mt. Roraima",
+      "count": 1
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Grade 6 PBL Exhibition - Impactful Entrepreneurship",
+      "count": 1
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Millennia PBL Workshop",
+      "count": 1
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Entrepreneurship Day - Grade 2 Mt. Elbrus & Mt. Olympus",
+      "count": 1
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Heroes Day 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Thematic Trip to Electricity and Renewable Energy Museum - Grade 4 Aoraki",
+      "count": 1
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Museum Perumusan Naskah Proklamasi - Grade 8 Mt. Roraima",
+      "count": 1
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Thematic Trip to Electricity and Renewable Energy Museum - Grade 4 Mt. Ararat",
+      "count": 1
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Afternoon Tea - November",
+      "count": 1
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Field Trip Kindergarten - Pelita Desa 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Quality Time with Parents - Empowering the Next Generation to Think and Grow",
+      "count": 1
+    },
+    {
+      "date": "2026-11-23",
+      "title": "CONNEXT: Transportation - Kindergarten",
+      "count": 1
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Entrepreneurship Day - Grade 5 The Alps & Grade 7 Huangshan",
+      "count": 1
+    },
+    {
+      "date": "2026-11-23",
+      "title": "CONNEXT:  Becoming Young Inventors - Grade 3",
+      "count": 1
+    },
+    {
+      "date": "2026-11-24",
+      "title": "CONNEXT: International Culture - Grade 1",
+      "count": 1
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Thematic Trip Kindergarten - Mauna Kea",
+      "count": 1
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Kindergarten Thematic Trip",
+      "count": 1
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Teacher's Day 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-11-26",
+      "title": "PBL Exhibition : Young Citizens: Building a Fair and Responsible Community - Grade 5",
+      "count": 1
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Earthquake & Fire Safety Simulation with DAMKAR Tangerang Selatan",
+      "count": 1
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Integral Showcase II - Junior High School",
+      "count": 1
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Rapim Millennia - 2026",
+      "count": 1
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Class Meeting - Semester 1 - Academic Year 2026-2027",
+      "count": 1
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Millennia Family Day - 2026 | Part 1",
+      "count": 1
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Millennia Family Day - 2026 | Part 2",
+      "count": 1
+    },
+    {
+      "date": "2026-12-08",
+      "title": "PBL Exhibition: Science Fair - Grade 3 & Grade 4",
+      "count": 1
+    }
+  ],
+  "videos": [
+    {
+      "date": "2026-07-21",
+      "title": "OK (caption belum jelas)",
+      "count": 1
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Thematic Trip g8",
+      "count": 1
+    },
+    {
+      "date": "2026-08-13",
+      "title": "Independence day 1",
+      "count": 1
+    },
+    {
+      "date": "2026-08-14",
+      "title": "Grade 2 Elbrus Documentation",
+      "count": 1
+    },
+    {
+      "date": "2026-08-24",
+      "title": "grade 5 cooking",
+      "count": 1
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Thematic Trip Aviary park G3",
+      "count": 1
+    },
+    {
+      "date": "2026-08-26",
+      "title": "Cooking class",
+      "count": 1
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Gardening",
+      "count": 1
+    },
+    {
+      "date": "2026-08-28",
+      "title": "G8",
+      "count": 1
+    },
+    {
+      "date": "2026-09-03",
+      "title": "Cooking Activity Grade 3 Mt Everest",
+      "count": 1
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Gardening \"Sweet Potato\"",
+      "count": 5
+    },
+    {
+      "date": "2026-09-04",
+      "title": "g9 Social Responsibility",
+      "count": 1
+    },
+    {
+      "date": "2026-09-07",
+      "title": "Gardening",
+      "count": 1
+    },
+    {
+      "date": "2026-09-11",
+      "title": "cooking class grade 5 the alps",
+      "count": 1
+    },
+    {
+      "date": "2026-09-18",
+      "title": "conext grade 5",
+      "count": 1
+    },
+    {
+      "date": "2026-09-21",
+      "title": "PBL G3",
+      "count": 1
+    },
+    {
+      "date": "2026-09-24",
+      "title": "pbl g6",
+      "count": 1
+    },
+    {
+      "date": "2026-09-24",
+      "title": "Cooking activity",
+      "count": 1
+    },
+    {
+      "date": "2026-09-25",
+      "title": "gardening grade 5 the alps",
+      "count": 1
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Gardening",
+      "count": 1
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Integral JH",
+      "count": 1
+    },
+    {
+      "date": "2026-09-26",
+      "title": "openstage dan enterpreneship",
+      "count": 1
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Camping lower grade",
+      "count": 1
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Carstensz Pyramid Thematic Trip -  Diversity",
+      "count": 1
+    },
+    {
+      "date": "2026-10-14",
+      "title": "connext kg",
+      "count": 1
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Story Connext Mauna Kea",
+      "count": 1
+    },
+    {
+      "date": "2026-10-17",
+      "title": "camping jh",
+      "count": 1
+    },
+    {
+      "date": "2026-10-21",
+      "title": "g2 exhibition",
+      "count": 1
+    },
+    {
+      "date": "2026-10-22",
+      "title": "g6 Ladang Farm",
+      "count": 1
+    },
+    {
+      "date": "2026-10-23",
+      "title": "g3 integral",
+      "count": 1
+    },
+    {
+      "date": "2026-10-26",
+      "title": "JH Bulan Bahasa",
+      "count": 1
+    },
+    {
+      "date": "2026-11-13",
+      "title": "grade 5 cooking",
+      "count": 1
+    },
+    {
+      "date": "2026-11-19",
+      "title": "pbl",
+      "count": 1
+    },
+    {
+      "date": "2026-11-20",
+      "title": "pbl",
+      "count": 1
+    },
+    {
+      "date": "2026-12-04",
+      "title": "class meet",
+      "count": 1
+    }
+  ],
+  "videoRequests": [
+    {
+      "date": "2026-08-27",
+      "title": "Shooting Read Aloud Video (Collab w/ Laz)",
+      "count": 1
+    },
+    {
+      "date": "2026-09-23",
+      "title": "Take Video Pidato Bahasa Indonesia G9",
+      "count": 1
+    },
+    {
+      "date": "2026-10-12",
+      "title": "Video Debat PC",
+      "count": 1
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Recording dinal project podcast room",
+      "count": 1
+    }
+  ],
+  "slides": [
+    {
+      "src": "/media/lensflow/hub.webp",
+      "title": "MWS LensFlow Media Hub",
+      "detail": "Antarmuka hub dokumentasi dan booking fotografer",
+      "date": "",
+      "kind": "Website"
+    },
+    {
+      "src": "/media/lensflow/g8.webp",
+      "title": "Thematic Trip G8",
+      "detail": "Cuplikan video kontribusi guru",
+      "date": "2026-08-12",
+      "kind": "Video"
+    },
+    {
+      "src": "/media/lensflow/cooking.webp",
+      "title": "Grade 5 Cooking",
+      "detail": "Cuplikan video kontribusi guru",
+      "date": "2026-08-24",
+      "kind": "Video"
+    },
+    {
+      "src": "/media/lensflow/gardening.webp",
+      "title": "Gardening: Sweet Potato",
+      "detail": "Cuplikan video kontribusi guru",
+      "date": "2026-09-04",
+      "kind": "Video"
+    },
+    {
+      "src": "/media/lensflow/pbl.webp",
+      "title": "PBL Grade 3",
+      "detail": "Cuplikan video kontribusi guru",
+      "date": "2026-09-21",
+      "kind": "Video"
+    },
+    {
+      "src": "/media/lensflow/class-meeting.webp",
+      "title": "Class Meeting",
+      "detail": "Cuplikan video kontribusi guru",
+      "date": "2026-12-04",
+      "kind": "Video"
+    }
+  ],
+  "totals": {
+    "raw": 118,
+    "filtered": 112,
+    "nonVideo": 108,
+    "explicitPhoto": 17,
+    "videoRequests": 4,
+    "albums": 107,
+    "videos": 39,
+    "approved": 81,
+    "pending": 25,
+    "rejected": 2
+  }
+}

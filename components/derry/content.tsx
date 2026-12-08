@@ -3,6 +3,7 @@
 import {useEffect,useState} from 'react';
 import type {Block, Pair} from './data';
 import {TrelloLog} from './trello-log';
+import {LensFlow} from './lensflow';
 export function Counter({value}:{value:string}){
   const [display,setDisplay]=useState(value);
   useEffect(()=>{
@@ -52,6 +53,7 @@ function DriveThumbnail({id,label,contain,delay,onImage}:{
   </button>;
 }
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
+  if(block.lensflow) return <LensFlow onImage={onImage}/>;
   const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
   return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
     {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}

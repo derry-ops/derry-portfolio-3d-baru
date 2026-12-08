@@ -32,6 +32,7 @@ export type Block = {
   pdf?: string;
   items?: Pair[];
   trello?: TrelloWorkLog;
+  lensflow?: boolean;
 };
 export type Chapter = {n:string; c:string; logo:string; blocks:Block[]};
 const sourcePortfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};
@@ -57,7 +58,8 @@ export const portfolio = {
         ? {...block,links:[...(block.links??[]),[activity.title,''] as Pair]}
         : block);
     }
-    return {...chapter,blocks};
+    const lensflow: Block = {h:'MWS LensFlow Media Hub',lensflow:true};
+    return {...chapter,blocks:[lensflow,...blocks.filter(block=>!block.lensflow && normalize(block.h)!==normalize(lensflow.h))]};
   }),
 };
 export const worlds = [
