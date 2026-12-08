@@ -141,7 +141,7 @@
     },
     {
       "date": "2026-08-17",
-      "title": "Independence Day - 17 an - Dirgahayu Indonesia",
+      "title": "Indonesian Independence Day Celebration (17 August)",
       "count": 1
     },
     {
@@ -281,7 +281,7 @@
     },
     {
       "date": "2026-10-06",
-      "title": "Pra-Camping - Upper Grade EL",
+      "title": "Pre-Camp Activities (Upper Elementary)",
       "count": 1
     },
     {
@@ -371,12 +371,12 @@
     },
     {
       "date": "2026-10-23",
-      "title": "Kindergarten - Acara Bulan Bahasa 2026",
+      "title": "Kindergarten - Bulan Bahasa (Language Month) 2026",
       "count": 1
     },
     {
       "date": "2026-10-23",
-      "title": "Junior High - Acara Bulan Bahasa 2026",
+      "title": "Junior High - Bulan Bahasa (Language Month) 2026",
       "count": 1
     },
     {
@@ -391,32 +391,32 @@
     },
     {
       "date": "2026-10-26",
-      "title": "Acara Bulan Bahasa 2026 - Elementary",
+      "title": "Bulan Bahasa (Language Month) 2026 - Elementary",
       "count": 1
     },
     {
       "date": "2026-10-30",
-      "title": "MCW Pawai Rehearsals 2026",
+      "title": "Millennia Cultural Week Parade Rehearsals 2026",
       "count": 1
     },
     {
       "date": "2026-10-31",
-      "title": "Millennia Cultural Week 2026 - Sesi 1 - Part 1",
+      "title": "Millennia Cultural Week 2026 - Session 1 - Part 1",
       "count": 1
     },
     {
       "date": "2026-10-31",
-      "title": "Millennia Cultural Week 2026 - Sesi 1 - Part 2",
+      "title": "Millennia Cultural Week 2026 - Session 1 - Part 2",
       "count": 1
     },
     {
       "date": "2026-10-31",
-      "title": "Millennia Cultural Week 2026 - Sesi 2 - Part 1",
+      "title": "Millennia Cultural Week 2026 - Session 2 - Part 1",
       "count": 1
     },
     {
       "date": "2026-10-31",
-      "title": "Millennia Cultural Week 2026 - Sesi 2 - Part 2",
+      "title": "Millennia Cultural Week 2026 - Session 2 - Part 2",
       "count": 1
     },
     {
@@ -446,7 +446,7 @@
     },
     {
       "date": "2026-11-10",
-      "title": "Thematic Trip to Manggrove Forest PIK - Grade 7 Huangshan",
+      "title": "Thematic Trip to the PIK Mangrove Forest (Grade 7 Huangshan)",
       "count": 1
     },
     {
@@ -556,7 +556,7 @@
     },
     {
       "date": "2026-12-04",
-      "title": "Rapim Millennia - 2026",
+      "title": "Millennia Leadership Meeting 2026",
       "count": 1
     },
     {
@@ -583,7 +583,7 @@
   "videos": [
     {
       "date": "2026-07-21",
-      "title": "OK (caption belum jelas)",
+      "title": "OK (unclear caption)",
       "count": 1
     },
     {
@@ -688,7 +688,7 @@
     },
     {
       "date": "2026-09-26",
-      "title": "openstage dan enterpreneship",
+      "title": "Open Stage and Entrepreneurship",
       "count": 1
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "date": "2026-10-26",
-      "title": "JH Bulan Bahasa",
+      "title": "Bulan Bahasa (Junior High Language Month)",
       "count": 1
     },
     {
@@ -760,22 +760,22 @@
   "videoRequests": [
     {
       "date": "2026-08-27",
-      "title": "Shooting Read Aloud Video (Collab w/ Laz)",
+      "title": "Film a read-aloud video (collaboration with Laz)",
       "count": 1
     },
     {
       "date": "2026-09-23",
-      "title": "Take Video Pidato Bahasa Indonesia G9",
+      "title": "Record Grade 9 Indonesian-language speeches",
       "count": 1
     },
     {
       "date": "2026-10-12",
-      "title": "Video Debat PC",
+      "title": "PC debate video",
       "count": 1
     },
     {
       "date": "2026-10-21",
-      "title": "Recording dinal project podcast room",
+      "title": "Final project recording in the podcast room",
       "count": 1
     }
   ],
@@ -783,42 +783,42 @@
     {
       "src": "/media/lensflow/hub.webp",
       "title": "MWS LensFlow Media Hub",
-      "detail": "Antarmuka hub dokumentasi dan booking fotografer",
+      "detail": "Media hub and photographer booking interface",
       "date": "",
       "kind": "Website"
     },
     {
       "src": "/media/lensflow/g8.webp",
       "title": "Thematic Trip G8",
-      "detail": "Cuplikan video kontribusi guru",
+      "detail": "Still from a teacher-submitted video",
       "date": "2026-08-12",
       "kind": "Video"
     },
     {
       "src": "/media/lensflow/cooking.webp",
       "title": "Grade 5 Cooking",
-      "detail": "Cuplikan video kontribusi guru",
+      "detail": "Still from a teacher-submitted video",
       "date": "2026-08-24",
       "kind": "Video"
     },
     {
       "src": "/media/lensflow/gardening.webp",
       "title": "Gardening: Sweet Potato",
-      "detail": "Cuplikan video kontribusi guru",
+      "detail": "Still from a teacher-submitted video",
       "date": "2026-09-04",
       "kind": "Video"
     },
     {
       "src": "/media/lensflow/pbl.webp",
       "title": "PBL Grade 3",
-      "detail": "Cuplikan video kontribusi guru",
+      "detail": "Still from a teacher-submitted video",
       "date": "2026-09-21",
       "kind": "Video"
     },
     {
       "src": "/media/lensflow/class-meeting.webp",
       "title": "Class Meeting",
-      "detail": "Cuplikan video kontribusi guru",
+      "detail": "Still from a teacher-submitted video",
       "date": "2026-12-04",
       "kind": "Video"
     }

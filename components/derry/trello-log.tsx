@@ -4,10 +4,10 @@ import {useState} from 'react';
 import type {TrelloWorkLog} from './data';
 import styles from './trello-log.module.css';
 
-const dateFormat = new Intl.DateTimeFormat('id-ID', {
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
-const overviewAlt = 'Tangkapan layar board Trello Media & Design MWS';
+const overviewAlt = 'Screenshot of the MWS Media & Design Trello board';
 
 export function TrelloLog({log, onImage}: {
   log: TrelloWorkLog;
@@ -23,11 +23,11 @@ export function TrelloLog({log, onImage}: {
     <button type="button" className={styles.overview} data-scroll-reveal="rise" onClick={() => onImage(log.overview, overviewAlt)}>
       <img src={log.overview} alt={overviewAlt} width={1920} height={1080} loading="lazy"/>
     </button>
-    <h4 className={styles.heading}>Selected Projects · Juli–Desember 2026</h4>
-    <p className={styles.summary}>{projects.length} proyek dengan pratinjau tersedia. Dipilih dari kartu yang mencatat Derry sebagai anggota, pembuat, atau penyelesai. Status mengikuti daftar Trello saat ekspor.</p>
+    <h4 className={styles.heading}>Selected Projects · July–December 2026</h4>
+    <p className={styles.summary}>{projects.length} projects with previews. Derry was listed as a member of each card, created it, or completed it. Statuses reflect the Trello lists at the time of export.</p>
     <ul className={styles.projects}>
       {projects.map((project,index) => <li key={project.number} className={styles.project} data-scroll-reveal="rise" data-scroll-delay={(index%2)*55}>
-        <button type="button" className={styles.thumbnail} aria-label={`Perbesar pratinjau ${project.title}`} onClick={() => onImage(project.thumbnail.src, project.thumbnail.alt)}>
+        <button type="button" className={styles.thumbnail} aria-label={`Enlarge preview of ${project.title}`} onClick={() => onImage(project.thumbnail.src, project.thumbnail.alt)}>
           <img src={project.thumbnail.src} alt={project.thumbnail.alt} loading="lazy" decoding="async" onError={() => setFailed(old => old.includes(project.number) ? old : [...old,project.number])}/>
         </button>
         <div className={styles.detail}>

@@ -5,14 +5,14 @@ import styles from './about-me.module.css';
 import logos from './profile-logos.json';
 
 const skills = [
-  {id:'capcut',name:'CapCut',short:'CC',category:'Video editing',detail:'Penyuntingan video dan konten digital.'},
-  {id:'lightroom',name:'Adobe Lightroom',short:'Lr',category:'Photo editing',detail:'Pengolahan warna, cahaya, dan tone foto.'},
-  {id:'photoshop',name:'Adobe Photoshop',short:'Ps',category:'Visual design',detail:'Desain visual dan retouching.'},
-  {id:'premiere',name:'Adobe Premiere Pro',short:'Pr',category:'Video editing',detail:'Penyuntingan video dan penyusunan cerita visual.'},
-  {id:'filmora',name:'Filmora',short:'Fm',category:'Video editing',detail:'Produksi dan penyuntingan video.'},
-  {id:'github',name:'GitHub',short:'GH',category:'Digital workflow',detail:'Pengelolaan source code, versi proyek, dan publikasi website.'},
-  {id:'flstudio',name:'FL Studio / FruityLoops',short:'FL',category:'Audio production',detail:'Produksi musik, beat, dan pengolahan audio.'},
-  {id:'cubase',name:'Cubase',short:'Cu',category:'Audio production',detail:'Perekaman, aransemen, dan penyuntingan audio.'},
+  {id:'capcut',name:'CapCut',short:'CC',category:'Video editing',detail:'Video editing and digital content creation.'},
+  {id:'lightroom',name:'Adobe Lightroom',short:'Lr',category:'Photo editing',detail:'Color, lighting, and tonal adjustments for photos.'},
+  {id:'photoshop',name:'Adobe Photoshop',short:'Ps',category:'Visual design',detail:'Visual design and photo retouching.'},
+  {id:'premiere',name:'Adobe Premiere Pro',short:'Pr',category:'Video editing',detail:'Video editing and visual storytelling.'},
+  {id:'filmora',name:'Filmora',short:'Fm',category:'Video editing',detail:'Video production and editing.'},
+  {id:'github',name:'GitHub',short:'GH',category:'Digital workflow',detail:'Source code management, version control, and website publishing.'},
+  {id:'flstudio',name:'FL Studio / FruityLoops',short:'FL',category:'Audio production',detail:'Music production, beat making, and audio processing.'},
+  {id:'cubase',name:'Cubase',short:'Cu',category:'Audio production',detail:'Audio recording, arranging, and editing.'},
 ] as const;
 const facts = [
   {id:'years',value:7,label:'Years of learning'},
@@ -114,21 +114,21 @@ export function AboutMe(){
   return <section id="about" className={styles.section} aria-labelledby="about-heading">
     <div className={styles.intro}>
       <div data-scroll-reveal="rise"><p className="eyebrow">ABOUT ME</p><h2 id="about-heading">Behind the mask<span>.</span></h2></div>
-      <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Datawise &amp; Design</p></div>
+      <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Datawise &amp; Design</p><p>I am a creative professional with a focus on visual design, photography, video editing, audio production, and digital content development. I enjoy transforming ideas into engaging, meaningful, and visually compelling experiences.</p></div>
     </div>
     <div className={styles.profile}>
-      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><p>Pilih aplikasi untuk melihat detail.</p></div>
+      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><p>Select an application to explore its capabilities.</p></div>
       <div className={styles.stage} ref={stageRef} data-orbit-visible={orbitVisible?'true':'false'}>
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn} data-scroll-reveal="fade" data-scroll-delay="60">
-          <button type="button" className={styles.portraitFrame} onClick={togglePortrait} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
+          <button type="button" className={styles.portraitFrame} onClick={togglePortrait} aria-label={masked?'Reveal Derry’s face':'Put the Doom mask back on'} aria-pressed={!masked}>
             <span className={styles.portraitArt} aria-hidden="true">
               <img className={styles.portrait} src="/images/doom-profile-revealed-v32.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
               <img className={`${styles.portrait} ${styles.maskedPortrait} ${!masked?styles.maskHidden:''}`} src="/images/doom-profile-masked-v32.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
               {!masked&&<span key={revealCycle} className={styles.revealGlow}/>}
             </span>
             {!masked&&<span key={`halo-${revealCycle}`} className={styles.revealHalo} aria-hidden="true"/>}
-            <span className={styles.revealLabel}>{masked?'Click to reveal':'Click to mask'} <span aria-hidden="true">↗</span></span>
+            <span className={styles.revealLabel}>{masked?'Reveal portrait':'Restore mask'} <span aria-hidden="true">↗</span></span>
           </button>
           <p className={styles.portraitCredit}>AI-assisted portrait</p>
           <audio ref={effectRef} src="/audio/doom-reveal-v32.mp3" preload="auto" playsInline aria-hidden="true"/>

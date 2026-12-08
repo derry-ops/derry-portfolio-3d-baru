@@ -63,8 +63,8 @@ export const portfolio = {
   }),
 };
 export const worlds = [
-  {id:'social',accent:'#c99dff',tag:'01 / SIGNAL',subtitle:'Jangkauan, interaksi, dan performa kanal digital.'},
-  {id:'scope',accent:'#ff9393',tag:'02 / ARCHIVE',subtitle:'Dokumen, desain, dan produksi video.'},
-  {id:'highlights',accent:'#f2d68a',tag:'03 / IMPACT',subtitle:'Pembelajaran, proyek, dan pencapaian semester ini.'},
-  {id:'gallery',accent:'#7ee5b4',tag:'04 / MEMORY',subtitle:'Potret kegiatan dan momen dari Millennia.'},
+  {id:'social',accent:'#c99dff',tag:'01 / SIGNAL',subtitle:'Reach, engagement, and performance across digital channels.'},
+  {id:'scope',accent:'#ff9393',tag:'02 / ARCHIVE',subtitle:'Documents, design, and video production.'},
+  {id:'highlights',accent:'#f2d68a',tag:'03 / IMPACT',subtitle:'This semester’s training, projects, and achievements.'},
+  {id:'gallery',accent:'#7ee5b4',tag:'04 / MEMORY',subtitle:'Photos from events and activities at Millennia.'},
 ];

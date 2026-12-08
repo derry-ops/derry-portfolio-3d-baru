@@ -50,12 +50,12 @@ export function Collapse({onReset,onClose}:{onReset:()=>void;onClose:()=>void}){
   useEffect(()=>{const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;setReduced(reducedMotion);const id=window.setTimeout(()=>setDone(true),reducedMotion?0:4000);close.current?.focus();return()=>window.clearTimeout(id)},[]);
   useEffect(()=>{const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose()};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape)},[onClose]);
   return <section className="collapse-dialog" style={collapseBackdrop} role="dialog" aria-modal="true" aria-labelledby="collapse-title">
-    <button className="close-dialog" ref={close} onClick={onClose} aria-label="Tutup ending">×</button>
+    <button className="close-dialog" ref={close} onClick={onClose} aria-label="Close finale">×</button>
     <div className="collapse-inner" style={{textShadow:'0 2px 12px rgba(0,0,0,.7)'}}><p className="eyebrow">4 REALITIES / ONE STORY</p>
       <div className="collapse-stage" aria-hidden="true" style={{background:'transparent'}}>{!done&&(supported&&!reduced?<SceneBoundary fallback={<Fallback/>}><CollapseWorlds/></SceneBoundary>:<Fallback/>)}{done&&<div className="after-collapse" style={{background:'radial-gradient(circle at 50% 50%,rgba(190,240,209,.85) 0px,rgba(118,207,161,.55) 4px,rgba(80,175,120,.14) 30px,transparent 75px)'}}/>}</div>
-      <h2 id="collapse-title">{done?'Semester 1 selesai.':'Multiversal Collapse'}</h2>
-      <p>{done?'Terima kasih sudah menjelajah portofolio Derry Parmanto.':'Empat realitas. Satu perjalanan.'}</p>
-      {done?<button className="primary-button" onClick={onReset}>Mulai lagi ↗</button>:<button className="outline-button" onClick={()=>{stopCollapseSound();setDone(true)}}>Lewati animasi</button>}
+      <h2 id="collapse-title">{done?'Semester 1 complete.':'Multiversal Collapse'}</h2>
+      <p>{done?'Thank you for exploring Derry Parmanto’s portfolio.':'Four realities. One story.'}</p>
+      {done?<button className="primary-button" onClick={onReset}>Start over ↗</button>:<button className="outline-button" onClick={()=>{stopCollapseSound();setDone(true)}}>Skip animation</button>}
     </div>
   </section>;
 }
