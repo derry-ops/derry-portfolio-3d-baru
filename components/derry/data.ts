@@ -1,9 +1,24 @@
 import raw from '@/constants/derry-portfolio.json';
 export type Pair = [string,string];
 export type Block = {
-  h:string; p?:string; ph?:number; imgs?:string[]; stats?:Pair[]; links?:Pair[];
-  embed?:{src?:string; w?:number; tiktok?:string}; folders?:Pair[]; videos?:string[];
-  badges?:Pair[]; photos?:string[]; more?:Pair;
+  h: string;
+  p?: string;
+  ph?: number;
+  imgs?: string[];
+  stats?: Pair[];
+  links?: Pair[];
+  embed?: {
+    src?: string;
+    w?: number;
+    tiktok?: string;
+  };
+  folders?: Pair[];
+  videos?: string[];
+  badges?: Pair[];
+  photos?: string[];
+  more?: Pair;
+  pdf?: string;
+  items?: Pair[];
 };
 export type Chapter = {n:string; c:string; logo:string; blocks:Block[]};
 const sourcePortfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};
