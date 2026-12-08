@@ -13,7 +13,7 @@ import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './c
 
 // Keep the emblem in place; only its white halo reflects visited progress.
 function VisitEmblem({visited}:{visited:boolean}){
-  return <img src="/images/latveria-emblem.webp" alt={visited?'Sudah dikunjungi':'Belum dikunjungi'} width={22} height={22} style={{display:'inline-block',width:'clamp(17px, 2vw, 22px)',height:'clamp(17px, 2vw, 22px)',objectFit:'cover',borderRadius:'50%',verticalAlign:'middle',flexShrink:0,opacity:visited?1:.74,filter:visited?'drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.55))':'none',transition:'filter .25s ease, opacity .25s ease'}}/>;
+  return <img src="/images/latveria-emblem.webp" alt={visited?'Visited':'Not yet visited'} width={22} height={22} style={{display:'inline-block',width:'clamp(17px, 2vw, 22px)',height:'clamp(17px, 2vw, 22px)',objectFit:'cover',borderRadius:'50%',verticalAlign:'middle',flexShrink:0,opacity:visited?1:.74,filter:visited?'drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.55))':'none',transition:'filter .25s ease, opacity .25s ease'}}/>;
 }
 const goldTitle: CSSProperties = {
   backgroundImage:'linear-gradient(100deg, #e8b44c 5%, #f3e6c4 48%, #d6a44b 95%)',
@@ -26,13 +26,13 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
     <div className="chapter-heading" data-scroll-reveal="rise">
       <div className="chapter-label"><span className="index-line"/>{w.tag} <span className="visited-mark"><VisitEmblem visited={visited}/></span></div>
       <h2 id={`${w.id}-heading`} data-chapter={index}>{chapter.n}</h2><p>{w.subtitle}</p>
-      <nav className="section-tabs" aria-label={`Bagian ${chapter.n}`}>
+      <nav className="section-tabs" aria-label={`${chapter.n} sections`}>
         {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>{setActive(k);mark()}}>{b.h}</button>)}
       </nav>
     </div>
     <div className="chapter-panel"><div className="panel-kicker"><span>{chapter.n}</span><span>{String(active+1).padStart(2,'0')} / {String(chapter.blocks.length).padStart(2,'0')}</span></div>
       <div className="block-wrap" style={{animation:'none'}} key={`${w.id}-${active}`}><ContentBlock block={chapter.blocks[active]} onImage={onImage}/></div>
-      {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>setActive(a=>Math.max(0,a-1))}>← Sebelumnya</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>{mark();setActive(a=>Math.min(chapter.blocks.length-1,a+1))}}>Berikutnya →</button></div>}
+      {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>setActive(a=>Math.max(0,a-1))}>← Previous</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>{mark();setActive(a=>Math.min(chapter.blocks.length-1,a+1))}}>Next →</button></div>}
     </div>
   </section>;
 }
@@ -69,32 +69,32 @@ export default function Portfolio(){
   const pct=visited.length*25;
   return <><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
   <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
-    <nav className={profileStyles.centerNav} aria-label="Navigasi utama">
+    <nav className={profileStyles.centerNav} aria-label="Main navigation">
       <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>
       <a href="#about" aria-current={current==='about'?'location':undefined} onClick={e=>{e.preventDefault();go('about')}}>About Me</a>
       {worlds.map((w,i)=><a key={w.id} href={`#${w.id}`} aria-current={current===w.id?'location':undefined} onClick={e=>{e.preventDefault();go(w.id,i)}}>{portfolio.chapters[i].n}</a>)}
     </nav>
-    <div className={profileStyles.centerProgress} role="progressbar" aria-label="Realitas dikunjungi" aria-valuemin={0} aria-valuemax={4} aria-valuenow={visited.length}><i style={{width:`${pct}%`}}/></div>
+    <div className={profileStyles.centerProgress} role="progressbar" aria-label="Realities visited" aria-valuemin={0} aria-valuemax={4} aria-valuenow={visited.length}><i style={{width:`${pct}%`}}/></div>
   </header>
   <main id="site-content" inert={showCollapse||image?true:undefined}>
-    <section className="hero" id="home" aria-label="Halaman utama">
+    <section className="hero" id="home" aria-label="Home">
       <div className="hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
-        <p className="eyebrow"><span className="signal-dot"/> PORTOFOLIO / SEMESTER 1</p><h1 style={goldTitle}>Derry<br/>Parmanto<span style={{color:'inherit'}}>.</span></h1>
-        <p className="hero-lead">Four realities.<br className="desktop-break"/> One story.</p><p className="hero-description">Sosial media, desain, pembelajaran, dan dokumentasi perjalanan di Millennia World School.</p>
-        <div className="hero-actions"><button className="primary-button" onClick={()=>go('social',0)}>Jelajahi portofolio <span aria-hidden="true">↗</span></button><a href="#scope" className="outline-button" onClick={e=>{e.preventDefault();go('scope',1)}}>Lihat scope</a></div>
+        <p className="eyebrow"><span className="signal-dot"/> PORTFOLIO / SEMESTER 1</p><h1 style={goldTitle}>Derry<br/>Parmanto<span style={{color:'inherit'}}>.</span></h1>
+        <p className="hero-lead">Four realities.<br className="desktop-break"/> One story.</p><p className="hero-description">My work in social media, design, professional learning, and event coverage at Millennia World School.</p>
+        <div className="hero-actions"><button className="primary-button" onClick={()=>go('social',0)}>Explore Portfolio <span aria-hidden="true">↗</span></button><a href="#scope" className="outline-button" onClick={e=>{e.preventDefault();go('scope',1)}}>View Scope of Work</a></div>
       </motion.div></div><div className="hero-caption" aria-hidden="true"><i/> THE MULTIVERSAL ARCHIVE <span>VOL. 01</span></div>
-      <div className="hero-bottom"><div className="realm-nav" aria-label="Empat realitas">{worlds.map((w,i)=><button key={w.id} onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span className="realm-number">0{i+1}</span><span>{portfolio.chapters[i].n}</span><b style={{lineHeight:0}}><VisitEmblem visited={visited.includes(i)}/></b></button>)}</div><div className="scroll-hint">SCROLL <span>↓</span></div></div>
+      <div className="hero-bottom"><div className="realm-nav" aria-label="Four realities">{worlds.map((w,i)=><button key={w.id} onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span className="realm-number">0{i+1}</span><span>{portfolio.chapters[i].n}</span><b style={{lineHeight:0}}><VisitEmblem visited={visited.includes(i)}/></b></button>)}</div><div className="scroll-hint">SCROLL <span>↓</span></div></div>
     </section>
     <AboutMe/>
     <div className="chapters">{portfolio.chapters.map((c,i)=><ChapterView key={c.n} chapter={c} index={i} onImage={openImage} visited={visited.includes(i)} mark={()=>mark(i)}/>)}</div>
-    <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow" data-scroll-reveal="rise">THE FINAL INCURSION</p><h2 data-scroll-reveal="rise" data-scroll-delay="60">Multiversal<br/>Collapse<span>.</span></h2><p data-scroll-reveal="rise" data-scroll-delay="110">Jelajahi keempat realitas untuk membuka ending portofolio.</p><div className="finale-progress" data-scroll-reveal="fade" data-scroll-delay="140" aria-label={`${visited.length} dari 4 realitas`}><div className="finale-progress-text"><span>{visited.length} dari 4 realitas</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
-      <button ref={collapseTrigger} data-scroll-reveal="rise" data-scroll-delay="180" className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;stopRevealSound();playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Mulai Multiversal Collapse ↗':'Multiversal Collapse · terkunci'}</button>
+    <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow" data-scroll-reveal="rise">THE FINAL INCURSION</p><h2 data-scroll-reveal="rise" data-scroll-delay="60">Multiversal<br/>Collapse<span>.</span></h2><p data-scroll-reveal="rise" data-scroll-delay="110">Explore all four realities to unlock the portfolio finale.</p><div className="finale-progress" data-scroll-reveal="fade" data-scroll-delay="140" aria-label={`${visited.length} of 4 realities`}><div className="finale-progress-text"><span>{visited.length} of 4 realities</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
+      <button ref={collapseTrigger} data-scroll-reveal="rise" data-scroll-delay="180" className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;stopRevealSound();playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Start Multiversal Collapse ↗':'Multiversal Collapse · Locked'}</button>
       {visited.length!==4&&<div className="missing-worlds">{worlds.map((w,i)=>!visited.includes(i)&&<button key={w.id} onClick={()=>go(w.id,i)}>{portfolio.chapters[i].n} ↗</button>)}</div>}
     </section>
     <footer className="site-footer" data-scroll-reveal="fade"><div><strong>Derry Parmanto</strong><p>Millennia World School · Semester 1</p></div><div className="footer-links">{portfolio.links.map(p=><External pair={p} key={p[0]}/>)}</div></footer>
   </main><div inert={showCollapse||image?true:undefined}><AudioControl/></div>
   <audio id="collapse-effect" src="/audio/snap-effect.mp3" preload="auto" playsInline aria-hidden="true"/>
   {showCollapse&&<Collapse onReset={reset} onClose={closeCollapse}/>}
-  {image&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={event=>{if(event.target===event.currentTarget)setImage(null)}}><button ref={lightboxClose} className="close-dialog" aria-label="Tutup gambar" onClick={()=>setImage(null)}>×</button><img src={image.src} alt={image.alt} referrerPolicy="no-referrer"/></div>}
+  {image&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={event=>{if(event.target===event.currentTarget)setImage(null)}}><button ref={lightboxClose} className="close-dialog" aria-label="Close image" onClick={()=>setImage(null)}>×</button><img src={image.src} alt={image.alt} referrerPolicy="no-referrer"/></div>}
   </>;
 }

@@ -19,7 +19,7 @@ export function MaskLoading(){
       @media(max-width:853px){.doom-mask-loading{left:50%;top:69%;width:min(150px,50vw)}}
       @media(prefers-reduced-motion:reduce){.doom-mask-loading-fill.indeterminate{animation:none;transform:translateX(100%)}}
     `}</style>
-    <span>Memuat 3D mask</span>
+    <span>Loading 3D mask</span>
     <div className="doom-mask-loading-track">
       <i className={`doom-mask-loading-fill${known?'':' indeterminate'}`} style={known?{width:`${Math.min(100,Math.max(0,progress))}%`}:undefined}/>
     </div>

@@ -11,7 +11,7 @@ export function AudioControl(){
     return ()=>{window.removeEventListener('pointerdown',kick);window.removeEventListener('keydown',kick);};
   },[]);
   return <><audio ref={audio} src="/audio/backsound.mp3" preload="metadata" loop playsInline onPlay={()=>{setPlaying(true);started.current=true;setError(false)}} onPause={()=>setPlaying(false)} onEnded={()=>{if(!intentional.current&&audio.current){audio.current.currentTime=0;play()}}} onError={()=>setError(true)}/>
-    <button className="audio-toggle" type="button" title={error?'Audio tidak tersedia':playing?'Jeda musik':'Putar musik'} aria-label={playing?'Jeda musik':'Putar musik'} aria-pressed={playing} onClick={()=>{const el=audio.current;if(!el)return;if(!el.paused){intentional.current=true;el.pause()}else{intentional.current=false;play()}}}>
+    <button className="audio-toggle" type="button" title={error?'Audio unavailable':playing?'Pause music':'Play music'} aria-label={playing?'Pause music':'Play music'} aria-pressed={playing} onClick={()=>{const el=audio.current;if(!el)return;if(!el.paused){intentional.current=true;el.pause()}else{intentional.current=false;play()}}}>
       <span className={playing?'equalizer playing':'equalizer'}><i/><i/><i/></span><span>{error?'Audio error':playing?'Sound on':'Sound off'}</span>
     </button></>;
 }
