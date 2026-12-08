@@ -7,7 +7,7 @@ import logos from './profile-logos.json';
 const skills = [
   {id:'capcut',name:'CapCut',short:'CC',category:'Video editing',detail:'Penyuntingan video dan konten digital.'},
   {id:'lightroom',name:'Adobe Lightroom',short:'Lr',category:'Photo editing',detail:'Pengolahan warna, cahaya, dan tone foto.'},
-  {id:'photoshop',name:'Adobe Photoshop',short:'Ps',category:'Visual design',detail:'Retouching, manipulasi gambar, dan desain visual.'},
+  {id:'photoshop',name:'Adobe Photoshop',short:'Ps',category:'Visual design',detail:'Desain visual dan retouching.'},
   {id:'premiere',name:'Adobe Premiere Pro',short:'Pr',category:'Video editing',detail:'Penyuntingan video dan penyusunan cerita visual.'},
   {id:'filmora',name:'Filmora',short:'Fm',category:'Video editing',detail:'Produksi dan penyuntingan video.'},
   {id:'github',name:'GitHub',short:'GH',category:'Digital workflow',detail:'Pengelolaan source code, versi proyek, dan publikasi website.'},
@@ -97,6 +97,14 @@ export function AboutMe(){
   const [selected,setSelected]=useState<Skill['id']>('capcut');
   const [runNumbers,setRunNumbers]=useState(false);
   const numberRef=useRef<HTMLDivElement>(null);
+  const stageRef=useRef<HTMLDivElement>(null);
+  const [orbitVisible,setOrbitVisible]=useState(false);
+  useEffect(()=>{
+    const stage=stageRef.current;if(!stage)return;
+    if(!('IntersectionObserver' in window)){setOrbitVisible(true);return;}
+    const observer=new IntersectionObserver(([entry])=>setOrbitVisible(Boolean(entry?.isIntersecting)),{threshold:.08});
+    observer.observe(stage);return()=>observer.disconnect();
+  },[]);
   useEffect(()=>{
     const el=numberRef.current;if(!el)return;
     if(!('IntersectionObserver' in window)){setRunNumbers(true);return;}
@@ -106,11 +114,11 @@ export function AboutMe(){
   return <section id="about" className={styles.section} aria-labelledby="about-heading">
     <div className={styles.intro}>
       <div data-scroll-reveal="rise"><p className="eyebrow">ABOUT ME</p><h2 id="about-heading">Behind the mask<span>.</span></h2></div>
-      <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Creative professional</p><p>Saya seorang pekerja kreatif yang menekuni desain visual, editing foto dan video, produksi audio, serta pengembangan konten digital. Saya senang mengolah ide menjadi karya yang komunikatif, menarik, dan mudah dinikmati.</p></div>
+      <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Datawise &amp; Design</p></div>
     </div>
     <div className={styles.profile}>
-      <div className={styles.toolbar} data-scroll-reveal="rise"><h3 id="profile-skills">Skills</h3><p>Pilih aplikasi untuk melihat detail.</p></div>
-      <div className={styles.stage}>
+      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><p>Pilih aplikasi untuk melihat detail.</p></div>
+      <div className={styles.stage} ref={stageRef} data-orbit-visible={orbitVisible?'true':'false'}>
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn} data-scroll-reveal="fade" data-scroll-delay="60">
           <button type="button" className={styles.portraitFrame} onClick={togglePortrait} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
@@ -125,18 +133,16 @@ export function AboutMe(){
           <p className={styles.portraitCredit}>AI-assisted portrait</p>
           <audio ref={effectRef} src="/audio/doom-reveal-v32.mp3" preload="auto" playsInline aria-hidden="true"/>
         </div>
-        <div className={styles.orbitSkills} role="group" aria-labelledby="profile-skills">
+        <div className={styles.orbitSkills} aria-label="Software skills">
           {skills.map((item,i)=>{
             const active=selected===item.id;
-            const nameId=`skill-${item.id}-name`;
-            const detailId=`skill-${item.id}-detail`;
-            return <button type="button" key={item.id} data-scroll-reveal="fade" data-scroll-delay={(i%4)*45} className={styles.skillNode} aria-pressed={active} aria-labelledby={nameId} aria-describedby={detailId} onClick={()=>setSelected(item.id)}>
-              <SoftwareLogo item={item}/>
+            return <button type="button" key={item.id} data-scroll-reveal="fade" data-scroll-delay={(i%4)*45} className={`${styles.skillNode} ${styles['position'+i]} ${active?styles.active:''}`} aria-pressed={active} aria-controls={`skill-detail-${item.id}`} onClick={()=>setSelected(item.id)}>
+              <span className={styles.skillIconMotion}><SoftwareLogo item={item}/></span>
               <span className={styles.skillCopy}>
-                <span id={nameId} className={styles.skillName}>{item.name}</span>
-                <span id={detailId} hidden={!active}>
+                <span className={styles.skillName}>{item.name}</span>
+                <span id={`skill-detail-${item.id}`} className={styles.skillDescription} hidden={!active}>
                   <span className={styles.skillCategory}>{item.category}</span>
-                  <span className={styles.skillDescription}>{item.detail}</span>
+                  <span className={styles.skillDetail}>{item.detail}</span>
                 </span>
               </span>
             </button>;
