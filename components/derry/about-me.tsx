@@ -132,7 +132,7 @@ export function AboutMe(){
           </button>)}
         </div>
       </div>
-      <div className={styles.detail} data-scroll-reveal="rise" id="profile-skill-detail" aria-live="polite" aria-atomic="true"><SoftwareLogo key={choice.id} item={choice}/><div><span className={styles.detailKicker}>{choice.category}</span><h4>{choice.name}</h4><p>{choice.detail}</p></div></div>
+      <div className={styles.detail} data-scroll-reveal="rise" id="profile-skill-detail" aria-live="polite" aria-atomic="true"><SoftwareLogo key={choice.id} item={choice}/><div className={styles.detailIdentity}><span className={styles.detailKicker}>{choice.category}</span><h4>{choice.name}</h4></div><p className={styles.detailDescription}>{choice.detail}</p></div>
       <div className={styles.numbersBoard} ref={numberRef}>
         <div className={styles.numbersHead} data-scroll-reveal="rise"><p className="eyebrow">EXPERIENCE</p><h3>By the numbers<span>.</span></h3></div>
         <div className={styles.numbersGrid}>{facts.map((item,i)=><article className={styles.numberItem} data-scroll-reveal="rise" data-scroll-delay={i*60} key={item.id}><span className={styles.numberIndex}>0{i+1}</span><strong><CountUp value={item.value} run={runNumbers} delay={i*120}/></strong><span className={styles.numberLabel}>{item.label}</span><i className={`${styles.numberLine} ${runNumbers?styles.numberLineOn:''}`} style={{transitionDelay:`${i*120}ms`}} aria-hidden="true"/></article>)}</div>

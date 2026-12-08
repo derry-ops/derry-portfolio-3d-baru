@@ -3,10 +3,35 @@ export type Pair = [string,string];
 export type Block = {
   h:string; p?:string; ph?:number; imgs?:string[]; stats?:Pair[]; links?:Pair[];
   embed?:{src?:string; w?:number; tiktok?:string}; folders?:Pair[]; videos?:string[];
-  badges?:Pair[]; items?:Pair[]; pdf?:string; photos?:string[]; more?:Pair;
+  badges?:Pair[]; photos?:string[]; more?:Pair;
 };
 export type Chapter = {n:string; c:string; logo:string; blocks:Block[]};
-export const portfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};
+const sourcePortfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};
+
+// Add only user-reported activity titles. Preserve all existing JSON content.
+// No issuer, date, credential ID, completion claim, image or URL is inferred.
+const reportedActivities = [
+  {parent:'Professional Development & Achievements', title:'Pilot Drone Certification'},
+  {parent:'Projects & Courses', title:'Mitigating Workplace Stress'},
+];
+const normalize = (value:string) => value.trim().toLowerCase();
+export const portfolio = {
+  ...sourcePortfolio,
+  chapters: sourcePortfolio.chapters.map(chapter => {
+    if(normalize(chapter.n)!=='highlights') return chapter;
+    let blocks = chapter.blocks;
+    for(const activity of reportedActivities){
+      const title = normalize(activity.title);
+      const exists = blocks.some(block => normalize(block.h)===title ||
+        [...(block.links??[]), ...(block.folders??[]), ...(block.badges??[])].some(pair=>normalize(pair[0])===title));
+      if(exists) continue;
+      blocks = blocks.map(block => normalize(block.h)===normalize(activity.parent)
+        ? {...block,links:[...(block.links??[]),[activity.title,''] as Pair]}
+        : block);
+    }
+    return {...chapter,blocks};
+  }),
+};
 export const worlds = [
   {id:'social',accent:'#c99dff',tag:'01 / SIGNAL',subtitle:'Jangkauan, interaksi, dan performa kanal digital.'},
   {id:'scope',accent:'#ff9393',tag:'02 / ARCHIVE',subtitle:'Dokumen, desain, dan produksi video.'},

@@ -40,3 +40,9 @@
 .centerProgress{height:2px;background:transparent;overflow:hidden}.centerProgress i{display:block;height:100%;background:#81dfad;transition:width .35s ease}
 @media(max-width:640px){.centerNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 9px;max-width:410px;padding:7px 13px;min-height:0}.centerNav a{padding:8px 0;font-size:11px}.centerNav a[aria-current="location"]:after{bottom:3px;left:12%;right:12%}}
 @media(prefers-reduced-motion:reduce){.centerProgress i,.centerNav a{transition:none!important}}
+
+/* V34: skill information remains a single compact row on wide screens. */
+.detail{display:grid;grid-template-columns:48px minmax(160px,.95fr) minmax(0,1.6fr);align-items:center;column-gap:clamp(14px,2.2vw,32px);row-gap:8px;min-height:86px;padding:16px 0}
+.detailIdentity{min-width:0;overflow-wrap:anywhere}.detailIdentity .detailKicker{display:block;line-height:1.4}.detailIdentity h4{margin-top:3px;font-size:clamp(18px,2vw,25px)}
+.detail .detailDescription{margin:0;min-width:0;max-width:64ch;padding:0 0 0 clamp(14px,2vw,26px);border-left:1px solid #ffffff1c;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:540px){.detail{grid-template-columns:42px minmax(0,1fr);column-gap:12px;row-gap:8px;padding:14px 0;min-height:0}.detail .softwareLogo{width:42px;height:42px}.detail .detailDescription{grid-column:2;padding:0;border:0;font-size:12px}.detailIdentity h4{font-size:18px}}
