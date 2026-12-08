@@ -1,0 +1,3 @@
+PATCH V35 - Insight Instagram, Facebook, TikTok + Data Master PDF
+Pasang SETELAH patch V34 (file yang sama ditimpa lagi). Upload folder app, components, constants, public ke repo GitHub (Add file > Upload files), commit, cek Vercel.
+Isi: constants/derry-portfolio.json, components/derry/data.ts, components/derry/content.tsx, app/globals.css, public/media/data-master-semester-1.pdf (7 MB).

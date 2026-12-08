@@ -25,29 +25,41 @@
       "blocks": [
         {
           "h": "Instagram",
-          "p": "Insights",
+          "p": "Insights Juli–Desember 2026",
           "ph": 0,
           "imgs": [],
           "stats": [
             [
-              "20.6k",
-              "Follower"
+              "20,775",
+              "Follower (lifetime)"
             ],
             [
-              "23,300+",
-              "Profile visit"
+              "1.2M",
+              "Views"
             ],
             [
-              "2,000+",
-              "Total click (semua post)"
+              "140.8K",
+              "Viewers (reach)"
             ],
             [
-              "92,000+",
-              "Total reach"
+              "11.4K",
+              "Interaksi konten"
             ],
             [
-              "874,900+",
-              "Total impressions"
+              "26.9K",
+              "Kunjungan profil"
+            ],
+            [
+              "8.3K",
+              "Klik tautan"
+            ],
+            [
+              "865",
+              "Follow baru"
+            ],
+            [
+              "77.3%",
+              "Audiens perempuan · 25–34 tahun terbanyak"
             ]
           ],
           "links": [
@@ -56,8 +68,8 @@
               "https://www.instagram.com/millennia_ws/"
             ],
             [
-              "Data Master",
-              "https://canva.link/jdhr1k8olc823p6"
+              "Data Master (PDF)",
+              "/media/data-master-semester-1.pdf"
             ]
           ],
           "embed": {
@@ -66,29 +78,97 @@
           }
         },
         {
+          "h": "Story Time & Studio Hour",
+          "p": "46 reel (40 Story Time, 6 Studio Hour), data 24 Juli–29 November 2026. Story Time menyumbang 88% dari seluruh views.",
+          "ph": 0,
+          "imgs": [],
+          "stats": [
+            [
+              "46",
+              "Reel"
+            ],
+            [
+              "38,765",
+              "Views"
+            ],
+            [
+              "25,389",
+              "Reach (dijumlah per post)"
+            ],
+            [
+              "1,843",
+              "Engagement"
+            ],
+            [
+              "7.26%",
+              "Engagement rate"
+            ],
+            [
+              "843",
+              "Rata-rata views per post"
+            ]
+          ]
+        },
+        {
+          "h": "Messaging & Audiens",
+          "p": "Pesan masuk dan profil audiens Instagram, Juli–Desember 2026.",
+          "ph": 0,
+          "imgs": [],
+          "stats": [
+            [
+              "333",
+              "Total kontak"
+            ],
+            [
+              "741",
+              "Percakapan dimulai"
+            ],
+            [
+              "121",
+              "Kontak baru"
+            ],
+            [
+              "73.5%",
+              "Response rate"
+            ],
+            [
+              "2h 21m",
+              "Response time"
+            ],
+            [
+              "70.4%",
+              "Audiens dari Indonesia"
+            ],
+            [
+              "11%",
+              "Kota teratas: Jakarta"
+            ]
+          ]
+        },
+        {
           "h": "Facebook",
           "ph": 0,
           "imgs": [],
           "stats": [
             [
-              "660",
-              "Total page likes"
-            ],
-            [
-              "16.000+",
+              "36.9K",
               "Views"
             ],
             [
-              "101+",
-              "Link clicks"
+              "26.6K",
+              "Viewers"
             ],
             [
-              "422+",
-              "Visits"
-            ],
-            [
-              "70",
+              "25",
               "Interaksi konten"
+            ],
+            [
+              "17",
+              "3-second views"
+            ],
+            [
+              "5m 10s",
+              "Watch time"
             ]
           ],
           "links": [
@@ -100,7 +180,8 @@
           "embed": {
             "src": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FMillenniaWS&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false",
             "w": 500
-          }
+          },
+          "p": "Insights Juli–Desember 2026"
         },
         {
           "h": "YouTube",
@@ -141,16 +222,24 @@
           "imgs": [],
           "stats": [
             [
-              "–",
-              "Follower"
+              "18,467",
+              "Video views"
             ],
             [
-              "–",
-              "Views"
+              "800",
+              "Profile views"
             ],
             [
-              "–",
+              "129",
               "Likes"
+            ],
+            [
+              "17",
+              "Comments"
+            ],
+            [
+              "41",
+              "Shares"
             ]
           ],
           "links": [
@@ -161,7 +250,8 @@
           ],
           "embed": {
             "tiktok": "millenniaws"
-          }
+          },
+          "p": "Data 1 Juli–6 Desember 2026 (TikTok Studio)"
         },
         {
           "h": "Google My Business",
@@ -199,6 +289,19 @@
             "src": "https://maps.google.com/maps?q=-6.2998397,106.7320369(Millennia+World+School)&z=16&output=embed",
             "w": 1000
           }
+        },
+        {
+          "h": "Data Master Semester 1",
+          "p": "Laporan lengkap Instagram & Facebook, Juli–Desember 2026 (13 halaman).",
+          "ph": 0,
+          "imgs": [],
+          "pdf": "/media/data-master-semester-1.pdf",
+          "links": [
+            [
+              "Buka / unduh PDF",
+              "/media/data-master-semester-1.pdf"
+            ]
+          ]
         }
       ]
     },

@@ -31,3 +31,6 @@ main{position:relative;z-index:2}.hero{min-height:calc(100svh - 74px);position:r
 .work-log{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;max-width:720px}
 .work-log li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(0,0,0,.28);font-size:.9rem}
 .work-log small{opacity:.75;white-space:nowrap}
+
+.pdf-viewer{margin-top:16px;width:100%;max-width:1000px;aspect-ratio:16/9;min-height:320px;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.35)}
+.pdf-viewer iframe{width:100%;height:100%;border:0;display:block}
