@@ -41,9 +41,59 @@ function SoftwareLogo({item}:{item:Skill}) {
   </span>;
 }
 
+// Play the reveal voice only from a trusted click. Never restart paused music.
+let finishReveal: (() => void) | undefined;
+export function stopRevealSound(){finishReveal?.()}
+function playRevealSound(effect: HTMLAudioElement){
+  stopRevealSound();
+  const music=document.querySelector<HTMLAudioElement>('audio[src="/audio/backsound.mp3"]');
+  const previousVolume=music?.volume ?? .45;
+  const duckedVolume=Math.min(previousVolume,.10);
+  let timeout:number|undefined;
+  const finish=()=>{
+    if(finishReveal!==finish)return;
+    finishReveal=undefined;
+    if(timeout!==undefined)window.clearTimeout(timeout);
+    effect.removeEventListener('ended',finish);
+    effect.removeEventListener('error',finish);
+    document.removeEventListener('visibilitychange',onVisibility);
+    effect.pause();
+    try{effect.currentTime=0}catch{}
+    if(music){try{if(music.volume===duckedVolume)music.volume=previousVolume}catch{}}
+  };
+  const onVisibility=()=>{if(document.hidden)finish()};
+  finishReveal=finish;
+  if(music){try{music.volume=duckedVolume}catch{}}
+  effect.addEventListener('ended',finish,{once:true});
+  effect.addEventListener('error',finish,{once:true});
+  document.addEventListener('visibilitychange',onVisibility);
+  // Safety cleanup even if the browser fails to dispatch ended/error.
+  timeout=window.setTimeout(finish,Math.max(12000,(Number.isFinite(effect.duration)?effect.duration+2:12)*1000));
+  try{
+    effect.currentTime=0;
+    effect.loop=false;
+    effect.volume=1;
+    void effect.play().catch(finish);
+  }catch{finish()}
+}
+
 export function AboutMe(){
-  // The supplied portrait is fixed; only the separately aligned mask layer changes.
+  // The two supplied portraits share one fixed, feathered frame.
   const [masked,setMasked]=useState(true);
+  const [revealCycle,setRevealCycle]=useState(0);
+  const effectRef=useRef<HTMLAudioElement>(null);
+  useEffect(()=>()=>stopRevealSound(),[]);
+  const togglePortrait=()=>{
+    if(masked){
+      // Start sound in the click handler, not in an effect (browser autoplay policy).
+      if(effectRef.current)playRevealSound(effectRef.current);
+      setRevealCycle(n=>n+1);
+      setMasked(false);
+    }else{
+      stopRevealSound();
+      setMasked(true);
+    }
+  };
   const [selected,setSelected]=useState<Skill['id']>('capcut');
   const [runNumbers,setRunNumbers]=useState(false);
   const numberRef=useRef<HTMLDivElement>(null);
@@ -64,15 +114,17 @@ export function AboutMe(){
       <div className={styles.stage}>
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn}>
-          <button type="button" className={styles.portraitFrame} onClick={()=>setMasked(v=>!v)} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
+          <button type="button" className={styles.portraitFrame} onClick={togglePortrait} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
             <span className={styles.portraitArt} aria-hidden="true">
-              <img className={styles.portrait} src="/images/doom-profile-v30.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
-              <span className={`${styles.maskLining} ${!masked?styles.liningHidden:''}`}/>
-              <img className={`${styles.maskOverlay} ${!masked?styles.maskHidden:''}`} src="/images/doom-mask-v30.webp" width={234} height={281} alt="" loading="eager" decoding="async" draggable={false}/>
+              <img className={styles.portrait} src="/images/doom-profile-revealed-v32.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
+              <img className={`${styles.portrait} ${styles.maskedPortrait} ${!masked?styles.maskHidden:''}`} src="/images/doom-profile-masked-v32.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
+              {!masked&&<span key={revealCycle} className={styles.revealGlow}/>}
             </span>
+            {!masked&&<span key={`halo-${revealCycle}`} className={styles.revealHalo} aria-hidden="true"/>}
             <span className={styles.revealLabel}>{masked?'Click to reveal':'Click to mask'} <span aria-hidden="true">↗</span></span>
           </button>
           <p className={styles.portraitCredit}>AI-assisted portrait</p>
+          <audio ref={effectRef} src="/audio/doom-reveal-v32.mp3" preload="auto" playsInline aria-hidden="true"/>
         </div>
         <div className={styles.orbitSkills} aria-label="Software skills">
           {skills.map((item,i)=><button type="button" key={item.id} className={`${styles.skillNode} ${styles['position'+i]} ${selected===item.id?styles.active:''}`} aria-pressed={selected===item.id} aria-controls="profile-skill-detail" onClick={()=>setSelected(item.id)}>

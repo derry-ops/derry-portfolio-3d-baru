@@ -5,7 +5,7 @@ import {motion,useReducedMotion} from 'motion/react';
 import {fadeInUpSmall,VIEWPORT_ONCE} from '@/animations/scroll-animations';
 import {portfolio,worlds,type Chapter} from './data';
 import {SceneLayer} from './scene-layer';
-import {AboutMe} from './about-me';
+import {AboutMe,stopRevealSound} from './about-me';
 import profileStyles from './about-me.module.css';
 import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
@@ -53,7 +53,7 @@ export default function Portfolio(){
   useEffect(()=>{if(image){lightboxClose.current?.focus();}const e=(ev:KeyboardEvent)=>{if(ev.key==='Escape'){setImage(null);lastFocused.current?.focus()}};if(image)window.addEventListener('keydown',e);return()=>window.removeEventListener('keydown',e)},[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
   const go=(id:string,index?:number)=>{if(index!==undefined)mark(index);setCurrent(id);document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});try{history.replaceState(null,'',`#${id}`)}catch{/* iframe may restrict */}};
-  const reset=()=>{stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
+  const reset=()=>{stopRevealSound();stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const pct=visited.length*25;
@@ -78,7 +78,7 @@ export default function Portfolio(){
     <AboutMe/>
     <div className="chapters">{portfolio.chapters.map((c,i)=><ChapterView key={c.n} chapter={c} index={i} onImage={openImage} visited={visited.includes(i)} mark={()=>mark(i)}/>)}</div>
     <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow">THE FINAL INCURSION</p><h2>Multiversal<br/>Collapse<span>.</span></h2><p>Jelajahi keempat realitas untuk membuka ending portofolio.</p><div className="finale-progress" aria-label={`${visited.length} dari 4 realitas`}><div className="finale-progress-text"><span>{visited.length} dari 4 realitas</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
-      <button ref={collapseTrigger} className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Mulai Multiversal Collapse ↗':'Multiversal Collapse · terkunci'}</button>
+      <button ref={collapseTrigger} className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;stopRevealSound();playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Mulai Multiversal Collapse ↗':'Multiversal Collapse · terkunci'}</button>
       {visited.length!==4&&<div className="missing-worlds">{worlds.map((w,i)=>!visited.includes(i)&&<button key={w.id} onClick={()=>go(w.id,i)}>{portfolio.chapters[i].n} ↗</button>)}</div>}
     </section>
     <footer className="site-footer"><div><strong>Derry Parmanto</strong><p>Millennia World School · Semester 1</p></div><div className="footer-links">{portfolio.links.map(p=><External pair={p} key={p[0]}/>)}</div></footer>
