@@ -50,7 +50,17 @@ export default function Portfolio(){
     if(about)aboutIO.observe(about);
     return()=>{io.disconnect();homeIO.disconnect();aboutIO.disconnect()};
   },[]);
-  useEffect(()=>{if(image){lightboxClose.current?.focus();}const e=(ev:KeyboardEvent)=>{if(ev.key==='Escape'){setImage(null);lastFocused.current?.focus()}};if(image)window.addEventListener('keydown',e);return()=>window.removeEventListener('keydown',e)},[image]);
+  useEffect(()=>{
+    if(!image){
+      lastFocused.current?.focus();
+      lastFocused.current=null;
+      return;
+    }
+    lightboxClose.current?.focus();
+    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setImage(null)};
+    window.addEventListener('keydown',closeOnEscape);
+    return()=>window.removeEventListener('keydown',closeOnEscape);
+  },[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
   const go=(id:string,index?:number)=>{if(index!==undefined)mark(index);setCurrent(id);document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});try{history.replaceState(null,'',`#${id}`)}catch{/* iframe may restrict */}};
   const reset=()=>{stopRevealSound();stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
@@ -85,6 +95,6 @@ export default function Portfolio(){
   </main><div inert={showCollapse||image?true:undefined}><AudioControl/></div>
   <audio id="collapse-effect" src="/audio/snap-effect.mp3" preload="auto" playsInline aria-hidden="true"/>
   {showCollapse&&<Collapse onReset={reset} onClose={closeCollapse}/>}
-  {image&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={()=>{setImage(null);lastFocused.current?.focus()}}><button ref={lightboxClose} className="close-dialog" aria-label="Tutup gambar" onClick={()=>{setImage(null);lastFocused.current?.focus()}}>×</button><img onClick={e=>e.stopPropagation()} src={image.src} alt={image.alt} referrerPolicy="no-referrer"/></div>}
+  {image&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={event=>{if(event.target===event.currentTarget)setImage(null)}}><button ref={lightboxClose} className="close-dialog" aria-label="Tutup gambar" onClick={()=>setImage(null)}>×</button><img src={image.src} alt={image.alt} referrerPolicy="no-referrer"/></div>}
   </>;
 }

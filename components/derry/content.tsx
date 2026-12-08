@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import {useEffect,useState} from 'react';
 import type {Block, Pair} from './data';
+import {TrelloLog} from './trello-log';
 export function Counter({value}:{value:string}){
   const [display,setDisplay]=useState(value);
   useEffect(()=>{
@@ -57,6 +58,7 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.pdf&&<div className="pdf-viewer" data-scroll-reveal="rise"><iframe src={block.pdf+'#view=FitH'} title={block.h} loading="lazy"/></div>}
     {block.items&&<ul className="work-log" data-scroll-reveal="fade">{block.items.map(([title,status])=><li key={title}><span>{title}</span><small>{status}</small></li>)}</ul>}
     {block.links&&<div className="link-list" data-scroll-reveal="fade">{block.links.map(p=><External key={p[0]} pair={p}/>)}</div>}
+    {block.trello&&<TrelloLog log={block.trello} onImage={onImage}/>}
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}

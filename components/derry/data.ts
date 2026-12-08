@@ -1,5 +1,17 @@
 import raw from '@/constants/derry-portfolio.json';
 export type Pair = [string,string];
+export type TrelloWorkLog = {
+  overview: string;
+  projects: {
+    number: number;
+    title: string;
+    status: string;
+    date: string;
+    dateLabel: string;
+    thumbnail?: { src: string; alt: string };
+    fallback?: string;
+  }[];
+};
 export type Block = {
   h: string;
   p?: string;
@@ -19,6 +31,7 @@ export type Block = {
   more?: Pair;
   pdf?: string;
   items?: Pair[];
+  trello?: TrelloWorkLog;
 };
 export type Chapter = {n:string; c:string; logo:string; blocks:Block[]};
 const sourcePortfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};

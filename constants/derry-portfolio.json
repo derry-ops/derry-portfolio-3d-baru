@@ -490,132 +490,60 @@
           ]
         },
         {
-          "h": "Well-Organized Content Plan",
-          "p": "Rencana konten media sosial dikelola secara teratur dengan pembaruan konten rutin. Performa stabil dan keterlibatan audiens terjaga. Kolaborasi dengan Mr. Farhan membantu strategi konten berjalan konsisten.",
-          "ph": 1,
-          "imgs": [],
+          "h": "Well-Organized Content Plan & Work Log Trello",
+          "p": "Saya dan Mr. Farhan mengelola rencana konten Instagram. Pekerjaan media dan desain dicatat di board Media & Design MWS.",
+          "trello": {
+            "overview": "/media/trello/porto-kebutuhan-2026.webp",
+            "projects": [
+              {
+                "number": 39,
+                "title": "Script video for School Community",
+                "status": "Work In Progress",
+                "date": "2026-08-05",
+                "dateLabel": "Aktivitas terakhir",
+                "fallback": "Tanpa lampiran pada ekspor"
+              },
+              {
+                "number": 99,
+                "title": "Student Pickup Card Holder mockup",
+                "status": "Backlog/To DO",
+                "date": "2026-07-31",
+                "dateLabel": "Aktivitas terakhir",
+                "fallback": "Pratinjau belum tersedia"
+              },
+              {
+                "number": 145,
+                "title": "Instagram Content Plan (New)",
+                "status": "Social Media",
+                "date": "2026-07-29",
+                "dateLabel": "Dibuat",
+                "thumbnail": {
+                  "src": "/media/trello/inside-our-makerspace.webp",
+                  "alt": "Sampul carousel Inside Our Makerspace"
+                }
+              },
+              {
+                "number": 88,
+                "title": "Content planner - Instagram",
+                "status": "DONE",
+                "date": "2026-07-27",
+                "dateLabel": "Selesai",
+                "fallback": "Pratinjau belum tersedia"
+              },
+              {
+                "number": 61,
+                "title": "School Corridor Poster MWS",
+                "status": "Approved",
+                "date": "2026-07-17",
+                "dateLabel": "Aktivitas terakhir",
+                "fallback": "Pratinjau belum tersedia"
+              }
+            ]
+          },
           "links": [
             [
               "Source File",
               "https://docs.google.com/spreadsheets/d/1TxK1X7O46x7Ambg2e2T1W3PR2I1qSf7yEj4n1s-Nmrw/edit?usp=sharing"
-            ]
-          ]
-        },
-        {
-          "h": "Work Log Media & Design (Trello)",
-          "p": "Rekap kartu kerja saya di board Media & Design MWS, Juli–Desember 2026.",
-          "ph": 0,
-          "imgs": [],
-          "stats": [
-            [
-              "21",
-              "Kartu kerja"
-            ],
-            [
-              "17",
-              "Selesai / disetujui / terbit"
-            ],
-            [
-              "8",
-              "Printout Design"
-            ],
-            [
-              "3",
-              "IG Post"
-            ],
-            [
-              "2",
-              "Video"
-            ],
-            [
-              "1",
-              "Poster / Information Design"
-            ]
-          ],
-          "items": [
-            [
-              "Gate & Giant Banner",
-              "Selesai"
-            ],
-            [
-              "ID Card Employee & Student",
-              "Selesai"
-            ],
-            [
-              "Journal & Integral Bulk Order",
-              "Selesai"
-            ],
-            [
-              "Ms Mahrukh Speech",
-              "Selesai"
-            ],
-            [
-              "Harvard Course – Material Download",
-              "Selesai"
-            ],
-            [
-              "Mea Flyer",
-              "Selesai"
-            ],
-            [
-              "QT & Open House Dokumentasi",
-              "Selesai"
-            ],
-            [
-              "Umbul-umbul Spam",
-              "Selesai"
-            ],
-            [
-              "Post Instagram – The Culture We Practise Everyday",
-              "Selesai"
-            ],
-            [
-              "Content Plan",
-              "Selesai"
-            ],
-            [
-              "Digital Citizenship Week – Banner",
-              "Disetujui"
-            ],
-            [
-              "Every Role Shapes a Child's Day (poster)",
-              "Disetujui"
-            ],
-            [
-              "Stiker Parkir Prioritas",
-              "Disetujui"
-            ],
-            [
-              "Video Reels–TikTok",
-              "Disetujui"
-            ],
-            [
-              "Presentasi PBL 201",
-              "Disetujui"
-            ],
-            [
-              "Keychains 2026",
-              "Disetujui"
-            ],
-            [
-              "PosDis Parenting Tools – Card",
-              "Terbit / dicetak"
-            ],
-            [
-              "Signage MWS Front – Design Mockup",
-              "Menunggu persetujuan"
-            ],
-            [
-              "Instagram Cinematic Series (Iklan)",
-              "Dikerjakan"
-            ],
-            [
-              "Isi Konten Web",
-              "Dikerjakan"
-            ],
-            [
-              "Instagram Content Plan (New)",
-              "Rencana"
             ]
           ]
         },
