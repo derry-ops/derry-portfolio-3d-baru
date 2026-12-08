@@ -2,9 +2,9 @@
 /* eslint-disable @next/next/no-img-element */
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {motion,useReducedMotion} from 'motion/react';
-import {fadeInUpSmall,VIEWPORT_ONCE} from '@/animations/scroll-animations';
 import {portfolio,worlds,type Chapter} from './data';
 import {SceneLayer} from './scene-layer';
+import {ScrollMotion} from './scroll-motion';
 import {AboutMe,stopRevealSound} from './about-me';
 import profileStyles from './about-me.module.css';
 import {AudioControl} from './audio';
@@ -21,17 +21,17 @@ const goldTitle: CSSProperties = {
 };
 
 function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:Chapter;onImage:(src:string,alt:string)=>void;visited:boolean;mark:()=>void}){
-  const w=worlds[index];const [active,setActive]=useState(0);const reduced=useReducedMotion();
+  const w=worlds[index];const [active,setActive]=useState(0);
   return <section id={w.id} className={`chapter chapter-${index}`} style={{'--accent':w.accent} as CSSProperties} aria-labelledby={`${w.id}-heading`}>
-    <motion.div className="chapter-heading" initial={reduced?false:'hidden'} whileInView="visible" viewport={VIEWPORT_ONCE} variants={fadeInUpSmall}>
+    <div className="chapter-heading" data-scroll-reveal="rise">
       <div className="chapter-label"><span className="index-line"/>{w.tag} <span className="visited-mark"><VisitEmblem visited={visited}/></span></div>
       <h2 id={`${w.id}-heading`} data-chapter={index}>{chapter.n}</h2><p>{w.subtitle}</p>
       <nav className="section-tabs" aria-label={`Bagian ${chapter.n}`}>
         {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>{setActive(k);mark()}}>{b.h}</button>)}
       </nav>
-    </motion.div>
+    </div>
     <div className="chapter-panel"><div className="panel-kicker"><span>{chapter.n}</span><span>{String(active+1).padStart(2,'0')} / {String(chapter.blocks.length).padStart(2,'0')}</span></div>
-      <div className="block-wrap" key={`${w.id}-${active}`}><ContentBlock block={chapter.blocks[active]} onImage={onImage}/></div>
+      <div className="block-wrap" style={{animation:'none'}} key={`${w.id}-${active}`}><ContentBlock block={chapter.blocks[active]} onImage={onImage}/></div>
       {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>setActive(a=>Math.max(0,a-1))}>← Sebelumnya</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>{mark();setActive(a=>Math.min(chapter.blocks.length-1,a+1))}}>Berikutnya →</button></div>}
     </div>
   </section>;
@@ -57,7 +57,7 @@ export default function Portfolio(){
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const pct=visited.length*25;
-  return <><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
+  return <><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
   <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
     <nav className={profileStyles.centerNav} aria-label="Navigasi utama">
       <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>
@@ -77,11 +77,11 @@ export default function Portfolio(){
     </section>
     <AboutMe/>
     <div className="chapters">{portfolio.chapters.map((c,i)=><ChapterView key={c.n} chapter={c} index={i} onImage={openImage} visited={visited.includes(i)} mark={()=>mark(i)}/>)}</div>
-    <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow">THE FINAL INCURSION</p><h2>Multiversal<br/>Collapse<span>.</span></h2><p>Jelajahi keempat realitas untuk membuka ending portofolio.</p><div className="finale-progress" aria-label={`${visited.length} dari 4 realitas`}><div className="finale-progress-text"><span>{visited.length} dari 4 realitas</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
-      <button ref={collapseTrigger} className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;stopRevealSound();playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Mulai Multiversal Collapse ↗':'Multiversal Collapse · terkunci'}</button>
+    <section className="finale" id="ending" style={collapseBackdrop}><p className="eyebrow" data-scroll-reveal="rise">THE FINAL INCURSION</p><h2 data-scroll-reveal="rise" data-scroll-delay="60">Multiversal<br/>Collapse<span>.</span></h2><p data-scroll-reveal="rise" data-scroll-delay="110">Jelajahi keempat realitas untuk membuka ending portofolio.</p><div className="finale-progress" data-scroll-reveal="fade" data-scroll-delay="140" aria-label={`${visited.length} dari 4 realitas`}><div className="finale-progress-text"><span>{visited.length} dari 4 realitas</span><strong>{pct}%</strong></div><div className="finale-track"><i style={{width:`${pct}%`}}/></div></div>
+      <button ref={collapseTrigger} data-scroll-reveal="rise" data-scroll-delay="180" className="primary-button" disabled={visited.length!==4} onClick={()=>{if(visited.length!==4||showCollapse)return;stopRevealSound();playCollapseSound();setShowCollapse(true)}}>{visited.length===4?'Mulai Multiversal Collapse ↗':'Multiversal Collapse · terkunci'}</button>
       {visited.length!==4&&<div className="missing-worlds">{worlds.map((w,i)=>!visited.includes(i)&&<button key={w.id} onClick={()=>go(w.id,i)}>{portfolio.chapters[i].n} ↗</button>)}</div>}
     </section>
-    <footer className="site-footer"><div><strong>Derry Parmanto</strong><p>Millennia World School · Semester 1</p></div><div className="footer-links">{portfolio.links.map(p=><External pair={p} key={p[0]}/>)}</div></footer>
+    <footer className="site-footer" data-scroll-reveal="fade"><div><strong>Derry Parmanto</strong><p>Millennia World School · Semester 1</p></div><div className="footer-links">{portfolio.links.map(p=><External pair={p} key={p[0]}/>)}</div></footer>
   </main><div inert={showCollapse||image?true:undefined}><AudioControl/></div>
   <audio id="collapse-effect" src="/audio/snap-effect.mp3" preload="auto" playsInline aria-hidden="true"/>
   {showCollapse&&<Collapse onReset={reset} onClose={closeCollapse}/>}

@@ -106,14 +106,14 @@ export function AboutMe(){
   },[]);
   return <section id="about" className={styles.section} aria-labelledby="about-heading">
     <div className={styles.intro}>
-      <div><p className="eyebrow">ABOUT ME</p><h2 id="about-heading">Behind the mask<span>.</span></h2></div>
-      <div className={styles.bio}><h3>Derry Parmanto</h3><p className={styles.role}>Creative professional</p><p>Saya seorang pekerja kreatif yang menekuni desain visual, editing foto dan video, produksi audio, serta pengembangan konten digital. Saya senang mengolah ide menjadi karya yang komunikatif, menarik, dan mudah dinikmati.</p></div>
+      <div data-scroll-reveal="rise"><p className="eyebrow">ABOUT ME</p><h2 id="about-heading">Behind the mask<span>.</span></h2></div>
+      <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Creative professional</p><p>Saya seorang pekerja kreatif yang menekuni desain visual, editing foto dan video, produksi audio, serta pengembangan konten digital. Saya senang mengolah ide menjadi karya yang komunikatif, menarik, dan mudah dinikmati.</p></div>
     </div>
     <div className={styles.profile}>
-      <div className={styles.toolbar}><h3>Skills</h3><p>Klik logo aplikasi untuk melihat detail.</p></div>
+      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><p>Klik logo aplikasi untuk melihat detail.</p></div>
       <div className={styles.stage}>
         <div className={styles.orbitLine} aria-hidden="true"/>
-        <div className={styles.portraitColumn}>
+        <div className={styles.portraitColumn} data-scroll-reveal="fade" data-scroll-delay="60">
           <button type="button" className={styles.portraitFrame} onClick={togglePortrait} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
             <span className={styles.portraitArt} aria-hidden="true">
               <img className={styles.portrait} src="/images/doom-profile-revealed-v32.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
@@ -127,15 +127,15 @@ export function AboutMe(){
           <audio ref={effectRef} src="/audio/doom-reveal-v32.mp3" preload="auto" playsInline aria-hidden="true"/>
         </div>
         <div className={styles.orbitSkills} aria-label="Software skills">
-          {skills.map((item,i)=><button type="button" key={item.id} className={`${styles.skillNode} ${styles['position'+i]} ${selected===item.id?styles.active:''}`} aria-pressed={selected===item.id} aria-controls="profile-skill-detail" onClick={()=>setSelected(item.id)}>
+          {skills.map((item,i)=><button type="button" key={item.id} data-scroll-reveal="fade" data-scroll-delay={(i%4)*45} className={`${styles.skillNode} ${styles['position'+i]} ${selected===item.id?styles.active:''}`} aria-pressed={selected===item.id} aria-controls="profile-skill-detail" onClick={()=>setSelected(item.id)}>
             <SoftwareLogo item={item}/><span className={styles.skillName}>{item.name}</span>
           </button>)}
         </div>
       </div>
-      <div className={styles.detail} id="profile-skill-detail" aria-live="polite" aria-atomic="true"><SoftwareLogo key={choice.id} item={choice}/><div><span className={styles.detailKicker}>{choice.category}</span><h4>{choice.name}</h4><p>{choice.detail}</p></div></div>
+      <div className={styles.detail} data-scroll-reveal="rise" id="profile-skill-detail" aria-live="polite" aria-atomic="true"><SoftwareLogo key={choice.id} item={choice}/><div><span className={styles.detailKicker}>{choice.category}</span><h4>{choice.name}</h4><p>{choice.detail}</p></div></div>
       <div className={styles.numbersBoard} ref={numberRef}>
-        <div className={styles.numbersHead}><p className="eyebrow">EXPERIENCE</p><h3>By the numbers<span>.</span></h3></div>
-        <div className={styles.numbersGrid}>{facts.map((item,i)=><article className={styles.numberItem} key={item.id}><span className={styles.numberIndex}>0{i+1}</span><strong><CountUp value={item.value} run={runNumbers} delay={i*120}/></strong><span className={styles.numberLabel}>{item.label}</span><i className={`${styles.numberLine} ${runNumbers?styles.numberLineOn:''}`} style={{transitionDelay:`${i*120}ms`}} aria-hidden="true"/></article>)}</div>
+        <div className={styles.numbersHead} data-scroll-reveal="rise"><p className="eyebrow">EXPERIENCE</p><h3>By the numbers<span>.</span></h3></div>
+        <div className={styles.numbersGrid}>{facts.map((item,i)=><article className={styles.numberItem} data-scroll-reveal="rise" data-scroll-delay={i*60} key={item.id}><span className={styles.numberIndex}>0{i+1}</span><strong><CountUp value={item.value} run={runNumbers} delay={i*120}/></strong><span className={styles.numberLabel}>{item.label}</span><i className={`${styles.numberLine} ${runNumbers?styles.numberLineOn:''}`} style={{transitionDelay:`${i*120}ms`}} aria-hidden="true"/></article>)}</div>
       </div>
     </div>
   </section>;

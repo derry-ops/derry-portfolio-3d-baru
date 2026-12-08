@@ -20,7 +20,7 @@ function MediaPreview({items,kind}:{items:Pair[];kind:'video'|'folder'}){
   const item=items[index];if(!item)return null;
   const source=kind==='video'?`https://www.youtube.com/embed/${item[1]}`:`https://drive.google.com/embeddedfolderview?id=${item[1]}#grid`;
   const external=kind==='video'?`https://www.youtube.com/watch?v=${item[1]}`:`https://drive.google.com/drive/folders/${item[1]}`;
-  return <div className="media-preview"><div className="media-options" role="group" aria-label={kind==='video'?'Pilih video':'Pilih folder'}>
+  return <div className="media-preview" data-scroll-reveal="rise"><div className="media-options" role="group" aria-label={kind==='video'?'Pilih video':'Pilih folder'}>
     {items.map((x,i)=><button type="button" key={x[1]} className={i===index?'selected':''} aria-pressed={i===index} onClick={()=>{setIndex(i);setOpen(false)}}>{x[0]}</button>)}
   </div><div className="preview-screen">
     {open?<iframe key={source} src={source} title={item[0]} loading="lazy" allowFullScreen allow="fullscreen; encrypted-media; picture-in-picture"/>:<div className="preview-intro"><div className="preview-icon" aria-hidden="true">{kind==='video'?'▶':'▱'}</div><h4>{item[0]}</h4><button className="outline-button" onClick={()=>setOpen(true)}>Buka preview</button></div>}
@@ -30,21 +30,21 @@ function RemoteEmbed({block}:{block:Block}){
   const [open,setOpen]=useState(false);const embed=block.embed;if(!embed)return null;
   if(embed.tiktok)return <p className="media-note">Buka profil TikTok melalui tautan di atas.</p>;
   if(!embed.src)return null;
-  return <div className="social-preview">
+  return <div className="social-preview" data-scroll-reveal="rise">
     {open?<><iframe src={embed.src} title={`${block.h} preview`} loading="lazy" allowFullScreen allow="encrypted-media; fullscreen" style={{maxWidth:embed.w??1000}}/><p className="media-note">Jika preview tidak tampil, gunakan tautan resmi di atas.</p></>:<button className="outline-button" onClick={()=>setOpen(true)}>Tampilkan preview {block.h} <span aria-hidden="true">↗</span></button>}
   </div>;
 }
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
   const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
-  return <div className="content-block"><div className="block-head"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
-    {block.stats&&<div className="stat-grid">{block.stats.map(([value,label])=><div className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
-    {block.links&&<div className="link-list">{block.links.map(p=><External key={p[0]} pair={p}/>)}</div>}
+  return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
+    {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
+    {block.links&&<div className="link-list" data-scroll-reveal="fade">{block.links.map(p=><External key={p[0]} pair={p}/>)}</div>}
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
-    {block.badges&&<div className="badge-grid">{block.badges.map(([label,src])=><button key={label} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
-    {(images.length>0||placeholders>0)&&<div className="photo-grid">{images.map((id,i)=>{const src=`https://drive.google.com/thumbnail?id=${id}&sz=w1600`;return <button key={id} className="photo" onClick={()=>onImage(src,`Gambar ${i+1}`)}><img src={src} alt={`Gambar ${i+1}`} loading="lazy"/></button>})}{Array.from({length:placeholders},(_,i)=><div className="photo-placeholder" key={i}><span>Gambar {images.length+i+1}</span><small>Menunggu aset</small></div>)}</div>}
-    {block.photos&&<div className="photo-grid">{block.photos.map((src,i)=><button key={src} className="photo" onClick={()=>onImage(src,`Foto ${i+1}`)}><img src={src} alt={`Foto kegiatan ${i+1}`} loading="lazy" referrerPolicy="no-referrer"/></button>)}</div>}
-    {block.more&&<div className="link-list"><External pair={block.more}/></div>}
+    {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
+    {(images.length>0||placeholders>0)&&<div className="photo-grid">{images.map((id,i)=>{const src=`https://drive.google.com/thumbnail?id=${id}&sz=w1600`;return <button key={id} data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} className="photo" onClick={()=>onImage(src,`Gambar ${i+1}`)}><img src={src} alt={`Gambar ${i+1}`} loading="lazy"/></button>})}{Array.from({length:placeholders},(_,i)=><div className="photo-placeholder" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} key={i}><span>Gambar {images.length+i+1}</span><small>Menunggu aset</small></div>)}</div>}
+    {block.photos&&<div className="photo-grid">{block.photos.map((src,i)=><button key={src} data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} className="photo" onClick={()=>onImage(src,`Foto ${i+1}`)}><img src={src} alt={`Foto kegiatan ${i+1}`} loading="lazy" referrerPolicy="no-referrer"/></button>)}</div>}
+    {block.more&&<div className="link-list" data-scroll-reveal="fade"><External pair={block.more}/></div>}
   </div>;
 }
