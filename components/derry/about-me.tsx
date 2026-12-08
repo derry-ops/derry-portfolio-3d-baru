@@ -42,7 +42,7 @@ function SoftwareLogo({item}:{item:Skill}) {
 }
 
 export function AboutMe(){
-  // Original Doom artwork stays fixed. Only a registered, feathered face patch is revealed.
+  // The supplied portrait is fixed; only the separately aligned mask layer changes.
   const [masked,setMasked]=useState(true);
   const [selected,setSelected]=useState<Skill['id']>('capcut');
   const [runNumbers,setRunNumbers]=useState(false);
@@ -66,11 +66,12 @@ export function AboutMe(){
         <div className={styles.portraitColumn}>
           <button type="button" className={styles.portraitFrame} onClick={()=>setMasked(v=>!v)} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
             <span className={styles.portraitArt} aria-hidden="true">
-              <img className={styles.portrait} src="/images/doom-profile-original.jpg" width={1200} height={1326} alt="" loading="eager" decoding="async" draggable={false}/>
-              <img className={`${styles.faceReveal} ${!masked?styles.faceVisible:''}`} src="/images/doom-profile-face-reveal.webp" width={341} height={336} alt="" loading="eager" decoding="async" draggable={false}/>
+              <img className={styles.portrait} src="/images/doom-profile-v30.webp" width={2048} height={2048} alt="" loading="eager" decoding="async" draggable={false}/>
+              <img className={`${styles.maskOverlay} ${!masked?styles.maskHidden:''}`} src="/images/doom-mask-v30.webp" width={234} height={281} alt="" loading="eager" decoding="async" draggable={false}/>
             </span>
             <span className={styles.revealLabel}>{masked?'Click to reveal':'Click to mask'} <span aria-hidden="true">↗</span></span>
           </button>
+          <p className={styles.portraitCredit}>AI-assisted portrait</p>
         </div>
         <div className={styles.orbitSkills} aria-label="Software skills">
           {skills.map((item,i)=><button type="button" key={item.id} className={`${styles.skillNode} ${styles['position'+i]} ${selected===item.id?styles.active:''}`} aria-pressed={selected===item.id} aria-controls="profile-skill-detail" onClick={()=>setSelected(item.id)}>
