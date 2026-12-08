@@ -42,7 +42,7 @@ function SoftwareLogo({item}:{item:Skill}) {
 }
 
 export function AboutMe(){
-  // Only the transparent face overlay changes; the original photograph never swaps.
+  // Original Doom artwork stays fixed. Only a registered, feathered face patch is revealed.
   const [masked,setMasked]=useState(true);
   const [selected,setSelected]=useState<Skill['id']>('capcut');
   const [runNumbers,setRunNumbers]=useState(false);
@@ -65,8 +65,10 @@ export function AboutMe(){
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn}>
           <button type="button" className={styles.portraitFrame} onClick={()=>setMasked(v=>!v)} aria-label={masked?'Reveal wajah Derry':'Pakai topeng Doom'} aria-pressed={!masked}>
-            <img className={styles.portrait} src="/images/derry-portrait-original.jpg" width={640} height={640} alt="Foto Derry Parmanto" loading="eager"/>
-            <img className={`${styles.mask} ${masked?styles.maskOn:''}`} src="/images/derry-doom-mask-overlay.webp" alt="" aria-hidden="true" width={234} height={281}/>
+            <span className={styles.portraitArt} aria-hidden="true">
+              <img className={styles.portrait} src="/images/doom-profile-original.jpg" width={1200} height={1326} alt="" loading="eager" decoding="async" draggable={false}/>
+              <img className={`${styles.faceReveal} ${!masked?styles.faceVisible:''}`} src="/images/doom-profile-face-reveal.webp" width={341} height={336} alt="" loading="eager" decoding="async" draggable={false}/>
+            </span>
             <span className={styles.revealLabel}>{masked?'Click to reveal':'Click to mask'} <span aria-hidden="true">↗</span></span>
           </button>
         </div>
