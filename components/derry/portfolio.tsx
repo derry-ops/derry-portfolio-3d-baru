@@ -22,18 +22,48 @@ const goldTitle: CSSProperties = {
 
 function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:Chapter;onImage:(src:string,alt:string)=>void;visited:boolean;mark:()=>void}){
   const w=worlds[index];const [active,setActive]=useState(0);
+  const sectionTrigger=useRef<HTMLButtonElement>(null);
+  const sectionSheet=useRef<HTMLDialogElement>(null);
+  const selectSection=(next:number)=>{setActive(next);mark()};
+
+  useEffect(()=>{
+    const mobile=window.matchMedia('(max-width: 820px)');
+    const closeOnDesktop=()=>{if(!mobile.matches&&sectionSheet.current?.open)sectionSheet.current.close()};
+    mobile.addEventListener('change',closeOnDesktop);
+    return()=>mobile.removeEventListener('change',closeOnDesktop);
+  },[]);
+
+  const openSections=()=>{
+    const sheet=sectionSheet.current;
+    if(!sheet||sheet.open)return;
+    sheet.showModal();
+    sheet.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
+  };
+
   return <section id={w.id} className={`chapter chapter-${index}`} style={{'--accent':w.accent} as CSSProperties} aria-labelledby={`${w.id}-heading`}>
     <div className="chapter-heading" data-scroll-reveal="rise">
       <div className="chapter-label"><span className="index-line"/>{w.tag} <span className="visited-mark"><VisitEmblem visited={visited}/></span></div>
       <h2 id={`${w.id}-heading`} data-chapter={index}>{chapter.n}</h2><p>{w.subtitle}</p>
       <nav className="section-tabs" aria-label={`${chapter.n} sections`}>
-        {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>{setActive(k);mark()}}>{b.h}</button>)}
+        {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>selectSection(k)}>{b.h}</button>)}
       </nav>
+      <button ref={sectionTrigger} type="button" className="section-trigger" aria-haspopup="dialog" aria-controls={`${w.id}-sections`} onClick={openSections}>
+        <span><span className="section-trigger-label">Sections</span><strong>{chapter.blocks[active].h}</strong></span>
+      </button>
     </div>
     <div className="chapter-panel"><div className="panel-kicker"><span>{chapter.n}</span><span>{String(active+1).padStart(2,'0')} / {String(chapter.blocks.length).padStart(2,'0')}</span></div>
       <div className="block-wrap" style={{animation:'none'}} key={`${w.id}-${active}`}><ContentBlock block={chapter.blocks[active]} onImage={onImage}/></div>
       {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>setActive(a=>Math.max(0,a-1))}>← Previous</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>{mark();setActive(a=>Math.min(chapter.blocks.length-1,a+1))}}>Next →</button></div>}
     </div>
+    <dialog ref={sectionSheet} className="section-sheet" id={`${w.id}-sections`} aria-labelledby={`${w.id}-sections-title`} onClose={()=>sectionTrigger.current?.focus({preventScroll:true})}>
+      <div className="section-sheet-header">
+        <h3 id={`${w.id}-sections-title`}>{chapter.n} sections</h3>
+        <button type="button" onClick={()=>sectionSheet.current?.close()}>Close</button>
+      </div>
+      <ul className="section-sheet-choices">
+        {chapter.blocks.map((b,k)=><li key={b.h}><button type="button" aria-current={k===active?'true':undefined} onClick={()=>{selectSection(k);sectionSheet.current?.close()}}>{b.h}</button></li>)}
+      </ul>
+    </dialog>
   </section>;
 }
 export default function Portfolio(){

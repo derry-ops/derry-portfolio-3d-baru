@@ -59,7 +59,11 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
     {block.pdf&&<div className="pdf-viewer" data-scroll-reveal="rise"><iframe src={block.pdf+'#view=FitH'} title={block.h} loading="lazy"/></div>}
     {block.items&&<ul className="work-log" data-scroll-reveal="fade">{block.items.map(([title,status])=><li key={title}><span>{title}</span><small>{status}</small></li>)}</ul>}
-    {block.links&&<div className="link-list" data-scroll-reveal="fade">{block.links.map(p=><External key={p[0]} pair={p}/>)}</div>}
+    {block.links&&<div className="link-list" data-scroll-reveal="fade">{block.links.map(pair=>
+      block.h==='Canva Trainer'&&!pair[1]&&/^Grading Canva [1-4]\.0$/.test(pair[0])
+        ? <span key={pair[0]} className="unavailable">{pair[0]}</span>
+        : <External key={pair[0]} pair={pair}/>
+    )}</div>}
     {block.trello&&<TrelloLog log={block.trello} onImage={onImage}/>}
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
