@@ -15,11 +15,6 @@ import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './c
 function VisitEmblem({visited}:{visited:boolean}){
   return <img src="/images/latveria-emblem.webp" alt={visited?'Visited':'Not yet visited'} width={22} height={22} style={{display:'inline-block',width:'clamp(17px, 2vw, 22px)',height:'clamp(17px, 2vw, 22px)',objectFit:'cover',borderRadius:'50%',verticalAlign:'middle',flexShrink:0,opacity:visited?1:.74,filter:visited?'drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.55))':'none',transition:'filter .25s ease, opacity .25s ease'}}/>;
 }
-const goldTitle: CSSProperties = {
-  backgroundImage:'linear-gradient(100deg, #e8b44c 5%, #f3e6c4 48%, #d6a44b 95%)',
-  backgroundClip:'text',WebkitBackgroundClip:'text',color:'transparent',
-};
-
 function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:Chapter;onImage:(src:string,alt:string)=>void;visited:boolean;mark:()=>void}){
   const w=worlds[index];const [active,setActive]=useState(0);
   const sectionTrigger=useRef<HTMLButtonElement>(null);
@@ -42,8 +37,11 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
 
   return <section id={w.id} className={`chapter chapter-${index}`} style={{'--accent':w.accent} as CSSProperties} aria-labelledby={`${w.id}-heading`}>
     <div className="chapter-heading" data-scroll-reveal="rise">
-      <div className="chapter-label"><span className="index-line"/>{w.tag} <span className="visited-mark"><VisitEmblem visited={visited}/></span></div>
-      <h2 id={`${w.id}-heading`} data-chapter={index}>{chapter.n}</h2><p>{w.subtitle}</p>
+      <div className="chapter-title-row">
+        <h2 id={`${w.id}-heading`} className="gold-title" data-chapter={index}>{chapter.n}</h2>
+        <VisitEmblem visited={visited}/>
+      </div>
+      <p>{w.subtitle}</p>
       <nav className="section-tabs" aria-label={`${chapter.n} sections`}>
         {chapter.blocks.map((b,k)=><button type="button" key={b.h} className={k===active?'active':''} aria-pressed={k===active} onClick={()=>selectSection(k)}>{b.h}</button>)}
       </nav>
@@ -109,11 +107,11 @@ export default function Portfolio(){
   <main id="site-content" inert={showCollapse||image?true:undefined}>
     <section className="hero" id="home" aria-label="Home">
       <div className="hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
-        <p className="eyebrow"><span className="signal-dot"/> PORTFOLIO / SEMESTER 1</p><h1 style={goldTitle}>Derry<br/>Parmanto<span style={{color:'inherit'}}>.</span></h1>
+        <p className="eyebrow"><span className="signal-dot"/> PORTFOLIO / SEMESTER 1</p><h1 className="gold-title">Derry<br/>Parmanto<span style={{color:'inherit'}}>.</span></h1>
         <p className="hero-lead">Four realities.<br className="desktop-break"/> One story.</p><p className="hero-description">My work in social media, design, professional learning, and event coverage at Millennia World School.</p>
         <div className="hero-actions"><button className="primary-button" onClick={()=>go('social',0)}>Explore Portfolio <span aria-hidden="true">↗</span></button><a href="#scope" className="outline-button" onClick={e=>{e.preventDefault();go('scope',1)}}>View Scope of Work</a></div>
       </motion.div></div><div className="hero-caption" aria-hidden="true"><i/> THE MULTIVERSAL ARCHIVE <span>VOL. 01</span></div>
-      <div className="hero-bottom"><div className="realm-nav" aria-label="Four realities">{worlds.map((w,i)=><button key={w.id} onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span className="realm-number">0{i+1}</span><span>{portfolio.chapters[i].n}</span><b style={{lineHeight:0}}><VisitEmblem visited={visited.includes(i)}/></b></button>)}</div><div className="scroll-hint">SCROLL <span>↓</span></div></div>
+      <div className="hero-bottom"><nav className="realm-nav" aria-label="Four realities">{worlds.map((w,i)=><button key={w.id} type="button" onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span>{portfolio.chapters[i].n}</span><VisitEmblem visited={visited.includes(i)}/></button>)}</nav><div className="scroll-hint">SCROLL <span>↓</span></div></div>
     </section>
     <AboutMe/>
     <div className="chapters">{portfolio.chapters.map((c,i)=><ChapterView key={c.n} chapter={c} index={i} onImage={openImage} visited={visited.includes(i)} mark={()=>mark(i)}/>)}</div>
