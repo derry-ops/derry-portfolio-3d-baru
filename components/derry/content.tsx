@@ -36,7 +36,8 @@ function RemoteEmbed({block}:{block:Block}){
     {open?<><iframe src={embed.src} title={`${block.h} preview`} loading="lazy" allowFullScreen allow="encrypted-media; fullscreen" style={{maxWidth:embed.w??1000}}/><p className="media-note">If the preview does not load, use the official link above.</p></>:<button className="outline-button" onClick={()=>setOpen(true)}>Preview {block.h} <span aria-hidden="true">↗</span></button>}
   </div>;
 }
-function DriveThumbnail({id,label,contain,delay,onImage}:{
+function DriveThumbnail({id,label,contain,delay,onImage,card=false}:{
+  card?:boolean;
   id:string;
   label:string;
   contain:boolean;
@@ -48,8 +49,9 @@ function DriveThumbnail({id,label,contain,delay,onImage}:{
   if(unavailable) return <a className="photo-placeholder" target="_blank" rel="noopener noreferrer" href={`https://drive.google.com/open?id=${encodeURIComponent(id)}`}>
     <span>{label}</span><small>Open in Google Drive ↗</small>
   </a>;
-  return <button type="button" data-scroll-reveal="rise" data-scroll-delay={delay} className="photo" onClick={()=>onImage(`${src}&sz=w1600`,label)}>
+  return <button type="button" data-scroll-reveal="rise" data-scroll-delay={delay} className={card?"certificate-card":"photo"} onClick={()=>onImage(`${src}&sz=w1600`,label)}>
     <img src={`${src}&sz=w800`} alt={label} loading="lazy" referrerPolicy="no-referrer" style={contain?{objectFit:'contain'}:undefined} onError={()=>setUnavailable(true)}/>
+    {card&&<><span>{label}</span><small>View Photo ↗</small></>}
   </button>;
 }
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
@@ -70,10 +72,10 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
     {block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
-    {(images.length>0||placeholders>0)&&<div className="photo-grid">
+    {(images.length>0||placeholders>0)&&<div className={block.certificates?"certificate-grid":"photo-grid"}>
       {images.map((item,i)=>{
         const [label,id]=typeof item==='string'?[`Image ${i+1}`,item]:item;
-        return <DriveThumbnail key={id} id={id} label={label} contain={typeof item!=='string'} delay={(i%2)*70} onImage={onImage}/>;
+        return <DriveThumbnail key={id} id={id} label={label} contain={typeof item!=='string'} card={Boolean(block.certificates)} delay={(i%2)*70} onImage={onImage}/>;
       })}
       {Array.from({length:placeholders},(_,i)=><div className="photo-placeholder" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} key={i}><span>Image {images.length+i+1}</span><small>Image unavailable</small></div>)}
     </div>}
