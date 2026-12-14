@@ -10,6 +10,7 @@ import profileStyles from './about-me.module.css';
 import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
 import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './collapse';
+import {Intro} from './intro';
 
 // Keep the emblem in place; only its white halo reflects visited progress.
 function VisitEmblem({visited}:{visited:boolean}){
@@ -95,7 +96,7 @@ export default function Portfolio(){
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const pct=visited.length*25;
-  return <><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
+  return <><Intro/><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
   <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
     <nav className={profileStyles.centerNav} aria-label="Main navigation">
       <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>
