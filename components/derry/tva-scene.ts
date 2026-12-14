@@ -3,7 +3,7 @@ import {GLTFLoader,type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 // Procedural TVA-style wall of CRT monitors + a 3D Miss Minutes whose body reacts to the voice-over volume.
 export type Mode='detect'|'impact'|'lock'|'reveal';
-type Opts={modelUrl:string;getAmp:()=>number};
+type Opts={modelUrl:string;getAmp:()=>number;actorCanvas?:HTMLCanvasElement|null};
 const W=192,H=144;
 
 function rr(w:number,h:number,r:number){
@@ -53,6 +53,9 @@ function paint(s:Screen,mode:Mode,t:number){
 
 export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  const actorRenderer=opts.actorCanvas?new THREE.WebGLRenderer({canvas:opts.actorCanvas,alpha:true,antialias:true}):null;
+  actorRenderer?.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  actorRenderer?.setClearColor(0x000000,0);
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x17110d);scene.fog=new THREE.Fog(0x17110d,20,46);
   const camera=new THREE.PerspectiveCamera(42,1,.1,100);
   scene.add(new THREE.AmbientLight(0xffe6cc,1.1));
@@ -94,42 +97,47 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
     const pivot=new THREE.Group();pivot.add(m);m.position.y=-c.y*mmScale;pivot.position.set(0,mmBaseY,3.4);foreground.add(pivot);mm=pivot;
   }).catch(e=>{console.error('[tva-scene] Miss Minutes model failed to load',e)});
 
+  let actorX=0,actorY=0,actorScale=1,impactAt=-100;
   let p=0,mode:Mode='detect',mx=0,my=0,last=0,raf=0,amp=0;
   const onMove=(e:PointerEvent)=>{mx=e.clientX/window.innerWidth*2-1;my=-(e.clientY/window.innerHeight*2-1)};
-  const resize=()=>{const w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  const resize=()=>{const w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;renderer.setSize(w,h,false);actorRenderer?.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   window.addEventListener('pointermove',onMove);window.addEventListener('resize',resize);resize();
   const frame=(now:number)=>{
     const t=now/1000;
     if(t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
     const aim=THREE.MathUtils.smoothstep(p,0,.58);
-    camera.position.set(mx*.18*(1-aim),.5+.28*aim+my*.12,15-.65*aim);
+    const hit=mode==='impact'?Math.exp(-Math.max(0,t-impactAt)*4):0;
+    camera.position.set(mx*.18*(1-aim)+Math.sin(t*.65)*.22+Math.sin(t*49)*hit*.17,.5+.28*aim+my*.12+Math.cos(t*.5)*.10+Math.cos(t*41)*hit*.12,15-.65*aim);
     camera.lookAt(0,.15+.75*aim,.2*aim);
-    glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12:95;
+    glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12+hit*180:95;
     amp+=(opts.getAmp()-amp)*.35;
     if(mm){
       camera.updateMatrixWorld();
       const distance=8,halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*distance;
       const height=canvas.clientHeight||window.innerHeight;
-      const modelHeight=Math.min(height*.324,243,canvas.clientWidth*.46);
-      const bottomGap=Math.min(54,height*.095);
+      const width=canvas.clientWidth||window.innerWidth;
+      const corner=mode==='lock'||mode==='reveal';
+      const modelHeight=Math.min(height*(corner?.23:.324),corner?190:243,width*(corner?.28:.46));
+      const bottomGap=Math.min(64,height*.10);
       const centerY=-1+2*(bottomGap+modelHeight/2)/height;
       const scale=halfH*2*(modelHeight/height)/2.1;
-      mm.position.set(0,centerY*halfH+Math.sin(t*1.6)*.025,-distance).applyMatrix4(camera.matrixWorld);
+      const x=corner?(mode==='lock'?1:-1)*(1-2*Math.min(width*.15,125)/width):0;
+      actorX+=(x-actorX)*.065;actorY+=(centerY-actorY)*.065;actorScale+=(scale-actorScale)*.065;
+      mm.position.set(actorX*halfH*camera.aspect,actorY*halfH+Math.sin(t*1.6)*.025,-distance).applyMatrix4(camera.matrixWorld);
       mm.rotation.y=mx*.22+Math.sin(t*.7)*.05;mm.rotation.z=Math.sin(t*9)*amp*.06;
-      const fade=1-THREE.MathUtils.smoothstep(p,.50,.58);
-      mm.visible=fade>.001;
-      mm.scale.set(scale*fade*(1-amp*.025),scale*fade*(1+amp*.045),scale*fade*(1-amp*.025));
+      mm.visible=true;
+      mm.scale.set(actorScale*(1-amp*.025),actorScale*(1+amp*.045),actorScale*(1-amp*.025));
     }
     renderer.autoClear=true;renderer.render(scene,camera);
-    renderer.autoClear=false;renderer.clearDepth();renderer.render(foreground,camera);
+    if(actorRenderer){actorRenderer.render(foreground,camera)}else{renderer.autoClear=false;renderer.clearDepth();renderer.render(foreground,camera)}
     raf=requestAnimationFrame(frame);
   };
   raf=requestAnimationFrame(frame);
   return {
     ready,
     setProgress:(v:number)=>{p=v},
-    setMode:(m:Mode)=>{mode=m},
+    setMode:(m:Mode)=>{if(m==='impact'&&mode!==m)impactAt=performance.now()/1000;mode=m},
     dispose:()=>{cancelAnimationFrame(raf);window.removeEventListener('pointermove',onMove);window.removeEventListener('resize',resize);
-      screens.forEach(s=>s.tex.dispose());mats.forEach(m=>m.dispose());bodyGeo.dispose();bezelGeo.dispose();screenGeo.dispose();renderer.dispose()},
+      screens.forEach(s=>s.tex.dispose());mats.forEach(m=>m.dispose());bodyGeo.dispose();bezelGeo.dispose();screenGeo.dispose();renderer.dispose();actorRenderer?.dispose()},
   };
 }

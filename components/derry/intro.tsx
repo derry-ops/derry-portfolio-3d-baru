@@ -19,7 +19,7 @@ export function Intro(){
   const [phase,setPhase]=useState<'loading'|'ready'|'playing'|'leaving'|'done'>('loading');
   const [pct,setPct]=useState(0);
   const [stage,setStage]=useState(0);
-  const root=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),branches=useRef<HTMLCanvasElement>(null),pctRef=useRef(0);
+  const root=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),branches=useRef<HTMLCanvasElement>(null),actor=useRef<HTMLCanvasElement>(null),pctRef=useRef(0);
   const target=useRef(0),current=useRef(0),armed=useRef(false),loaded=useRef(0),amp=useRef(0);
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
@@ -37,7 +37,7 @@ export function Intro(){
     Object.entries(VO).forEach(([id,src])=>{const a=new Audio(src);a.preload='auto';const done=()=>{loaded.current++};a.addEventListener('loadedmetadata',done,{once:true});a.addEventListener('error',done,{once:true});voices.current[id]=a});
     import('./tva-scene').then(({createTvaScene})=>{
       if(stop||!canvas.current)return;
-      const sc=createTvaScene(canvas.current,{modelUrl:'/models/miss-minutes.glb',getAmp:()=>amp.current});
+      const sc=createTvaScene(canvas.current,{modelUrl:'/models/miss-minutes.glb',getAmp:()=>amp.current,actorCanvas:actor.current});
       scene.current=sc;sc.ready.then(()=>{loaded.current++});
     }).catch(()=>{loaded.current++});
     const tick=()=>{
@@ -146,7 +146,8 @@ export function Intro(){
   if(phase==='done')return null;
   const s=STAGES[stage],playing=phase==='playing'||phase==='leaving';
   return <div ref={root} className={`${styles.intro} ${phase==='leaving'?styles.leaving:''}`} data-stage={s.id} data-black={black?'1':'0'} role="dialog" aria-label="Opening sequence">
-    <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/><canvas ref={branches} className={styles.branches} aria-hidden="true"/><div className={styles.shade} aria-hidden="true"/><div className={styles.scan} aria-hidden="true"/><div className={styles.flash} key={`f-${s.id}`} aria-hidden="true"/>
+    <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/><canvas ref={branches} className={styles.branches} aria-hidden="true"/><div className={styles.shade} aria-hidden="true"/><div className={styles.scan} aria-hidden="true"/><div className={styles.flash} key={`f-${s.id}`} aria-hidden="true"/>{playing&&s.id==='impact'&&<div className={styles.impactWave} aria-hidden="true"/>}
+    <canvas ref={actor} className={styles.actor} aria-hidden="true"/>
     <button type="button" className={styles.skip} onClick={()=>setPhase('leaving')}>Skip intro ↠</button>
     {phase==='loading'&&<div className={styles.center}>
       <p className={styles.kicker}>MULTIVERSAL LOAD</p>
@@ -157,17 +158,18 @@ export function Intro(){
       <img src="/images/latveria-emblem.webp" alt="" width={54} height={54}/>
       <span>CLICK TO ENTER THE ARCHIVE</span><small>then scroll · sound on</small>
     </button>}
-    {playing&&<div className={`${styles.center} ${styles.top}`} key={s.id}>
+    {playing&&s.id!=='lock'&&<div className={`${styles.center} ${styles.top}`} key={s.id}>
       <p className={styles.kicker}>{s.kicker}</p>
       <h2 className={s.id==='reveal'?styles.reveal:styles.headline}>{s.title}</h2>
       <p className={styles.note}>{s.note}</p>
     </div>}
     <div className={styles.portal} aria-hidden="true"><div className={styles.portalCore}/><div className={styles.portalRing}/><div className={styles.portalRingInner}/></div>
     <div className={styles.bulkhead} aria-hidden="true">
-      <div className={`${styles.door} ${styles.doorLeft}`}><span>TVA</span></div>
-      <div className={`${styles.door} ${styles.doorRight}`}><span>EARTH-616</span></div>
+      <div className={`${styles.door} ${styles.doorLeft}`}></div>
+      <div className={`${styles.door} ${styles.doorRight}`}></div>
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
+    {phase==='playing'&&(s.id==='lock'||s.id==='reveal')&&<aside key={s.id} className={`${styles.dialogue} ${s.id==='reveal'?styles.dialogueLeft:styles.dialogueRight}`} aria-live="polite"><strong>Miss Minutes</strong><p>{s.id==='lock'?'Lockdown protocol engaged. Authorised visitor detected: access granted.':'The archive is ready. Welcome to the multiverse!'}</p></aside>}
     {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</div>}
   </div>;
 }
