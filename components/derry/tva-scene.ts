@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {GLTFLoader,type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 // Procedural TVA-style wall of CRT monitors + a 3D Miss Minutes whose body reacts to the voice-over volume.
 export type Mode='detect'|'impact'|'lock'|'reveal';
@@ -88,11 +88,18 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   rows.forEach(([y,s,gap,n,z])=>{for(let i=-n;i<=n;i++)addTV(i*gap,y,s,z,(Math.random()*6)|0)});
 
   let mm:THREE.Object3D|null=null,mmScale=1;const mmBaseY=-.55;
-  const ready=new GLTFLoader().loadAsync(opts.modelUrl).then(gltf=>{
-    const m=gltf.scene;const box=new THREE.Box3().setFromObject(m),size=new THREE.Vector3(),c=new THREE.Vector3();box.getSize(size);box.getCenter(c);
+  const loader=new GLTFLoader();
+  // data: URLs (used by the standalone preview) are decoded by hand because sandboxed pages may block fetch() of data:/blob: URLs
+  const load=(url:string)=>url.startsWith('data:')?new Promise<GLTF>((res,rej)=>{
+    const bin=atob(url.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const w=window as unknown as {createImageBitmap?:unknown},cib=w.createImageBitmap;w.createImageBitmap=undefined;
+    try{loader.parse(u.buffer,'',res,rej)}finally{w.createImageBitmap=cib}
+  }):loader.loadAsync(url);
+  const ready=load(opts.modelUrl).then(gltf=>{
+    const m=gltf.scene;m.traverse(o=>{o.frustumCulled=false});const box=new THREE.Box3().setFromObject(m),size=new THREE.Vector3(),c=new THREE.Vector3();box.getSize(size);box.getCenter(c);
     mmScale=2.1/(size.y||1);m.scale.setScalar(mmScale);m.position.set(-c.x*mmScale,0,-c.z*mmScale);
     const pivot=new THREE.Group();pivot.add(m);m.position.y=-c.y*mmScale;pivot.position.set(0,mmBaseY,3.4);scene.add(pivot);mm=pivot;
-  }).catch(()=>{});
+  }).catch(e=>{console.error('[tva-scene] Miss Minutes model failed to load',e)});
 
   let p=0,mode:Mode='detect',mx=0,my=0,last=0,raf=0,amp=0;
   const onMove=(e:PointerEvent)=>{mx=e.clientX/window.innerWidth*2-1;my=-(e.clientY/window.innerHeight*2-1)};

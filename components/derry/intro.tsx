@@ -24,6 +24,9 @@ export function Intro(){
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
   const TOTAL=7;
+  const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
+  // highest scroll position allowed: the next stage only opens after the current voice-over has finished
+  const cap=()=>unlocked.current>=STAGES.length-1?1:STAGES[unlocked.current+1].at-.005;
   const pauseAll=()=>Object.values(voices.current).forEach(a=>a.pause());
 
   // 1) scene + assets + loading counter
@@ -74,10 +77,16 @@ export function Intro(){
     }catch{/* audio is optional */}
   };
   const speak=(id:string)=>{
-    const a=voices.current[id],g=gain.current,ctx=actx.current;
-    pauseAll();if(!a||!g||!ctx)return;
+    const k=STAGES.findIndex(x=>x.id===id),a=voices.current[id],g=gain.current,ctx=actx.current;
+    pauseAll();window.clearTimeout(unlockTimer.current);
+    if(unlocked.current>k){setCanAdvance(true);return} // already heard: do not replay or lock again
+    const unlock=()=>{unlocked.current=Math.max(unlocked.current,k+1);setCanAdvance(true)};
+    setCanAdvance(false);
+    if(!a||!g||!ctx){unlockTimer.current=window.setTimeout(unlock,2500);return}
     g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(1,ctx.currentTime);
-    a.currentTime=0;void a.play().catch(()=>{});
+    a.onended=unlock;a.currentTime=0;
+    a.play().catch(()=>{unlockTimer.current=window.setTimeout(unlock,1200)});
+    unlockTimer.current=window.setTimeout(unlock,(isFinite(a.duration)&&a.duration>0?a.duration:6)*1000+1500); // safety net
   };
 
   // 3) virtual scroll: wheel, touch, keyboard
@@ -86,7 +95,7 @@ export function Intro(){
     if(!live)return;
     const push=(d:number)=>{
       if(!armed.current)return;
-      target.current=Math.min(1,Math.max(0,target.current+d));
+      target.current=Math.min(cap(),Math.max(0,target.current+d));
       setPhase(p=>p==='ready'&&target.current>0?'playing':p);
     };
     const wheel=(e:WheelEvent)=>{e.preventDefault();push(e.deltaY*.0006)};
@@ -129,7 +138,7 @@ export function Intro(){
 
   useEffect(()=>{
     if(phase!=='leaving')return;
-    pauseAll();
+    pauseAll();window.clearTimeout(unlockTimer.current);
     const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},900);
     return()=>window.clearTimeout(t);
   },[phase]);
@@ -153,6 +162,6 @@ export function Intro(){
       <h2 className={s.id==='reveal'?styles.reveal:styles.headline}>{s.title}</h2>
       <p className={styles.note}>{s.note}</p>
     </div>}
-    {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> SCROLL</div>}
+    {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</div>}
   </div>;
 }
