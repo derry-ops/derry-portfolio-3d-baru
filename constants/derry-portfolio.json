@@ -777,7 +777,7 @@
         {
           "h": "Professional Development & Achievements",
           "p": "My professional development and achievements this semester.",
-          "ph": 1,
+          "ph": 0,
           "imgs": [
             [
               "Drone pilot training (field practice)",
@@ -796,6 +796,24 @@
             [
               "Pilot Drone Certification",
               "https://drive.google.com/drive/folders/1k28ZfRCmIvcniwtp8FuZ5CtGQTbeWGhn"
+            ]
+          ],
+          "certificates": [
+            [
+              "Certificate of Appreciation — 12 Days of Compassion Challenge",
+              "/media/certificates/certificate-1.jpg"
+            ],
+            [
+              "Small UAS Remote Pilot Training — Drone Edutech",
+              "/media/certificates/certificate-2.jpg"
+            ],
+            [
+              "Certificate of Participation — Mentoring for Growth",
+              "/media/certificates/certificate-3.jpg"
+            ],
+            [
+              "Training Modules Completed — Mentoring for Growth",
+              "/media/certificates/certificate-4.jpg"
             ]
           ]
         },

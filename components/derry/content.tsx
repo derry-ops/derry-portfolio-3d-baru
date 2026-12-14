@@ -68,6 +68,7 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
+    {block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
     {(images.length>0||placeholders>0)&&<div className="photo-grid">
       {images.map((item,i)=>{

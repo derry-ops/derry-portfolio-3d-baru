@@ -27,6 +27,7 @@ export type Block = {
   folders?: Pair[];
   videos?: string[];
   badges?: Pair[];
+  certificates?: Pair[];
   photos?: string[];
   more?: Pair;
   pdf?: string;
