@@ -156,7 +156,7 @@ export function Intro(){
     </div>}
     {phase==='ready'&&<button type="button" className={styles.enter} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
       <img src="/images/latveria-emblem.webp" alt="" width={54} height={54}/>
-      <span>CLICK TO ENTER THE ARCHIVE</span><small>then scroll · sound on</small>
+      <span>CLICK TO ENTER THE PORTFOLIO</span><small>then scroll · sound on</small>
     </button>}
     {playing&&s.id!=='lock'&&<div className={`${styles.center} ${styles.top}`} key={s.id}>
       <p className={styles.kicker}>{s.kicker}</p>
