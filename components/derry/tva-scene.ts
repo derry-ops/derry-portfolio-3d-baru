@@ -100,15 +100,25 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
     if(t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
     const e=1-Math.pow(1-p,2);
     const sx=mode==='impact'?(Math.random()-.5)*.4:0,sy=mode==='impact'?(Math.random()-.5)*.28:0;
-    camera.position.set(mx*.6+sx,.5-e*.5+my*.3+sy,15-e*6.2);camera.lookAt(0,.15,0);
+    // Dolly toward the actual front surface of the central CRT.
+    const screenZ=.51*3.1,screenY=1.3;
+    const tanHalf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    const fitDistance=Math.max((.74*3.1)/(2*tanHalf*camera.aspect),(.58*3.1)/(2*tanHalf));
+    const endZ=screenZ+fitDistance*.82;
+    const aim=THREE.MathUtils.smoothstep(p,0,.9);
+    const drift=1-aim;
+    camera.position.set(mx*.6*drift+sx,THREE.MathUtils.lerp(.5,screenY,aim)+my*.3*drift+sy,THREE.MathUtils.lerp(15,endZ,e));
+    camera.lookAt(0,THREE.MathUtils.lerp(.15,screenY,aim),screenZ*aim);
     glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12:95;
     amp+=(opts.getAmp()-amp)*.35;
     if(mm){
       camera.updateMatrixWorld();
       const distance=8,halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*distance;
       const height=canvas.clientHeight||window.innerHeight;
-      const centerY=-1+2*Math.min(height*.24,150)/height;
-      const scale=halfH*2*Math.min(.24,180/height)/2.1;
+      const modelHeight=Math.min(height*.324,243,canvas.clientWidth*.46);
+      const bottomGap=Math.min(54,height*.095);
+      const centerY=-1+2*(bottomGap+modelHeight/2)/height;
+      const scale=halfH*2*(modelHeight/height)/2.1;
       mm.position.set(0,centerY*halfH+Math.sin(t*1.6)*.025,-distance).applyMatrix4(camera.matrixWorld);
       mm.rotation.y=mx*.22+Math.sin(t*.7)*.05;mm.rotation.z=Math.sin(t*9)*amp*.06;
       mm.scale.set(scale*(1-amp*.025),scale*(1+amp*.045),scale*(1-amp*.025));
