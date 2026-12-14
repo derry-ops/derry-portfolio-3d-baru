@@ -116,7 +116,9 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
       const scale=halfH*2*(modelHeight/height)/2.1;
       mm.position.set(0,centerY*halfH+Math.sin(t*1.6)*.025,-distance).applyMatrix4(camera.matrixWorld);
       mm.rotation.y=mx*.22+Math.sin(t*.7)*.05;mm.rotation.z=Math.sin(t*9)*amp*.06;
-      mm.scale.set(scale*(1-amp*.025),scale*(1+amp*.045),scale*(1-amp*.025));
+      const fade=1-THREE.MathUtils.smoothstep(p,.50,.58);
+      mm.visible=fade>.001;
+      mm.scale.set(scale*fade*(1-amp*.025),scale*fade*(1+amp*.045),scale*fade*(1-amp*.025));
     }
     renderer.autoClear=true;renderer.render(scene,camera);
     renderer.autoClear=false;renderer.clearDepth();renderer.render(foreground,camera);

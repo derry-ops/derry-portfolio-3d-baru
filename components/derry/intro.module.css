@@ -66,3 +66,25 @@
 .skip,.hint{z-index:4}
 .intro[data-stage='reveal'] .top{animation:rise .7s 1.05s both}
 @media(prefers-reduced-motion:reduce){.door,.doorStatus{transition:none!important}}
+
+/* Keep the lockdown message above the steel, with the door label below it. */
+.intro[data-stage='lock'] .top{z-index:5;justify-content:center;padding:24px 20px 18vh;pointer-events:none;text-shadow:0 2px 12px #000}
+.intro[data-stage='lock'] .headline{max-width:16ch;text-shadow:0 3px 18px #000,0 0 24px #000}
+.intro[data-stage='lock'] .note{color:#f2e6d0}
+.intro[data-stage='lock'] .doorStatus{top:76%}
+.skip,.hint{z-index:6}
+.portal{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;overflow:hidden;background:#060e0c;transition:opacity .45s ease;display:grid;place-items:center}
+.portalCore,.portalRing,.portalRingInner{position:absolute;width:min(65vw,65vh);aspect-ratio:1;border-radius:50%;}
+.portalCore{background:radial-gradient(ellipse,#08130e55 30%,#0c241a88 65%,#70e3a555 90%),url('/images/doom-bg.webp') center/cover;box-shadow:0 0 70px #35e5a766,inset 0 0 55px #0a2118;}
+.portalRing{border:3px solid #a4ffd2;box-shadow:0 0 18px #a4ffd2,0 0 55px #35e5a7,inset 0 0 24px #35e5a7;background:conic-gradient(from 30deg,transparent,#e7c47766,transparent 35%,#75ffd166,transparent 70%);animation:portalSpin 9s linear infinite;}
+.portalRingInner{width:min(61vw,61vh);border:1px dashed #e9ce8a;box-shadow:0 0 15px #7dffbc;animation:portalSpin 15s linear infinite reverse;}
+.intro[data-stage='reveal'] .portal{opacity:1}
+.intro[data-stage='reveal'] .top{z-index:5;pointer-events:none;padding-top:clamp(48px,8vh,90px)}
+.intro[data-stage='reveal'] .reveal{font-size:clamp(32px,6vw,86px)}
+.intro.leaving[data-stage='reveal']{opacity:1;visibility:visible;animation:portalExit 1.4s ease both}
+.intro.leaving[data-stage='reveal'] .portal{animation:portalTravel 1.4s cubic-bezier(.45,0,.8,1) both}
+.intro.leaving[data-stage='reveal'] .top,.intro.leaving[data-stage='reveal'] .skip{opacity:0;transition:opacity .25s}
+@keyframes portalSpin{to{transform:rotate(360deg)}}
+@keyframes portalTravel{0%{transform:scale(1)}100%{transform:scale(7)}}
+@keyframes portalExit{0%,55%{opacity:1}100%{opacity:0}}
+@media(max-width:600px){.portalCore,.portalRing{width:76vw}.portalRingInner{width:71vw}.intro[data-stage='lock'] .top{padding-bottom:20vh}}
