@@ -139,7 +139,7 @@ export function Intro(){
   useEffect(()=>{
     if(phase!=='leaving')return;
     pauseAll();window.clearTimeout(unlockTimer.current);
-    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},1400);
+    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},1800);
     return()=>window.clearTimeout(t);
   },[phase]);
 
@@ -165,7 +165,7 @@ export function Intro(){
     <div className={styles.portal} aria-hidden="true"><div className={styles.portalCore}/><div className={styles.portalRing}/><div className={styles.portalRingInner}/></div>
     <div className={styles.bulkhead} aria-hidden="true">
       <div className={`${styles.door} ${styles.doorLeft}`}><span>TVA</span></div>
-      <div className={`${styles.door} ${styles.doorRight}`}><span>616</span></div>
+      <div className={`${styles.door} ${styles.doorRight}`}><span>EARTH-616</span></div>
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
     {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</div>}

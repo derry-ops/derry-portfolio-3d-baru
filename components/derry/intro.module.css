@@ -67,24 +67,26 @@
 .intro[data-stage='reveal'] .top{animation:rise .7s 1.05s both}
 @media(prefers-reduced-motion:reduce){.door,.doorStatus{transition:none!important}}
 
-/* Keep the lockdown message above the steel, with the door label below it. */
-.intro[data-stage='lock'] .top{z-index:5;justify-content:center;padding:24px 20px 18vh;pointer-events:none;text-shadow:0 2px 12px #000}
-.intro[data-stage='lock'] .headline{max-width:16ch;text-shadow:0 3px 18px #000,0 0 24px #000}
+/* Separate industrial markings from the foreground message. */
+.door{overflow:hidden}
+.door span{position:absolute;bottom:19%;left:0;right:0;text-align:center;font-size:clamp(14px,3vw,42px);letter-spacing:.14em;color:#c3b49a;white-space:nowrap}
+.intro[data-stage='lock'] .top{z-index:5;justify-content:center;padding:24px 20px 16vh;pointer-events:none;text-shadow:0 2px 12px #000}
+.intro[data-stage='lock'] .headline{max-width:16ch;text-shadow:0 3px 18px #000}
 .intro[data-stage='lock'] .note{color:#f2e6d0}
-.intro[data-stage='lock'] .doorStatus{top:76%}
+.doorStatus{display:none}
 .skip,.hint{z-index:6}
-.portal{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;overflow:hidden;background:#060e0c;transition:opacity .45s ease;display:grid;place-items:center}
-.portalCore,.portalRing,.portalRingInner{position:absolute;width:min(65vw,65vh);aspect-ratio:1;border-radius:50%;}
-.portalCore{background:radial-gradient(ellipse,#08130e55 30%,#0c241a88 65%,#70e3a555 90%),url('/images/doom-bg.webp') center/cover;box-shadow:0 0 70px #35e5a766,inset 0 0 55px #0a2118;}
-.portalRing{border:3px solid #a4ffd2;box-shadow:0 0 18px #a4ffd2,0 0 55px #35e5a7,inset 0 0 24px #35e5a7;background:conic-gradient(from 30deg,transparent,#e7c47766,transparent 35%,#75ffd166,transparent 70%);animation:portalSpin 9s linear infinite;}
-.portalRingInner{width:min(61vw,61vh);border:1px dashed #e9ce8a;box-shadow:0 0 15px #7dffbc;animation:portalSpin 15s linear infinite reverse;}
+/* A soft aperture of light, no raster wallpaper or spinning rings. */
+.portal{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;overflow:hidden;background:#050b09;transition:opacity .8s ease;display:grid;place-items:center}
+.portalCore{position:absolute;width:min(64vw,58vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#030806 0%,#08140f 48%,#183b2a 69%,#87c8a0 79%,#294d38 83%,transparent 94%);filter:blur(9px);opacity:.8;transform:scale(.75);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.portalRing,.portalRingInner{display:none}
 .intro[data-stage='reveal'] .portal{opacity:1}
-.intro[data-stage='reveal'] .top{z-index:5;pointer-events:none;padding-top:clamp(48px,8vh,90px)}
-.intro[data-stage='reveal'] .reveal{font-size:clamp(32px,6vw,86px)}
-.intro.leaving[data-stage='reveal']{opacity:1;visibility:visible;animation:portalExit 1.4s ease both}
-.intro.leaving[data-stage='reveal'] .portal{animation:portalTravel 1.4s cubic-bezier(.45,0,.8,1) both}
-.intro.leaving[data-stage='reveal'] .top,.intro.leaving[data-stage='reveal'] .skip{opacity:0;transition:opacity .25s}
-@keyframes portalSpin{to{transform:rotate(360deg)}}
-@keyframes portalTravel{0%{transform:scale(1)}100%{transform:scale(7)}}
-@keyframes portalExit{0%,55%{opacity:1}100%{opacity:0}}
-@media(max-width:600px){.portalCore,.portalRing{width:76vw}.portalRingInner{width:71vw}.intro[data-stage='lock'] .top{padding-bottom:20vh}}
+.intro[data-stage='reveal'] .portalCore{transform:scale(1)}
+.intro[data-stage='reveal'] .top{z-index:5;pointer-events:none;justify-content:center;padding:24px;animation:rise .9s 1.05s both}
+.intro[data-stage='reveal'] .reveal{font-size:clamp(32px,6vw,86px);animation:rise .9s 1.05s both}
+.intro.leaving[data-stage='reveal']{opacity:1;visibility:visible;animation:portalExit 1.8s ease-in-out both}
+.intro.leaving[data-stage='reveal'] .portalCore{animation:apertureTravel 1.8s cubic-bezier(.4,0,.2,1) both}
+.intro.leaving[data-stage='reveal'] .top,.intro.leaving[data-stage='reveal'] .skip{opacity:0;transition:opacity .45s;animation:none}
+@keyframes apertureTravel{0%{transform:scale(1);opacity:.8}65%{transform:scale(3.2);opacity:.45}100%{transform:scale(4);opacity:0}}
+@keyframes portalExit{0%,30%{opacity:1}100%{opacity:0}}
+@media(max-width:600px){.portalCore{width:78vw}.intro[data-stage='lock'] .top{padding-bottom:18vh}.door span{bottom:16%}}
+@media(prefers-reduced-motion:reduce){.portal,.portalCore{transition:none!important}.intro.leaving{animation:none!important;opacity:0!important}}
