@@ -162,6 +162,11 @@ export function Intro(){
       <h2 className={s.id==='reveal'?styles.reveal:styles.headline}>{s.title}</h2>
       <p className={styles.note}>{s.note}</p>
     </div>}
+    <div className={styles.bulkhead} aria-hidden="true">
+      <div className={`${styles.door} ${styles.doorLeft}`}><span>TVA</span></div>
+      <div className={`${styles.door} ${styles.doorRight}`}><span>616</span></div>
+      <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
+    </div>
     {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</div>}
   </div>;
 }

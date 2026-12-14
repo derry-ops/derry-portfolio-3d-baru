@@ -77,6 +77,9 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   const rows:[number,number,number,number,number][]=[[-2.3,1.2,1.55,8,-.2],[-3.7,1,1.3,10,-.1],[-4.9,.85,1.1,12,0],[4.7,1.3,1.8,8,-.5]];
   rows.forEach(([y,s,gap,n,z])=>{for(let i=-n;i<=n;i++)addTV(i*gap,y,s,z,(Math.random()*6)|0)});
 
+  const foreground=new THREE.Scene();
+  foreground.add(new THREE.AmbientLight(0xffe6cc,1.4));
+  const frontLight=new THREE.DirectionalLight(0xffd9b0,2.2);frontLight.position.set(3,8,10);foreground.add(frontLight);
   let mm:THREE.Object3D|null=null,mmScale=1;const mmBaseY=-.55;
   const loader=new GLTFLoader();
   // data: URLs (used by the standalone preview) are decoded by hand because sandboxed pages may block fetch() of data:/blob: URLs
@@ -88,7 +91,7 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   const ready=load(opts.modelUrl).then(gltf=>{
     const m=gltf.scene;m.traverse(o=>{o.frustumCulled=false});const box=new THREE.Box3().setFromObject(m),size=new THREE.Vector3(),c=new THREE.Vector3();box.getSize(size);box.getCenter(c);
     mmScale=2.1/(size.y||1);m.scale.setScalar(mmScale);m.position.set(-c.x*mmScale,0,-c.z*mmScale);
-    const pivot=new THREE.Group();pivot.add(m);m.position.y=-c.y*mmScale;pivot.position.set(0,mmBaseY,3.4);scene.add(pivot);mm=pivot;
+    const pivot=new THREE.Group();pivot.add(m);m.position.y=-c.y*mmScale;pivot.position.set(0,mmBaseY,3.4);foreground.add(pivot);mm=pivot;
   }).catch(e=>{console.error('[tva-scene] Miss Minutes model failed to load',e)});
 
   let p=0,mode:Mode='detect',mx=0,my=0,last=0,raf=0,amp=0;
@@ -98,17 +101,9 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   const frame=(now:number)=>{
     const t=now/1000;
     if(t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
-    const e=1-Math.pow(1-p,2);
-    const sx=mode==='impact'?(Math.random()-.5)*.4:0,sy=mode==='impact'?(Math.random()-.5)*.28:0;
-    // Dolly toward the actual front surface of the central CRT.
-    const screenZ=.51*3.1,screenY=1.3;
-    const tanHalf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-    const fitDistance=Math.max((.74*3.1)/(2*tanHalf*camera.aspect),(.58*3.1)/(2*tanHalf));
-    const endZ=screenZ+fitDistance*.82;
-    const aim=THREE.MathUtils.smoothstep(p,0,.9);
-    const drift=1-aim;
-    camera.position.set(mx*.6*drift+sx,THREE.MathUtils.lerp(.5,screenY,aim)+my*.3*drift+sy,THREE.MathUtils.lerp(15,endZ,e));
-    camera.lookAt(0,THREE.MathUtils.lerp(.15,screenY,aim),screenZ*aim);
+    const aim=THREE.MathUtils.smoothstep(p,0,.58);
+    camera.position.set(mx*.18*(1-aim),.5+.28*aim+my*.12,15-.65*aim);
+    camera.lookAt(0,.15+.75*aim,.2*aim);
     glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12:95;
     amp+=(opts.getAmp()-amp)*.35;
     if(mm){
@@ -123,7 +118,9 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
       mm.rotation.y=mx*.22+Math.sin(t*.7)*.05;mm.rotation.z=Math.sin(t*9)*amp*.06;
       mm.scale.set(scale*(1-amp*.025),scale*(1+amp*.045),scale*(1-amp*.025));
     }
-    renderer.render(scene,camera);raf=requestAnimationFrame(frame);
+    renderer.autoClear=true;renderer.render(scene,camera);
+    renderer.autoClear=false;renderer.clearDepth();renderer.render(foreground,camera);
+    raf=requestAnimationFrame(frame);
   };
   raf=requestAnimationFrame(frame);
   return {
