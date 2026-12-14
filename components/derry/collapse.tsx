@@ -44,18 +44,17 @@ export function playCollapseSound(){
 }
 
 const CollapseWorlds=dynamic(()=>import('./collapse-worlds'),{ssr:false,loading:()=> <Fallback/>});
-function Fallback(){return <div className="collapse-fallback" aria-hidden="true">{worlds.map((w,i)=><div className={`collapse-orb orb-${i}`} key={w.id} style={{'--orb':w.accent} as CSSProperties}/>)}</div>}
+function Fallback(){return <div className="collapse-fallback" aria-hidden="true">{worlds.map((w,i)=><div className={`collapse-orb orb-${i}`} key={w.id} style={{'--orb':w.accent,borderRadius:'50%',background:'radial-gradient(ellipse at 35% 35%,#87bb8b 0 12%,#286e55 13% 24%,#244c87 25% 65%,#081e36 90%)'} as CSSProperties}/>)}</div>}
 export function Collapse({onReset,onClose}:{onReset:()=>void;onClose:()=>void}){
-  const [done,setDone]=useState(false);const supported=useWebGL();const close=useRef<HTMLButtonElement>(null);const [reduced,setReduced]=useState(false);
-  useEffect(()=>{const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;setReduced(reducedMotion);const id=window.setTimeout(()=>setDone(true),reducedMotion?0:4000);close.current?.focus();return()=>window.clearTimeout(id)},[]);
+  const [impact,setImpact]=useState(false);const supported=useWebGL();const close=useRef<HTMLButtonElement>(null);const [reduced,setReduced]=useState(false);const resetRef=useRef(onReset);
+  useEffect(()=>{resetRef.current=onReset},[onReset]);
+  useEffect(()=>{const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;setReduced(rm);const hit=window.setTimeout(()=>setImpact(true),rm?0:3100);const end=window.setTimeout(()=>resetRef.current(),rm?600:4800);close.current?.focus();return()=>{window.clearTimeout(hit);window.clearTimeout(end)}},[]);
   useEffect(()=>{const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose()};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape)},[onClose]);
   return <section className="collapse-dialog" style={collapseBackdrop} role="dialog" aria-modal="true" aria-labelledby="collapse-title">
     <button className="close-dialog" ref={close} onClick={onClose} aria-label="Close finale">×</button>
-    <div className="collapse-inner" style={{textShadow:'0 2px 12px rgba(0,0,0,.7)'}}><p className="eyebrow">4 REALITIES / ONE STORY</p>
-      <div className="collapse-stage" aria-hidden="true" style={{background:'transparent'}}>{!done&&(supported&&!reduced?<SceneBoundary fallback={<Fallback/>}><CollapseWorlds/></SceneBoundary>:<Fallback/>)}{done&&<div className="after-collapse" style={{background:'radial-gradient(circle at 50% 50%,rgba(190,240,209,.85) 0px,rgba(118,207,161,.55) 4px,rgba(80,175,120,.14) 30px,transparent 75px)'}}/>}</div>
-      <h2 id="collapse-title">{done?'Semester 1 complete.':'Multiversal Collapse'}</h2>
-      <p>{done?'Thank you for exploring Derry Parmanto’s portfolio.':'Four realities. One story.'}</p>
-      {done?<button className="primary-button" onClick={onReset}>Start over ↗</button>:<button className="outline-button" onClick={()=>{stopCollapseSound();setDone(true)}}>Skip animation</button>}
+    <div className="collapse-inner"><p className="eyebrow">4 REALITIES / ONE STORY</p>
+      <div className="collapse-stage" aria-hidden="true" style={{background:'transparent'}}>{supported&&!reduced?<SceneBoundary fallback={<Fallback/>}><CollapseWorlds/></SceneBoundary>:<Fallback/>}<div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(circle,#fff2bd 0%,#79e6a5 8%,rgba(66,210,115,.28) 25%,transparent 65%)',opacity:impact ? .85 : 0,transition:reduced?'none':'opacity .7s ease'}}/></div>
+      <h2 id="collapse-title">{impact?'Returning to the timeline…':'Multiversal Collapse'}</h2><p>Four realities. One timeline.</p><button className="outline-button" onClick={onReset}>Return to opening ↗</button>
     </div>
   </section>;
 }

@@ -92,11 +92,12 @@ export default function Portfolio(){
   },[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
   const go=(id:string,index?:number)=>{if(index!==undefined)mark(index);setCurrent(id);document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});try{history.replaceState(null,'',`#${id}`)}catch{/* iframe may restrict */}};
-  const reset=()=>{stopRevealSound();stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
+  const reset=()=>{stopRevealSound();stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');setIntroRun(n=>n+1);window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
+  const [introRun,setIntroRun]=useState(0);
   const pct=visited.length*25;
-  return <><Intro/><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
+  return <><Intro key={introRun}/><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
   <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
     <nav className={profileStyles.centerNav} aria-label="Main navigation">
       <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>
