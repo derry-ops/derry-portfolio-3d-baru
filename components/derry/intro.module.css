@@ -44,3 +44,10 @@
 .intro[data-black='1'] .track{background:rgba(120,255,160,.15)}
 .intro[data-black='1'] .track i{background:#6dff9f;box-shadow:0 0 12px rgba(60,255,140,.85)}
 .intro[data-black='1'] .enter{color:#9dffb8}
+
+/* TVA control room: warm CRT lighting and readable foreground. */
+.shade{background:linear-gradient(180deg,rgba(12,9,7,.88) 0%,rgba(12,9,7,.57) 29%,transparent 56%,rgba(12,9,7,.16) 75%,rgba(12,9,7,.85) 100%),radial-gradient(ellipse at center,transparent 42%,rgba(12,9,7,.55) 100%)}
+.top{padding-top:clamp(54px,10vh,110px);gap:12px}
+.hint{z-index:2;white-space:nowrap;bottom:max(22px,env(safe-area-inset-bottom));color:#f1d5a2;letter-spacing:.18em;text-shadow:0 2px 8px #000}
+@media(max-width:600px){.top{padding: max(64px,10vh) 20px 0}.headline{font-size:clamp(29px,8vw,46px)}.hint{font-size:10px;gap:6px}.hint i{width:24px}}
+@media(max-height:480px){.top{padding-top:42px;gap:6px}.headline,.reveal{font-size:clamp(25px,6vh,48px)}.hint{bottom:10px}}
