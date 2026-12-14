@@ -106,7 +106,8 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
     const t=now/1000;
     if(t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
     const aim=THREE.MathUtils.smoothstep(p,0,.58);
-    const hit=mode==='impact'?Math.exp(-Math.max(0,t-impactAt)*4):0;
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hit=mode==='impact'&&!reducedMotion ? .65+.35*Math.sin(t*7)**2+Math.exp(-Math.max(0,t-impactAt)*3):0;
     camera.position.set(mx*.18*(1-aim)+Math.sin(t*.65)*.22+Math.sin(t*49)*hit*.17,.5+.28*aim+my*.12+Math.cos(t*.5)*.10+Math.cos(t*41)*hit*.12,15-.65*aim);
     camera.lookAt(0,.15+.75*aim,.2*aim);
     glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12+hit*180:95;
