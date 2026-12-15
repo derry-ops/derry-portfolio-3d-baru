@@ -102,23 +102,26 @@ function AlbumSlider({albums,onImage}:{albums:AlbumCard[];onImage:(src:string,al
   </section>;
 }
 
-function PassionPhotoCoverflow({photos,title,onImage}:{photos:string[];title:string;onImage:(src:string,alt:string)=>void}){
+function PassionPhotoCoverflow({photos,title,onImage,labels,poster=false}:{photos:string[];title:string;onImage:(src:string,alt:string)=>void;labels?:string[];poster?:boolean}){
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
   const touchStart=useRef<number|null>(null);
+  const [failed,setFailed]=useState<Record<string,boolean>>({});
+  const swipe=useRef(false);
   const total=photos.length;
   useEffect(()=>{
     if(total<2 || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const timer=window.setInterval(()=>setIndex(i=>(i+1)%total),6500);
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%total),poster?3500:6500);
     return ()=>window.clearInterval(timer);
-  },[total,paused]);
+  },[total,paused,poster]);
   if(!total)return null;
   const move=(n:number)=>setIndex(i=>(i+n+total)%total);
   const getOffset=(i:number)=>{let offset=i-index;if(offset>total/2)offset-=total;if(offset< -total/2)offset+=total;return offset;};
-  return <div className="coverflow passion-coverflow" aria-roledescription="carousel" aria-label={`${title} photography carousel`} onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}}}>
-    <div className="coverflow-stage" onTouchStart={e=>{touchStart.current=e.touches[0]?.clientX??null}} onTouchEnd={e=>{if(touchStart.current===null)return;const delta=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(delta)>45)move(delta<0?1:-1);touchStart.current=null}}>
-      {photos.map((src,i)=>{const offset=getOffset(i);const visible=Math.abs(offset)<=3;return <button key={src} type="button" className={`coverflow-card${offset===0?' is-active':''}`} style={{'--offset':offset,'--distance':Math.abs(offset),'--depth':total-Math.abs(offset)} as CSSProperties} tabIndex={visible?0:-1} aria-label={`${title} photo ${i+1}${offset===0?', currently selected':''}`} aria-hidden={!visible} onClick={()=>offset===0?onImage(src,`${title} · Photo ${i+1}`):setIndex(i)}><img src={src} alt="" draggable={false} loading="lazy"/><span className="coverflow-card-shade"/></button>})}
+  return <div className={`coverflow passion-coverflow${poster?" poster-coverflow":""}`} aria-roledescription="carousel" aria-label={`${title} photography carousel`} onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}}}>
+    <div className="coverflow-stage" onTouchStart={e=>{swipe.current=false;touchStart.current=e.touches[0]?.clientX??null}} onTouchEnd={e=>{if(touchStart.current===null)return;const delta=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(delta)>45){swipe.current=true;move(delta<0?1:-1);}touchStart.current=null}}>
+      {photos.map((src,i)=>{const offset=getOffset(i);const visible=Math.abs(offset)<=3;return <button key={src} type="button" className={`coverflow-card${offset===0?' is-active':''}`} style={{'--offset':offset,'--distance':Math.abs(offset),'--depth':total-Math.abs(offset)} as CSSProperties} tabIndex={visible?0:-1} aria-label={`${title} photo ${i+1}${offset===0?', currently selected':''}`} aria-hidden={!visible} onClick={()=>{if(swipe.current){swipe.current=false;return;}if(offset!==0){setIndex(i);return;}if(failed[src]){const id=new URL(src).searchParams.get("id");if(id)window.open(`https://drive.google.com/open?id=${encodeURIComponent(id)}`,"_blank","noopener,noreferrer");return;}onImage(src,labels?.[i]??`${title} · Photo ${i+1}`)}}>{failed[src]?<span className="poster-fallback">{labels?.[i]}<small>Open in Google Drive ↗</small></span>:<img src={src} alt={labels?.[i]??""} draggable={false} loading={poster?"eager":"lazy"} referrerPolicy="no-referrer" onError={poster?()=>setFailed(old=>({...old,[src]:true})):undefined}/>}<span className="coverflow-card-shade"/></button>})}
     </div>
+    {poster&&<p className="poster-caption">{labels?.[index]}</p>}
     <div className="coverflow-controls"><button type="button" aria-label={`Previous ${title} photo`} onClick={()=>move(-1)}>←</button><span className="coverflow-count">{String(index+1).padStart(2,'0')} <span>/</span> {String(total).padStart(2,'0')}</span><button type="button" aria-label={`Next ${title} photo`} onClick={()=>move(1)}>→</button></div>
     <div className="coverflow-progress" aria-label={`Choose ${title} photo`}>{photos.map((src,i)=><button key={`${src}-nav`} type="button" aria-label={`Select photo ${i+1}`} aria-current={i===index?'true':undefined} className={i===index?'is-active':''} onClick={()=>setIndex(i)}/>)}</div>
     <p className="coverflow-instruction">Swipe or use the arrows. Select the center image to enlarge.</p>
@@ -126,7 +129,7 @@ function PassionPhotoCoverflow({photos,title,onImage}:{photos:string[];title:str
 }
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
   if(block.lensflow) return <LensFlow onImage={onImage}/>;
-  const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
+  const images=block.imgs??[];const posterGallery=block.h==='Story Time & Studio Hour'&&images.length>0;const placeholders=Math.max(0,(block.ph??0)-images.length);
   return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
     {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
     {block.pdf&&<div className="pdf-viewer" data-scroll-reveal="rise"><iframe src={block.pdf+'#view=FitH'} title={block.h} loading="lazy"/></div>}
@@ -144,7 +147,8 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.photoSections&&<div className="passion-sections">{block.photoSections.map(section=><section className="passion-subsection" key={section.title}><div className="passion-subhead"><h4>{section.title}</h4>{section.subtitle&&<p>{section.subtitle}</p>}</div><PassionPhotoCoverflow photos={section.photos} title={section.title} onImage={onImage}/></section>)}</div>}
     {block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
-    {(images.length>0||placeholders>0)&&<div className={block.certificates?"certificate-grid":"photo-grid"}>
+    {posterGallery&&<PassionPhotoCoverflow key={block.h} poster title={block.h} photos={images.map(item=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(typeof item==='string'?item:item[1])}&sz=w1600`)} labels={images.map((item,i)=>typeof item==='string'?`Poster ${i+1}`:item[0])} onImage={onImage}/>}
+    {!posterGallery&&(images.length>0||placeholders>0)&&<div className={block.certificates?"certificate-grid":"photo-grid"}>
       {images.map((item,i)=>{
         const [label,id]=typeof item==='string'?[`Image ${i+1}`,item]:item;
         return <DriveThumbnail key={id} id={id} label={label} contain={typeof item!=='string'} card={Boolean(block.certificates)} delay={(i%2)*70} onImage={onImage}/>;
