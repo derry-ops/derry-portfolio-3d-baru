@@ -1,6 +1,7 @@
 import raw from '@/constants/derry-portfolio.json';
 export type Pair = [string,string];
 export type AlbumCard = {title:string;date?:string;cover:string;link:string};
+export type PhotoSection = {title:string;subtitle?:string;photos:string[]};
 export type TrelloWorkLog = {
   overview: string;
   projects: {
@@ -30,6 +31,7 @@ export type Block = {
   badges?: Pair[];
   certificates?: Pair[];
   photos?: string[];
+  photoSections?: PhotoSection[];
   albums?: AlbumCard[];
   more?: Pair;
   pdf?: string;
