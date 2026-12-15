@@ -99,7 +99,7 @@ export function Intro(){
   useEffect(()=>{
     if(!live)return;
     const push=(d:number)=>{
-      if(!armed.current)return;
+      if(!armed.current){if(d<=0)return;arm();}
       target.current=Math.min(cap(),Math.max(0,target.current+d));
       setPhase(p=>p==='ready'&&target.current>0?'playing':p);
     };
@@ -108,7 +108,6 @@ export function Intro(){
     const ts=(e:TouchEvent)=>{ty=e.touches[0].clientY};
     const tm=(e:TouchEvent)=>{e.preventDefault();const y=e.touches[0].clientY;push((ty-y)/(window.innerHeight*2.2));ty=y};
     const key=(e:KeyboardEvent)=>{
-      arm();
       if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();push(.09)}
       if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();push(-.09)}
     };
@@ -154,16 +153,19 @@ export function Intro(){
     <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/><canvas ref={branches} className={styles.branches} aria-hidden="true"/><div className={styles.shade} aria-hidden="true"/><div className={styles.scan} aria-hidden="true"/><div className={styles.flash} key={`f-${s.id}`} aria-hidden="true"/>{playing&&s.id==='impact'&&<div className={styles.impactWave} aria-hidden="true"/>}
     <canvas ref={actor} className={styles.actor} aria-hidden="true"/>
     <button type="button" className={styles.skip} onClick={()=>setPhase('leaving')}>Skip intro ↠</button>
-    {(phase==='loading'||phase==='loadingExit')&&<div className={`${styles.center} ${styles.loadingCenter} ${phase==='loadingExit'?styles.loadingExit:''}`} >
+    <div className={`${styles.center} ${styles.loadingCenter} ${!black?styles.entryLeaving:''}`} aria-hidden={!black}>
       <img className={styles.loadingLogo} src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144} fetchPriority="high"/>
-      <p className={styles.kicker}>MULTIVERSAL LOAD</p>
-      <p className={styles.counter}>{String(pct).padStart(3,'0')}<span>%</span></p>
-      <div className={styles.track}><i style={{width:`${pct}%`}}/></div>
-    </div>}
-    {phase==='ready'&&<button type="button" className={styles.enter} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
-      <img src="/images/latveria-emblem.webp" alt="" width={54} height={54}/>
-      <span>CLICK TO ENTER THE PORTFOLIO</span><small>then scroll · sound on</small>
-    </button>}
+      <div className={styles.entrySlot}>
+        <div className={`${styles.loadingDetails} ${phase!=='loading'?styles.loadingExit:''}`} aria-hidden={phase!=='loading'}>
+          <p className={styles.kicker}>MULTIVERSAL LOAD</p>
+          <p className={styles.counter}>{String(pct).padStart(3,'0')}<span>%</span></p>
+          <div className={styles.track}><i style={{width:`${pct}%`}}/></div>
+        </div>
+        {(phase==='ready'||playing)&&<button type="button" className={styles.entryPrompt} disabled={!black} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
+          <span>CLICK TO ENTER THE PORTFOLIO</span><small>then scroll · sound on</small>
+        </button>}
+      </div>
+    </div>
     {playing&&s.id!=='lock'&&<div className={`${styles.center} ${styles.top}`} key={s.id}>
       <p className={styles.kicker}>{s.kicker}</p>
       <h2 className={s.id==='reveal'?styles.reveal:styles.headline}>{s.title}</h2>

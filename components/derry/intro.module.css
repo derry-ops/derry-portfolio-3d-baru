@@ -117,3 +117,17 @@
 @keyframes loadingLogoReveal{from{opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px) drop-shadow(0 0 4px #35ff8055)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0) drop-shadow(0 0 12px #35ff8066)}}
 @keyframes loadingLogoGlow{from{filter:drop-shadow(0 0 12px #35ff8066)}to{filter:drop-shadow(0 0 23px #35ff8099)}}
 @media(max-height:480px){.loadingCenter{gap:8px}.loadingLogo{max-height:20vh;margin-bottom:6px}.loadingCenter .counter{font-size:clamp(48px,12vh,90px)}}
+
+/* Persistent Avengers title: only the status beneath it changes. */
+.loadingCenter{pointer-events:none;animation:none;transition:opacity .85s ease,transform .85s ease;}
+.loadingCenter.entryLeaving{opacity:0;transform:scale(1.035);pointer-events:none;}
+.entrySlot{display:grid;place-items:center;width:100%;}
+.loadingDetails,.entryPrompt{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.loadingDetails{transition:opacity .85s ease,transform .85s ease;}
+.loadingDetails.loadingExit{opacity:0;transform:translateY(8px);}
+.entryPrompt{pointer-events:auto;cursor:pointer;background:none;border:0;color:#9dffb8;padding:20px 8px;letter-spacing:.3em;font-size:clamp(11px,1.6vw,14px);font-weight:600;animation:rise .85s ease both;text-align:center;}
+.entryPrompt small{font-size:11px;letter-spacing:.2em;color:#b2b7bd;font-weight:400;}
+.entryPrompt:disabled{pointer-events:none;}
+.entryPrompt:focus-visible{outline:1px solid #9dffb8;outline-offset:5px;}
+.skip{z-index:8;}
+@media(max-height:480px){.loadingDetails,.entryPrompt{gap:8px;}}
