@@ -189,8 +189,8 @@ export function Intro(){
     </div>}
     <div className={styles.portal} aria-hidden="true"><div className={styles.portalCore}/><div className={styles.portalRing}/><div className={styles.portalRingInner}/></div>
     <div className={styles.bulkhead} aria-hidden="true">
-      <div className={`${styles.door} ${styles.doorLeft}`}><span>TVA</span></div>
-      <div className={`${styles.door} ${styles.doorRight}`}><span>EARTH-616</span></div>
+      <div className={`${styles.door} ${styles.doorLeft}`}><span>DERRY</span></div>
+      <div className={`${styles.door} ${styles.doorRight}`}><span>PORTOFOLIO</span></div>
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
     {phase==='playing'&&(s.id==='lock'||s.id==='reveal')&&<aside key={s.id} className={`${styles.dialogue} ${s.id==='reveal'?styles.dialogueLeft:styles.dialogueRight}`} aria-live="polite"><strong>Miss Minutes</strong><p>{s.id==='lock'?'Lockdown protocol engaged. Authorised visitor detected: access granted.':'The archive is ready. Welcome to the multiverse!'}</p></aside>}
