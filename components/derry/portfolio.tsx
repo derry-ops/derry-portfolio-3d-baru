@@ -1,6 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {motion,useReducedMotion} from 'motion/react';
 import {portfolio,worlds,type Chapter} from './data';
 import {SceneLayer} from './scene-layer';
@@ -20,7 +20,19 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
   const w=worlds[index];const [active,setActive]=useState(0);
   const sectionTrigger=useRef<HTMLButtonElement>(null);
   const sectionSheet=useRef<HTMLDialogElement>(null);
-  const selectSection=(next:number)=>{setActive(next);mark()};
+  const panelRef=useRef<HTMLDivElement>(null);
+  const [navigationRun,setNavigationRun]=useState(0);
+  const selectSection=(next:number)=>{setActive(next);setNavigationRun(run=>run+1);mark()};
+
+  // Reset the page to the panel header after React commits the selected content.
+  // Skip the initial render so mounting all chapters never moves the page.
+  useLayoutEffect(()=>{
+    if(navigationRun===0)return;
+    const panel=panelRef.current;
+    if(!panel)return;
+    panel.scrollTop=0;
+    panel.scrollIntoView({behavior:'instant',block:'start',inline:'nearest'});
+  },[active,navigationRun]);
 
   useEffect(()=>{
     const mobile=window.matchMedia('(max-width: 820px)');
@@ -50,9 +62,9 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
         <span><span className="section-trigger-label">Sections</span><strong>{chapter.blocks[active].h}</strong></span>
       </button>
     </div>
-    <div className="chapter-panel"><div className="panel-kicker"><span>{chapter.n}</span><span>{String(active+1).padStart(2,'0')} / {String(chapter.blocks.length).padStart(2,'0')}</span></div>
+    <div ref={panelRef} className="chapter-panel"><div className="panel-kicker"><span>{chapter.n}</span><span>{String(active+1).padStart(2,'0')} / {String(chapter.blocks.length).padStart(2,'0')}</span></div>
       <div className="block-wrap" style={{animation:'none'}} key={`${w.id}-${active}`}><ContentBlock block={chapter.blocks[active]} onImage={onImage}/></div>
-      {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>setActive(a=>Math.max(0,a-1))}>← Previous</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>{mark();setActive(a=>Math.min(chapter.blocks.length-1,a+1))}}>Next →</button></div>}
+      {chapter.blocks.length>1&&<div className="block-nav"><button className="outline-button" disabled={active===0} onClick={()=>selectSection(Math.max(0,active-1))}>← Previous</button><button className="outline-button" disabled={active===chapter.blocks.length-1} onClick={()=>selectSection(Math.min(chapter.blocks.length-1,active+1))}>Next →</button></div>}
     </div>
     <dialog ref={sectionSheet} className="section-sheet" id={`${w.id}-sections`} aria-labelledby={`${w.id}-sections-title`} onClose={()=>sectionTrigger.current?.focus({preventScroll:true})}>
       <div className="section-sheet-header">
