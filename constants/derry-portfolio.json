@@ -424,6 +424,52 @@
           ]
         },
         {
+          "h": "Passion Connection — Teaching",
+          "p": "I teach Passion Connection enrichment classes: Photography for Upper Grades 4–6 and Junior High Grades 7–9, and Digital Design for Junior High Grades 7–9. Explore the class documentation below.",
+          "items": [
+            [
+              "Photography · Upper Grades 4–6",
+              "Passion Connection Teacher"
+            ],
+            [
+              "Photography · Junior High Grades 7–9",
+              "Passion Connection Teacher"
+            ],
+            [
+              "Digital Design · Junior High Grades 7–9",
+              "Passion Connection Teacher"
+            ]
+          ],
+          "folders": []
+        },
+        {
+          "h": "Passion Connection — Photography",
+          "p": "Teaching photography to Upper Grades 4–6 and Junior High Grades 7–9. Moments from our photography classes.",
+          "photos": [
+            "/media/passion-connection/photography/photography-01.jpg",
+            "/media/passion-connection/photography/photography-02.jpg",
+            "/media/passion-connection/photography/photography-03.jpg",
+            "/media/passion-connection/photography/photography-04.jpg",
+            "/media/passion-connection/photography/photography-05.jpg",
+            "/media/passion-connection/photography/photography-06.jpg",
+            "/media/passion-connection/photography/photography-07.jpg",
+            "/media/passion-connection/photography/photography-08.jpg",
+            "/media/passion-connection/photography/photography-09.jpg",
+            "/media/passion-connection/photography/photography-10.jpg"
+          ]
+        },
+        {
+          "h": "Passion Connection — Digital Design",
+          "p": "Teaching digital design to Junior High Grades 7–9. Class documentation and learning activities.",
+          "photos": [
+            "/media/passion-connection/digital-design/digital-design-01.jpg",
+            "/media/passion-connection/digital-design/digital-design-02.jpg",
+            "/media/passion-connection/digital-design/digital-design-03.jpg",
+            "/media/passion-connection/digital-design/digital-design-04.jpg",
+            "/media/passion-connection/digital-design/digital-design-05.jpg"
+          ]
+        },
+        {
           "h": "Video",
           "ph": 0,
           "imgs": [],
@@ -743,7 +789,7 @@
         },
         {
           "h": "Product Design & Mockups",
-          "p": "I created design mockups for planners, ID cards, pins, tumblers, plaques, T-shirts, the Wheel of Choice, and other items.",
+          "p": "I created design mockups for planners, ID cards, pins, tumblers, plaques, T-shirts, the Wheel of Choice, Positive Discipline Parenting Tools Cards, and other items.",
           "ph": 4,
           "imgs": [
             [
@@ -765,12 +811,12 @@
           ],
           "links": [
             [
-              "Meta Rubric Workshop (English) – Full Agenda",
-              "https://drive.google.com/file/d/1AYn5v8yHXADf8wKR-1Mx0Vjsn6E0Ay4F/view"
+              "Positive Discipline Parenting Tools Cards — File 1",
+              "https://drive.google.com/file/d/1VHCKmglsNSlAf47I32J3IggAr6EscJB1/view?usp=drive_link"
             ],
             [
-              "Meta Rubric Workshop (Indonesian) – Full Agenda",
-              "https://drive.google.com/file/d/15A_rz0JAd_Uo37_1RGbVfZsdoN35cm8Z/view"
+              "Positive Discipline Parenting Tools Cards — File 2",
+              "https://drive.google.com/file/d/1oZjvflU5QUQZTiuou-3Uz8ntGQ9BX_2l/view?usp=drive_link"
             ]
           ]
         },
@@ -810,6 +856,18 @@
             [
               "Training Modules Completed — Mentoring for Growth",
               "/media/certificates/certificate-4.jpg"
+            ],
+            [
+              "Additional Certificate 1",
+              "/media/certificates/additional-certificate-1.jpg"
+            ],
+            [
+              "Additional Certificate 2",
+              "/media/certificates/additional-certificate-2.jpg"
+            ],
+            [
+              "Additional Certificate 3",
+              "/media/certificates/additional-certificate-3.jpg"
             ]
           ]
         },

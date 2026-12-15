@@ -65,7 +65,7 @@ export const portfolio = {
 };
 export const worlds = [
   {id:'social',accent:'#c99dff',subtitle:'Reach, engagement, and performance across digital channels.'},
-  {id:'scope',accent:'#ff9393',subtitle:'Documents, design, and video production.'},
+  {id:'scope',accent:'#ff9393',subtitle:'Documents, design, video production, and Passion Connection teaching.'},
   {id:'highlights',accent:'#f2d68a',subtitle:'This semester’s training, projects, and achievements.'},
   {id:'gallery',accent:'#7ee5b4',subtitle:'Photos from events and activities at Millennia.'},
 ];
