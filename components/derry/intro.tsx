@@ -64,6 +64,22 @@ export function Intro(){
     return()=>{window.setTimeout(stop,1200)};
   },[black]);
 
+  // Subtle pointer parallax, only while the entry screen is waiting.
+  useEffect(()=>{
+    if(phase!=='ready')return;
+    const el=root.current;if(!el)return;
+    const reset=()=>{for(const k of ['--logo-x','--logo-y','--logo-rx','--logo-ry'])el.style.removeProperty(k)};
+    const move=(e:PointerEvent)=>{
+      if(e.pointerType!=='mouse')return;
+      const x=Math.max(-1,Math.min(1,e.clientX/window.innerWidth*2-1));
+      const y=Math.max(-1,Math.min(1,e.clientY/window.innerHeight*2-1));
+      el.style.setProperty('--logo-x',`${x*12}px`);el.style.setProperty('--logo-y',`${y*8}px`);
+      el.style.setProperty('--logo-rx',`${-y*4}deg`);el.style.setProperty('--logo-ry',`${x*5}deg`);
+    };
+    window.addEventListener('pointermove',move);document.documentElement.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);
+    return()=>{window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('blur',reset);reset()};
+  },[phase]);
+
   // 2) lock page scroll while the intro is on screen; tear everything down when done
   useEffect(()=>{
     if(phase==='done'){scene.current?.dispose();scene.current=null;pauseAll();actx.current?.close().catch(()=>{});return}
@@ -149,12 +165,12 @@ export function Intro(){
 
   if(phase==='done')return null;
   const s=STAGES[stage],playing=phase==='playing'||phase==='leaving';
-  return <div ref={root} className={`${styles.intro} ${phase==='leaving'?styles.leaving:''}`} data-stage={s.id} data-black={black?'1':'0'} role="dialog" aria-label="Opening sequence">
+  return <div ref={root} className={`${styles.intro} ${phase==='leaving'?styles.leaving:''}`} data-stage={s.id} data-phase={phase} data-black={black?'1':'0'} role="dialog" aria-label="Opening sequence">
     <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/><canvas ref={branches} className={styles.branches} aria-hidden="true"/><div className={styles.shade} aria-hidden="true"/><div className={styles.scan} aria-hidden="true"/><div className={styles.flash} key={`f-${s.id}`} aria-hidden="true"/>{playing&&s.id==='impact'&&<div className={styles.impactWave} aria-hidden="true"/>}
     <canvas ref={actor} className={styles.actor} aria-hidden="true"/>
     <button type="button" className={styles.skip} onClick={()=>setPhase('leaving')}>Skip intro ↠</button>
     <div className={`${styles.center} ${styles.loadingCenter} ${!black?styles.entryLeaving:''}`} aria-hidden={!black}>
-      <img className={styles.loadingLogo} src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144} fetchPriority="high"/>
+      <div className={styles.logoMotion}><img className={styles.loadingLogo} src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144} fetchPriority="high"/></div>
       <div className={styles.entrySlot}>
         <div className={`${styles.loadingDetails} ${phase!=='loading'?styles.loadingExit:''}`} aria-hidden={phase!=='loading'}>
           <p className={styles.kicker}>MULTIVERSAL LOAD</p>

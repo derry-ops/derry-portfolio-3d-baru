@@ -131,3 +131,16 @@
 .entryPrompt:focus-visible{outline:1px solid #9dffb8;outline-offset:5px;}
 .skip{z-index:8;}
 @media(max-height:480px){.loadingDetails,.entryPrompt{gap:8px;}}
+
+/* Grow the persistent title while collapsing the old loading footprint. */
+.loadingCenter{gap:12px;}
+.logoMotion{width:min(76vw,496px,86vh);flex:none;transition:width .9s cubic-bezier(.22,.7,.2,1),transform .45s cubic-bezier(.2,.75,.25,1);transform:perspective(900px) translate3d(var(--logo-x,0px),var(--logo-y,0px),0) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));}
+.logoMotion .loadingLogo{width:100%;max-height:none;margin:0;}
+.entrySlot{position:relative;height:clamp(145px,29vh,245px);flex:none;transition:height .9s cubic-bezier(.22,.7,.2,1);}
+.entrySlot .loadingDetails,.entrySlot .entryPrompt{position:absolute;inset:0;margin:auto;width:100%;height:fit-content;}
+.intro:not([data-phase='loading']) .logoMotion{width:min(88vw,680px,120vh);}
+.intro:not([data-phase='loading']) .entrySlot{height:64px;}
+.intro:not([data-phase='loading']) .loadingCenter{gap:12px;}
+.entrySlot .entryPrompt{padding:8px;gap:9px;}
+@media(max-height:480px){.entrySlot{height:clamp(100px,32vh,150px)}.intro:not([data-phase='loading']) .entrySlot{height:54px}}
+@media(prefers-reduced-motion:reduce){.logoMotion,.entrySlot{transition:none;transform:none}}
