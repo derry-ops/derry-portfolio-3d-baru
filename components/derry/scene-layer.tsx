@@ -1,4 +1,5 @@
 'use client';
+import styles from './emerald-smoke.module.css';
 import dynamic from 'next/dynamic';
 import {Component, useEffect, useState, type ReactNode} from 'react';
 import {MaskLoading,WorldPoster} from './world-poster';
@@ -27,9 +28,11 @@ export class SceneBoundary extends Component<{children:ReactNode;fallback:ReactN
   static getDerivedStateFromError(){return {failed:true};}
   render(){return this.state.failed?this.props.fallback:this.props.children;}
 }
-export function SceneLayer({suspended=false}:{suspended?:boolean}){
+export function SceneLayer({suspended=false,smoke=false}:{suspended?:boolean;smoke?:boolean}){
   const status=useWebGLStatus();
   return <div className="scene-shell" aria-hidden="true">
+    {smoke&&!suspended&&<div className={`${styles.fog} ${styles.back}`}><i/><i/></div>}
     {suspended?null:status==='checking'?<MaskLoading/>:status==='supported'?<SceneBoundary fallback={<WorldPoster/>}><Globe className="world-canvas"/></SceneBoundary>:<WorldPoster/>}
+    {smoke&&!suspended&&<div className={`${styles.fog} ${styles.front}`}><i/><i/></div>}
   </div>;
 }

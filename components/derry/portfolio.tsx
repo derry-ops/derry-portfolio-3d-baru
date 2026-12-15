@@ -109,7 +109,7 @@ export default function Portfolio(){
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
   const [introRun,setIntroRun]=useState(0);
   const pct=visited.length*25;
-  return <><Intro key={introRun}/><ScrollMotion/><SceneLayer suspended={showCollapse}/><div className="star-field" aria-hidden="true"/>
+  return <><Intro key={introRun}/><ScrollMotion/><SceneLayer suspended={showCollapse} smoke={current==='home'}/><div className="star-field" aria-hidden="true"/>
   <header className={profileStyles.centerHeader} inert={showCollapse||image?true:undefined}>
     <nav className={profileStyles.centerNav} aria-label="Main navigation">
       <a href="#home" aria-current={current==='home'?'location':undefined} onClick={e=>{e.preventDefault();go('home')}}>Home</a>

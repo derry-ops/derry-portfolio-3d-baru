@@ -1,0 +1,10 @@
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;mask-image:radial-gradient(ellipse 43% 59% at 73% 64%,#000 15%,#000c 45%,transparent 100%);}
+.back{z-index:0;opacity:.65;background:radial-gradient(ellipse at 73% 66%,#145b3a88,transparent 54%)}
+.front{z-index:1;opacity:.34;mask-image:radial-gradient(ellipse 35% 28% at 74% 80%,#000 12%,#000b 47%,transparent 100%)}
+.fog i{position:absolute;display:block;width:75%;height:85%;left:30%;top:18%;background:url('/images/emerald-smoke.svg') center/100% 100% no-repeat;animation:drift 24s ease-in-out infinite alternate;will-change:transform;}
+.fog i+i{left:25%;top:28%;opacity:.62;animation:driftTwo 32s ease-in-out infinite alternate;}
+.front i{top:37%;height:70%;animation-duration:19s;}
+@keyframes drift{from{transform:translate3d(-7%,5%,0) scale(1.02) rotate(-9deg)}to{transform:translate3d(9%,-9%,0) scale(1.19) rotate(8deg)}}
+@keyframes driftTwo{from{transform:translate3d(8%,-8%,0) scale(1.13) rotate(12deg)}to{transform:translate3d(-8%,6%,0) scale(1.02) rotate(-10deg)}}
+@media(max-width:853px){.fog{mask-image:radial-gradient(ellipse 65% 36% at 50% 75%,#000,transparent 100%)}.fog i{left:0;width:100%;top:40%;height:60%}.front{opacity:.22;mask-image:radial-gradient(ellipse 60% 19% at 50% 85%,#000,transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.fog i{animation:none;will-change:auto}}
