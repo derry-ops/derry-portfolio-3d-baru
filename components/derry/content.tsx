@@ -1,7 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 import {useEffect,useState} from 'react';
-import type {Block, Pair} from './data';
+import type {AlbumCard, Block, Pair} from './data';
 import {TrelloLog} from './trello-log';
 import {LensFlow} from './lensflow';
 export function Counter({value}:{value:string}){
@@ -54,6 +54,53 @@ function DriveThumbnail({id,label,contain,delay,onImage,card=false}:{
     {card&&<><span>{label}</span><small>View Photo ↗</small></>}
   </button>;
 }
+function AlbumSlider({albums,onImage}:{albums:AlbumCard[];onImage:(src:string,alt:string)=>void}){
+  const [index,setIndex]=useState(0);
+  const total=albums.length;
+  useEffect(()=>{
+    if(total<2 || typeof window==='undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%total),6500);
+    return ()=>window.clearInterval(timer);
+  },[total]);
+  if(!total) return null;
+  const prev=()=>setIndex(i=>(i-1+total)%total);
+  const next=()=>setIndex(i=>(i+1)%total);
+  return <section className="album-slider" data-scroll-reveal="rise" aria-label="Gallery highlights slider">
+    <div className="album-stage">
+      <div className="album-track" style={{transform:`translateX(-${index*100}%)`}}>
+        {albums.map((album,i)=><article className="album-slide" key={`${album.title}-${album.date??i}`} aria-hidden={i!==index}>
+          <button type="button" className="album-hero" onClick={()=>onImage(album.cover,album.title)}>
+            <img src={album.cover} alt={album.title} loading="lazy" referrerPolicy="no-referrer"/>
+          </button>
+          <div className="album-copy">
+            <span className="album-kicker">Semester 1 • Gallery update</span>
+            <h4>{album.title}</h4>
+            {album.date&&<p className="album-date">{album.date}</p>}
+            <p className="album-desc">Updated from the July–December 2026 Google Photos archive for a fresher and more relevant semester gallery.</p>
+            <div className="album-actions">
+              <button type="button" className="outline-button" onClick={()=>onImage(album.cover,album.title)}>View cover</button>
+              <a className="text-link" href={album.link} target="_blank" rel="noopener noreferrer">Open album ↗</a>
+            </div>
+          </div>
+        </article>)}
+      </div>
+      {total>1&&<>
+        <button type="button" className="album-nav album-nav-prev" onClick={prev} aria-label="Previous album">‹</button>
+        <button type="button" className="album-nav album-nav-next" onClick={next} aria-label="Next album">›</button>
+      </>}
+    </div>
+    {total>1&&<div className="album-dots" role="tablist" aria-label="Select gallery highlight">
+      {albums.map((album,i)=><button type="button" key={album.title} role="tab" aria-selected={i===index} className={i===index?'active':''} onClick={()=>setIndex(i)}><span className="sr-only">{album.title}</span></button>)}
+    </div>}
+    <div className="album-thumb-row">
+      {albums.map((album,i)=><button type="button" key={`${album.title}-thumb`} className={`album-thumb${i===index?' active':''}`} onClick={()=>setIndex(i)}>
+        <img src={album.cover} alt="" loading="lazy" referrerPolicy="no-referrer"/>
+        <span>{album.title}</span>
+        {album.date&&<small>{album.date}</small>}
+      </button>)}
+    </div>
+  </section>;
+}
 export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,alt:string)=>void}){
   if(block.lensflow) return <LensFlow onImage={onImage}/>;
   const images=block.imgs??[];const placeholders=Math.max(0,(block.ph??0)-images.length);
@@ -70,6 +117,7 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.embed&&<RemoteEmbed block={block}/>}
     {block.folders&&<MediaPreview key={block.h+'folders'} items={block.folders} kind="folder"/>}
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
+    {block.albums&&<AlbumSlider albums={block.albums} onImage={onImage}/>}
     {block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
     {(images.length>0||placeholders>0)&&<div className={block.certificates?"certificate-grid":"photo-grid"}>
