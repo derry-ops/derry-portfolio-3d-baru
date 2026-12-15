@@ -16,7 +16,7 @@ const STAGES=[
 const stageAt=(p:number)=>{let i=0;STAGES.forEach((s,k)=>{if(p>=s.at)i=k});return i};
 
 export function Intro(){
-  const [phase,setPhase]=useState<'loading'|'logo'|'ready'|'playing'|'leaving'|'done'>('loading');
+  const [phase,setPhase]=useState<'loading'|'loadingExit'|'ready'|'playing'|'leaving'|'done'>('loading');
   const [pct,setPct]=useState(0);
   const [stage,setStage]=useState(0);
   const root=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),branches=useRef<HTMLCanvasElement>(null),actor=useRef<HTMLCanvasElement>(null),pctRef=useRef(0);
@@ -44,7 +44,7 @@ export function Intro(){
       if(stop)return;const el=performance.now()-start;
       const v=Math.min(loaded.current/TOTAL,el/4800,1);
       pctRef.current=Math.round(v*100);setPct(pctRef.current);
-      if(v>=1||el>12000){pctRef.current=100;setPct(100);setPhase(p=>p==='loading'?'logo':p);return}
+      if(v>=1||el>12000){pctRef.current=100;setPct(100);setPhase(p=>p==='loading'?'loadingExit':p);return}
       raf=requestAnimationFrame(tick);
     };
     raf=requestAnimationFrame(tick);
@@ -52,10 +52,10 @@ export function Intro(){
   },[]);
 
   // black screen with green timeline branches while loading and waiting at "click to enter"
-  const black=phase==='loading'||phase==='logo'||phase==='ready';
+  const black=phase==='loading'||phase==='loadingExit'||phase==='ready';
   useEffect(()=>{
-    if(phase!=='logo')return;
-    const t=window.setTimeout(()=>setPhase('ready'),3200);
+    if(phase!=='loadingExit')return;
+    const t=window.setTimeout(()=>setPhase('ready'),900);
     return()=>window.clearTimeout(t);
   },[phase]);
   useEffect(()=>{
@@ -154,13 +154,11 @@ export function Intro(){
     <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/><canvas ref={branches} className={styles.branches} aria-hidden="true"/><div className={styles.shade} aria-hidden="true"/><div className={styles.scan} aria-hidden="true"/><div className={styles.flash} key={`f-${s.id}`} aria-hidden="true"/>{playing&&s.id==='impact'&&<div className={styles.impactWave} aria-hidden="true"/>}
     <canvas ref={actor} className={styles.actor} aria-hidden="true"/>
     <button type="button" className={styles.skip} onClick={()=>setPhase('leaving')}>Skip intro ↠</button>
-    {phase==='loading'&&<div className={styles.center}>
+    {(phase==='loading'||phase==='loadingExit')&&<div className={`${styles.center} ${styles.loadingCenter} ${phase==='loadingExit'?styles.loadingExit:''}`} >
+      <img className={styles.loadingLogo} src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144} fetchPriority="high"/>
       <p className={styles.kicker}>MULTIVERSAL LOAD</p>
       <p className={styles.counter}>{String(pct).padStart(3,'0')}<span>%</span></p>
       <div className={styles.track}><i style={{width:`${pct}%`}}/></div>
-    </div>}
-    {phase==='logo'&&<div className={styles.logoSplash}>
-      <img src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144}/>
     </div>}
     {phase==='ready'&&<button type="button" className={styles.enter} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
       <img src="/images/latveria-emblem.webp" alt="" width={54} height={54}/>

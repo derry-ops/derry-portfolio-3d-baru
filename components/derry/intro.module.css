@@ -108,9 +108,12 @@
 @media(max-width:600px){.door span{top:44%;font-size:clamp(14px,4vw,26px)}}
 
 /* Cinematic Japanese title card between loading and TVA entry. */
-.logoSplash{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(10,35,22,.62),transparent 68%);animation:logoAtmosphere 3.2s ease-in-out both}
-.logoSplash img{display:block;width:min(76vw,660px);height:auto;max-height:65vh;object-fit:contain;animation:japaneseTitle 3.2s cubic-bezier(.22,.7,.2,1) both}
-@keyframes japaneseTitle{0%{opacity:0;transform:scale(.91) translateY(12px);filter:blur(12px) drop-shadow(0 0 0 transparent)}35%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) drop-shadow(0 0 22px #35db7766)}72%{opacity:1;transform:scale(1.025);filter:blur(0) drop-shadow(0 0 30px #35db7788)}100%{opacity:0;transform:scale(1.06);filter:blur(5px) drop-shadow(0 0 12px #35db7733)}}
-@keyframes logoAtmosphere{0%,100%{opacity:0}25%,75%{opacity:1}}
 .intro[data-black='1'] .enter{animation:enterCentered .95s ease both}
 @keyframes enterCentered{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+.loadingCenter{z-index:3;gap:14px;transition:opacity .9s ease,transform .9s cubic-bezier(.22,.7,.2,1);}
+.loadingCenter.loadingExit{opacity:0;transform:translateY(-10px) scale(.98);animation:none;pointer-events:none;}
+.loadingLogo{display:block;width:min(76vw,496px);height:auto;max-height:25vh;object-fit:contain;margin-bottom:clamp(12px,3vh,32px);animation:loadingLogoReveal 1.4s cubic-bezier(.22,.7,.2,1) both,loadingLogoGlow 2.8s 1.4s ease-in-out infinite alternate;}
+@keyframes loadingLogoReveal{from{opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px) drop-shadow(0 0 4px #35ff8055)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0) drop-shadow(0 0 12px #35ff8066)}}
+@keyframes loadingLogoGlow{from{filter:drop-shadow(0 0 12px #35ff8066)}to{filter:drop-shadow(0 0 23px #35ff8099)}}
+@media(max-height:480px){.loadingCenter{gap:8px}.loadingLogo{max-height:20vh;margin-bottom:6px}.loadingCenter .counter{font-size:clamp(48px,12vh,90px)}}
