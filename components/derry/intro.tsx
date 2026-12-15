@@ -1,6 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import styles from './intro.module.css';
 import type {Mode} from './tva-scene';
 import {startBranches} from './timeline-branches';
@@ -23,7 +23,7 @@ export function Intro(){
   const target=useRef(0),current=useRef(0),armed=useRef(false),loaded=useRef(0),amp=useRef(0);
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
-  const TOTAL=8;
+  const TOTAL=9;
   const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
   // highest scroll position allowed: the next stage only opens after the current voice-over has finished
   const cap=()=>unlocked.current>=STAGES.length-1?1:STAGES[unlocked.current+1].at-.005;
@@ -33,7 +33,7 @@ export function Intro(){
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setPhase('done');return}
     let stop=false,raf=0;loaded.current=0;const start=performance.now();
-    ['/images/latveria-emblem.webp','/images/doom-bg.webp','/images/avengers-japan.webp'].forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded.current++};im.src=src});
+    ['/images/latveria-emblem.webp','/images/doom-bg.webp','/images/avengers-japan.webp','/images/emerald-vortex.webp'].forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded.current++};im.src=src});
     Object.entries(VO).forEach(([id,src])=>{const a=new Audio(src);a.preload='auto';const done=()=>{loaded.current++};a.addEventListener('loadedmetadata',done,{once:true});a.addEventListener('error',done,{once:true});voices.current[id]=a});
     import('./tva-scene').then(({createTvaScene})=>{
       if(stop||!canvas.current)return;
@@ -159,7 +159,7 @@ export function Intro(){
   useEffect(()=>{
     if(phase!=='leaving')return;
     pauseAll();window.clearTimeout(unlockTimer.current);
-    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},1800);
+    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},2600);
     return()=>window.clearTimeout(t);
   },[phase]);
 
@@ -187,10 +187,11 @@ export function Intro(){
       <h2 className={s.id==='reveal'?styles.reveal:styles.headline}>{s.title}</h2>
       <p className={styles.note}>{s.note}</p>
     </div>}
-    <div className={styles.portal} aria-hidden="true"><div className={styles.portalCore}/><div className={styles.portalRing}/><div className={styles.portalRingInner}/></div>
+    <div className={styles.portal} aria-hidden="true"><div className={styles.vortexTravel}><div className={styles.portalCore}/><div className={styles.portalRing}/><div className={styles.portalRingInner}/></div></div>
     <div className={styles.bulkhead} aria-hidden="true">
       <div className={`${styles.door} ${styles.doorLeft}`}><span>DERRY</span></div>
       <div className={`${styles.door} ${styles.doorRight}`}><span>PORTOFOLIO</span></div>
+      {s.id==='lock'&&<div className={styles.doorSparks}>{Array.from({length:32},(_,i)=><i key={i} style={{left:`${50+(i%3-1)*.15}%`,top:`${12+(i*17%76)}%`,'--dx':`${(i%2?1:-1)*(35+i*5)}px`,'--dy':`${(i*37%160)-80}px`,'--angle':`${(i*29%100)-50}deg`,animationDelay:`${1150+i%5*18}ms`} as CSSProperties}/>)}</div>}
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
     {phase==='playing'&&(s.id==='lock'||s.id==='reveal')&&<aside key={s.id} className={`${styles.dialogue} ${s.id==='reveal'?styles.dialogueLeft:styles.dialogueRight}`} aria-live="polite"><strong>Miss Minutes</strong><p>{s.id==='lock'?'Lockdown protocol engaged. Authorised visitor detected: access granted.':'The archive is ready. Welcome to the multiverse!'}</p></aside>}

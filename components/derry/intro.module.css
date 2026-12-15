@@ -168,3 +168,25 @@
 .intro.leaving[data-stage='reveal'] .portal::after{animation:archiveContrastExit 1.25s ease-in both}
 @keyframes archiveContrastExit{0%,55%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro.leaving[data-stage='reveal'] .portal::after{animation:none}}
+
+/* Continuous spin on inner layers; travel and crossfade on separate layers. */
+.vortexTravel{position:absolute;inset:0;display:grid;place-items:center;transform-origin:center;}
+.intro[data-stage='reveal'] .portalCore{transition:none;}
+.intro.leaving[data-stage='reveal']{visibility:visible;transition:none;animation:continuousPortalExit 2.6s linear both;pointer-events:none;}
+.intro.leaving[data-stage='reveal'] .vortexTravel{animation:continuousTravel 2.6s cubic-bezier(.45,0,.75,1) both;}
+.intro.leaving[data-stage='reveal'] .portalCore{animation:vortexSpin 18s linear infinite;}
+.intro.leaving[data-stage='reveal'] .portalRing{animation:vortexSpin 24s linear infinite reverse;}
+.intro.leaving[data-stage='reveal'] .portalRingInner{animation:vortexSpin 24s linear infinite;}
+.intro.leaving[data-stage='reveal'] .top{animation:continuousSuction 1.55s cubic-bezier(.45,0,.75,1) both;}
+.intro.leaving[data-stage='reveal'] .portal::after{animation:archiveContrastExit 1.55s ease-in both;}
+@keyframes continuousPortalExit{0%,35%{opacity:1}60%{opacity:.78}85%{opacity:.18}100%{opacity:0}}
+@keyframes continuousTravel{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(4.6)}}
+@keyframes continuousSuction{0%{transform:scale(1);opacity:1}25%{transform:scale(.98);opacity:1}75%{opacity:.8}100%{transform:scale(.015) rotate(18deg);opacity:0}}
+/* Mechanical impact: transform on the bulkhead, independent of door travel. */
+.intro[data-stage='lock'][data-black='0'] .bulkhead{animation:doorImpact .48s 1.15s ease-out both,doorIdle 2.4s 1.63s ease-in-out infinite;}
+@keyframes doorImpact{0%,100%{transform:translate3d(0,0,0)}15%{transform:translate3d(-5px,2px,0)}35%{transform:translate3d(4px,-2px,0)}55%{transform:translate3d(-2px,1px,0)}75%{transform:translate3d(1px,0,0)}}
+@keyframes doorIdle{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(.6px,.4px,0)}50%{transform:translate3d(-.6px,0,0)}75%{transform:translate3d(.3px,-.4px,0)}}
+.doorSparks{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;}
+.doorSparks i{position:absolute;width:clamp(6px,1vw,16px);height:2px;border-radius:50%;background:#fff2bc;box-shadow:0 0 5px #ffb63d,0 0 10px #ff782b;opacity:0;animation:doorSpark .65s cubic-bezier(.15,.65,.45,1) both;}
+@keyframes doorSpark{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle)) scaleX(.4)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--angle)) scaleX(.15)}}
+@media(prefers-reduced-motion:reduce){.intro.leaving[data-stage='reveal'],.intro.leaving[data-stage='reveal'] .vortexTravel,.intro[data-stage='lock'][data-black='0'] .bulkhead{animation:none!important}.doorSparks{display:none}}
