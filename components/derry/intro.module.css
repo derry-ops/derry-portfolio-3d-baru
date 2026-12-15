@@ -106,3 +106,11 @@
 /* Sustained impact and engraved bulkhead labels. */
 .door span{bottom:auto;top:50%;transform:translateY(-50%);z-index:1;font-size:clamp(18px,3.4vw,54px);text-shadow:0 2px 2px #111,0 -1px #e0d3b555}
 @media(max-width:600px){.door span{top:44%;font-size:clamp(14px,4vw,26px)}}
+
+/* Cinematic Japanese title card between loading and TVA entry. */
+.logoSplash{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(10,35,22,.62),transparent 68%);animation:logoAtmosphere 3.2s ease-in-out both}
+.logoSplash img{display:block;width:min(76vw,660px);height:auto;max-height:65vh;object-fit:contain;animation:japaneseTitle 3.2s cubic-bezier(.22,.7,.2,1) both}
+@keyframes japaneseTitle{0%{opacity:0;transform:scale(.91) translateY(12px);filter:blur(12px) drop-shadow(0 0 0 transparent)}35%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) drop-shadow(0 0 22px #35db7766)}72%{opacity:1;transform:scale(1.025);filter:blur(0) drop-shadow(0 0 30px #35db7788)}100%{opacity:0;transform:scale(1.06);filter:blur(5px) drop-shadow(0 0 12px #35db7733)}}
+@keyframes logoAtmosphere{0%,100%{opacity:0}25%,75%{opacity:1}}
+.intro[data-black='1'] .enter{animation:enterCentered .95s ease both}
+@keyframes enterCentered{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}

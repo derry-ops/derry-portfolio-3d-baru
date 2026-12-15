@@ -16,14 +16,14 @@ const STAGES=[
 const stageAt=(p:number)=>{let i=0;STAGES.forEach((s,k)=>{if(p>=s.at)i=k});return i};
 
 export function Intro(){
-  const [phase,setPhase]=useState<'loading'|'ready'|'playing'|'leaving'|'done'>('loading');
+  const [phase,setPhase]=useState<'loading'|'logo'|'ready'|'playing'|'leaving'|'done'>('loading');
   const [pct,setPct]=useState(0);
   const [stage,setStage]=useState(0);
   const root=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),branches=useRef<HTMLCanvasElement>(null),actor=useRef<HTMLCanvasElement>(null),pctRef=useRef(0);
   const target=useRef(0),current=useRef(0),armed=useRef(false),loaded=useRef(0),amp=useRef(0);
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
-  const TOTAL=7;
+  const TOTAL=8;
   const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
   // highest scroll position allowed: the next stage only opens after the current voice-over has finished
   const cap=()=>unlocked.current>=STAGES.length-1?1:STAGES[unlocked.current+1].at-.005;
@@ -32,8 +32,8 @@ export function Intro(){
   // 1) scene + assets + loading counter
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setPhase('done');return}
-    let stop=false,raf=0;const start=performance.now();
-    ['/images/latveria-emblem.webp','/images/doom-bg.webp'].forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded.current++};im.src=src});
+    let stop=false,raf=0;loaded.current=0;const start=performance.now();
+    ['/images/latveria-emblem.webp','/images/doom-bg.webp','/images/avengers-japan.webp'].forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded.current++};im.src=src});
     Object.entries(VO).forEach(([id,src])=>{const a=new Audio(src);a.preload='auto';const done=()=>{loaded.current++};a.addEventListener('loadedmetadata',done,{once:true});a.addEventListener('error',done,{once:true});voices.current[id]=a});
     import('./tva-scene').then(({createTvaScene})=>{
       if(stop||!canvas.current)return;
@@ -42,9 +42,9 @@ export function Intro(){
     }).catch(()=>{loaded.current++});
     const tick=()=>{
       if(stop)return;const el=performance.now()-start;
-      const v=Math.min(loaded.current/TOTAL,el/1800,1);
+      const v=Math.min(loaded.current/TOTAL,el/4800,1);
       pctRef.current=Math.round(v*100);setPct(pctRef.current);
-      if(v>=1||(el>9000&&loaded.current>=1)){pctRef.current=100;setPct(100);setPhase('ready');return}
+      if(v>=1||el>12000){pctRef.current=100;setPct(100);setPhase(p=>p==='loading'?'logo':p);return}
       raf=requestAnimationFrame(tick);
     };
     raf=requestAnimationFrame(tick);
@@ -52,7 +52,12 @@ export function Intro(){
   },[]);
 
   // black screen with green timeline branches while loading and waiting at "click to enter"
-  const black=phase==='loading'||phase==='ready';
+  const black=phase==='loading'||phase==='logo'||phase==='ready';
+  useEffect(()=>{
+    if(phase!=='logo')return;
+    const t=window.setTimeout(()=>setPhase('ready'),3200);
+    return()=>window.clearTimeout(t);
+  },[phase]);
   useEffect(()=>{
     if(!black||!branches.current)return;
     const stop=startBranches(branches.current,()=>pctRef.current/100);
@@ -153,6 +158,9 @@ export function Intro(){
       <p className={styles.kicker}>MULTIVERSAL LOAD</p>
       <p className={styles.counter}>{String(pct).padStart(3,'0')}<span>%</span></p>
       <div className={styles.track}><i style={{width:`${pct}%`}}/></div>
+    </div>}
+    {phase==='logo'&&<div className={styles.logoSplash}>
+      <img src="/images/avengers-japan.webp" alt="Avengers: Doomsday — Japanese logo" width={496} height={144}/>
     </div>}
     {phase==='ready'&&<button type="button" className={styles.enter} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
       <img src="/images/latveria-emblem.webp" alt="" width={54} height={54}/>
