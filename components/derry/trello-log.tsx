@@ -24,7 +24,7 @@ export function TrelloLog({log, onImage}: {
       <img src={log.overview} alt={overviewAlt} width={1920} height={1080} loading="lazy"/>
     </button>
     <h4 className={styles.heading}>Selected Projects · July–December 2026</h4>
-    <p className={styles.summary}>{projects.length} projects with previews. Derry was listed as a member of each card, created it, or completed it. Statuses reflect the Trello lists at the time of export.</p>
+    <p className={styles.summary}>{projects.length} projects with previews. Only cards created by Derry are shown; cards completed by another person are excluded. Shared cards and archived cards may be included. Statuses reflect the Trello lists at the time of export.</p>
     <ul className={styles.projects}>
       {projects.map((project,index) => <li key={project.number} className={styles.project} data-scroll-reveal="rise" data-scroll-delay={(index%2)*55}>
         <button type="button" className={styles.thumbnail} aria-label={`Enlarge preview of ${project.title}`} onClick={() => onImage(project.thumbnail.src, project.thumbnail.alt)}>
