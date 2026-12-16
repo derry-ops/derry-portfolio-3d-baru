@@ -55,7 +55,6 @@ function MediaCoverflow({onImage}:{onImage:(src:string,alt:string)=>void}){
     move(delta>0?-1:1);
   };
   if(!slides.length || !activeSlide) return null;
-  const websiteActive=activeSlide.kind==='Website';
   return <section className={styles.carousel} aria-label="LensFlow media gallery">
     <div className={styles.sectionHead}>
       <div>
@@ -113,8 +112,6 @@ function MediaCoverflow({onImage}:{onImage:(src:string,alt:string)=>void}){
         <p>{activeSlide.detail}</p>
         <div className={styles.metaActions}>
           <button type="button" className={styles.metaButton} onClick={()=>onImage(activeSlide.src,activeSlide.title)}>View image</button>
-          <a className={styles.metaLink} href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit website ↗</a>
-          {websiteActive&&<a className={styles.metaLink} href={websiteUrl} target="_blank" rel="noopener noreferrer">www.mwslensflow.online ↗</a>}
         </div>
         <div className={styles.progressRail} aria-hidden="true"><i style={{width:progress}}/></div>
         <p className={styles.hint}>Swipe or use the arrow keys for the 3D coverflow.</p>
@@ -147,8 +144,7 @@ export function LensFlow({onImage}:{onImage:(src:string,alt:string)=>void}){
       <h3>MWS LensFlow<br/>Media Hub<span>.</span></h3>
       <p>Teachers use this school media hub to request a photographer, schedule coverage, and find photos and videos of class activities in one place.</p>
       <div className={styles.introLinks}>
-        <a href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit website ↗</a>
-        <a href={websiteUrl} target="_blank" rel="noopener noreferrer">www.mwslensflow.online ↗</a>
+        <a href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit LensFlow Website <span aria-hidden="true">↗</span></a>
       </div>
       <p className={styles.period}>Reporting period · 1 July–8 December 2026</p>
     </div>
@@ -158,6 +154,6 @@ export function LensFlow({onImage}:{onImage:(src:string,alt:string)=>void}){
     <MediaCoverflow onImage={onImage}/>
     <ActivityArchive/>
     <details className={styles.month}><summary>Explicit Video or Recording Requests <span>{t.videoRequests} requests</span></summary><ul>{data.videoRequests.map(r=><li key={r.date+'-'+r.title}><time dateTime={r.date}>{fmt(r.date)}</time><span>{r.title}</span></li>)}</ul></details>
-    <p className={styles.source}>Data from MWS LensFlow.xlsx (Request_Dokumentasi, Album_Foto, and Kontribusi_Guru). Thumbnails show the LensFlow website and stills from videos submitted by teachers. Website: <a href={websiteUrl} target="_blank" rel="noopener noreferrer">www.mwslensflow.online</a>.</p>
+    <p className={styles.source}>Data from MWS LensFlow.xlsx (Request_Dokumentasi, Album_Foto, and Kontribusi_Guru). Thumbnails show the LensFlow website and stills from videos submitted by teachers.</p>
   </div>;
 }
