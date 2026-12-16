@@ -83,3 +83,19 @@
 }
 @media(max-width:540px){.orbitSkills{grid-template-columns:1fr;gap:6px}.skillNode,.skillNode:nth-child(n+5){min-height:62px;padding:7px 4px}.skillName{font-size:13px}.skillDescription{font-size:12px}.portraitColumn{width:min(100%,380px)}}
 @media(prefers-reduced-motion:reduce){.skillIconMotion{animation:none!important;transform:none!important}}
+
+/* V44: Doom-inspired levitation, independent of the layout anchors. */
+.skillPlayback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.playbackButton{border:1px solid #81dfad55;border-radius:999px;padding:6px 12px;background:#10241c;color:#bce8ce;font:inherit;font-size:11px;cursor:pointer}
+.playbackButton:focus-visible{outline:2px solid #e8c575;outline-offset:3px}
+.skillIconMotion{position:relative;isolation:isolate}
+.skillIconMotion::before{content:'';position:absolute;inset:-8px;border:1px solid #8affad80;border-radius:20px;box-shadow:0 0 15px #49e88b55,inset 0 0 12px #49e88b33;opacity:0;pointer-events:none;z-index:-1}
+@keyframes skillFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.stage[data-orbit-visible='true'] .skillNode.active .skillIconMotion{animation-play-state:running}
+.skillNode.active .skillIconMotion::before{animation:doomAura 2.4s ease-in-out infinite}
+.skillNode.active .softwareLogo{box-shadow:0 0 0 2px #e8c575,0 0 24px #65ef9870}
+.skillDescription:not([hidden]){animation:doomSkillReveal .45s ease-out both}
+@keyframes doomAura{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes doomSkillReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.stage[data-orbit-visible='false'] .skillIconMotion::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.skillIconMotion,.skillIconMotion::before,.skillDescription:not([hidden]){animation:none!important;transform:none!important}.skillNode.active .skillIconMotion::before{opacity:.5}}

@@ -105,6 +105,21 @@ export function AboutMe(){
     const observer=new IntersectionObserver(([entry])=>setOrbitVisible(Boolean(entry?.isIntersecting)),{threshold:.08});
     observer.observe(stage);return()=>observer.disconnect();
   },[]);
+  const [autoPaused,setAutoPaused]=useState(false);
+  const [manualCycle,setManualCycle]=useState(0);
+  const [pageVisible,setPageVisible]=useState(true);
+  useEffect(()=>{
+    const sync=()=>setPageVisible(!document.hidden);
+    sync();document.addEventListener('visibilitychange',sync);
+    return()=>document.removeEventListener('visibilitychange',sync);
+  },[]);
+  useEffect(()=>{
+    if(!orbitVisible || !pageVisible || autoPaused)return;
+    const timer=window.setTimeout(()=>{
+      setSelected(skills[(skills.findIndex(item=>item.id===selected)+1)%skills.length].id);
+    },4000);
+    return()=>window.clearTimeout(timer);
+  },[orbitVisible,pageVisible,autoPaused,selected,manualCycle]);
   useEffect(()=>{
     const el=numberRef.current;if(!el)return;
     if(!('IntersectionObserver' in window)){setRunNumbers(true);return;}
@@ -117,7 +132,7 @@ export function AboutMe(){
       <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Datawise &amp; Design</p><p>I am a creative professional with a focus on visual design, photography, video editing, audio production, and digital content development. I enjoy transforming ideas into engaging, meaningful, and visually compelling experiences.</p></div>
     </div>
     <div className={styles.profile}>
-      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><p>Select an application to explore its capabilities.</p></div>
+      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><div className={styles.skillPlayback}><p>Explore each tool as it comes to life.</p><button type="button" className={styles.playbackButton} aria-pressed={autoPaused} onClick={()=>setAutoPaused(v=>!v)}>{autoPaused?'Resume autoplay':'Pause autoplay'}</button></div></div>
       <div className={styles.stage} ref={stageRef} data-orbit-visible={orbitVisible?'true':'false'}>
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn} data-scroll-reveal="fade" data-scroll-delay="60">
@@ -136,7 +151,7 @@ export function AboutMe(){
         <div className={styles.orbitSkills} aria-label="Software skills">
           {skills.map((item,i)=>{
             const active=selected===item.id;
-            return <button type="button" key={item.id} data-scroll-reveal="fade" data-scroll-delay={(i%4)*45} className={`${styles.skillNode} ${styles['position'+i]} ${active?styles.active:''}`} aria-pressed={active} aria-controls={`skill-detail-${item.id}`} onClick={()=>setSelected(item.id)}>
+            return <button type="button" key={item.id} data-scroll-reveal="fade" data-scroll-delay={(i%4)*45} className={`${styles.skillNode} ${styles['position'+i]} ${active?styles.active:''}`} aria-pressed={active} aria-controls={`skill-detail-${item.id}`} onClick={()=>{setSelected(item.id);setManualCycle(n=>n+1);}}>
               <span className={styles.skillIconMotion}><SoftwareLogo item={item}/></span>
               <span className={styles.skillCopy}>
                 <span className={styles.skillName}>{item.name}</span>
