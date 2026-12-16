@@ -31,7 +31,9 @@ function ChapterView({index,chapter,onImage,visited,mark}:{index:number;chapter:
     const panel=panelRef.current;
     if(!panel)return;
     panel.scrollTop=0;
-    panel.scrollIntoView({behavior:'instant',block:'start',inline:'nearest'});
+    const top=panel.getBoundingClientRect().top;
+    const header=document.querySelector('.site-header')?.getBoundingClientRect().height??70;
+    if(window.matchMedia('(max-width: 820px)').matches || top<header || top>window.innerHeight-120) window.scrollTo({top:Math.max(0,window.scrollY+top-header-16),behavior:'instant'});
   },[active,navigationRun]);
 
   useEffect(()=>{

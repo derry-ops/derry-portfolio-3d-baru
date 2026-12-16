@@ -16,7 +16,7 @@ function useWebGLStatus(){
         setStatus('supported');
         try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch{}
       }catch{setStatus('unavailable')}
-    },200);
+    },0);
     return ()=>window.clearTimeout(id);
   },[]);
   return status;

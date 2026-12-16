@@ -172,13 +172,13 @@
 /* Continuous spin on inner layers; travel and crossfade on separate layers. */
 .vortexTravel{position:absolute;inset:0;display:grid;place-items:center;transform-origin:center;}
 .intro[data-stage='reveal'] .portalCore{transition:none;}
-.intro.leaving[data-stage='reveal']{visibility:visible;transition:none;animation:continuousPortalExit 2.6s linear both;pointer-events:none;}
-.intro.leaving[data-stage='reveal'] .vortexTravel{animation:continuousTravel 2.6s cubic-bezier(.45,0,.75,1) both;}
+.intro.leaving[data-stage='reveal']{visibility:visible;transition:none;animation:continuousPortalExit 1.45s linear both;pointer-events:none;}
+.intro.leaving[data-stage='reveal'] .vortexTravel{animation:continuousTravel 1.45s cubic-bezier(.45,0,.75,1) both;}
 .intro.leaving[data-stage='reveal'] .portalCore{animation:vortexSpin 18s linear infinite;}
 .intro.leaving[data-stage='reveal'] .portalRing{animation:vortexSpin 24s linear infinite reverse;}
 .intro.leaving[data-stage='reveal'] .portalRingInner{animation:vortexSpin 24s linear infinite;}
-.intro.leaving[data-stage='reveal'] .top{animation:continuousSuction 1.55s cubic-bezier(.45,0,.75,1) both;}
-.intro.leaving[data-stage='reveal'] .portal::after{animation:archiveContrastExit 1.55s ease-in both;}
+.intro.leaving[data-stage='reveal'] .top{animation:continuousSuction .95s cubic-bezier(.45,0,.75,1) both;}
+.intro.leaving[data-stage='reveal'] .portal::after{animation:archiveContrastExit .95s ease-in both;}
 @keyframes continuousPortalExit{0%,35%{opacity:1}60%{opacity:.78}85%{opacity:.18}100%{opacity:0}}
 @keyframes continuousTravel{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(4.6)}}
 @keyframes continuousSuction{0%{transform:scale(1);opacity:1}25%{transform:scale(.98);opacity:1}75%{opacity:.8}100%{transform:scale(.015) rotate(18deg);opacity:0}}

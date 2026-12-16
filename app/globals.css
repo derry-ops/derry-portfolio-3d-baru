@@ -159,3 +159,15 @@ main{position:relative;z-index:2}.hero{min-height:calc(100svh - 74px);position:r
 
 /* Story Time & Studio Hour: preserve full poster artwork. */
 .poster-coverflow .coverflow-card{background:#101820}.poster-coverflow .coverflow-card img{object-fit:contain}.poster-coverflow .coverflow-card-shade{display:none}.poster-coverflow .poster-caption{margin:12px 0 0;color:#e9d7ff;font-size:14px;font-weight:600;min-height:2.5em}.poster-coverflow .poster-fallback{display:grid;place-content:center;gap:10px;padding:12px;color:#fff;height:100%}.poster-coverflow .poster-fallback small{font-size:11px;color:#cba8f5}.poster-coverflow .coverflow-progress button.is-active{background:#cba8f5}@media(prefers-reduced-motion:reduce){.poster-coverflow .coverflow-card{transition:none}}
+
+/* V40: dark root canvas, stable section navigation, landscape report coverflow. */
+html,body{background-color:#080b12;color-scheme:dark;overscroll-behavior-y:none}
+.chapter-panel{overflow-anchor:none}
+.report-coverflow{--cover-accent:#cba8f5;background:radial-gradient(ellipse at 50% 40%,#34264c88,transparent 72%),#0b1018}
+.report-coverflow .coverflow-stage{height:clamp(180px,29vw,390px);perspective:1000px}
+.report-coverflow .coverflow-card{width:76%;height:auto;aspect-ratio:16/9;border-radius:8px;transform:translate(-50%,-50%) translateX(calc(var(--offset)*clamp(45px,9vw,125px))) translateZ(calc(var(--distance)*-95px)) rotateY(calc(var(--offset)*-22deg));opacity:calc(1 - var(--distance)*.22)}
+.report-coverflow .coverflow-card[aria-hidden=true]{opacity:0;pointer-events:none}
+.report-coverflow .coverflow-card.is-active{box-shadow:0 18px 45px #000b,0 0 28px #cba8f54a;border-color:#cba8f5}
+.report-coverflow .coverflow-card img{object-fit:contain}
+.report-coverflow .poster-caption{min-height:0}
+@media(max-width:680px){.report-coverflow .coverflow-stage{height:clamp(150px,48vw,290px)}.report-coverflow .coverflow-card{width:82%}}

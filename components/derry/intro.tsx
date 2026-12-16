@@ -131,7 +131,7 @@ export function Intro(){
     window.addEventListener('touchstart',ts,{passive:true});
     window.addEventListener('touchmove',tm,{passive:false});
     window.addEventListener('keydown',key);
-    let raf=0,leaving=false;const buf=new Uint8Array(128);
+    let raf=0,exitTimer=0,leaving=false;const buf=new Uint8Array(128);
     const loop=()=>{
       current.current+=(target.current-current.current)*.08;
       if(Math.abs(target.current-current.current)<.0005)current.current=target.current;
@@ -140,12 +140,12 @@ export function Intro(){
       const an=analyser.current;
       if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}amp.current=Math.min(1,Math.sqrt(s/buf.length)*5)}
       setStage(s=>{const n=stageAt(current.current);return n===s?s:n});
-      if(current.current>=.995&&!leaving){leaving=true;{const r=voices.current.reveal;window.setTimeout(()=>setPhase('leaving'),r&&!r.paused&&isFinite(r.duration)?(r.duration-r.currentTime)*1000+600:1500)}}
+      if(current.current>=.995&&!leaving){leaving=true;{const r=voices.current.reveal;exitTimer=window.setTimeout(()=>setPhase('leaving'),r&&!r.paused&&isFinite(r.duration)?Math.min(650,Math.max(0,(r.duration-r.currentTime)*1000)):250)}}
       raf=requestAnimationFrame(loop);
     };
     raf=requestAnimationFrame(loop);
     return()=>{
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf);window.clearTimeout(exitTimer);
       window.removeEventListener('wheel',wheel);window.removeEventListener('touchstart',ts);
       window.removeEventListener('touchmove',tm);window.removeEventListener('keydown',key);
     };
@@ -159,7 +159,7 @@ export function Intro(){
   useEffect(()=>{
     if(phase!=='leaving')return;
     pauseAll();window.clearTimeout(unlockTimer.current);
-    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},2600);
+    const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},window.matchMedia('(prefers-reduced-motion: reduce)').matches?50:1450);
     return()=>window.clearTimeout(t);
   },[phase]);
 
