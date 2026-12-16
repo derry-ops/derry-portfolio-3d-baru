@@ -26,7 +26,7 @@ export function Intro(){
   const TOTAL=9;
   const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
   // highest scroll position allowed: the next stage only opens after the current voice-over has finished
-  const cap=()=>unlocked.current>=STAGES.length-1?1:STAGES[unlocked.current+1].at-.005;
+  const cap=()=>unlocked.current>=STAGES.length?1:STAGES[unlocked.current].at;
   const pauseAll=()=>Object.values(voices.current).forEach(a=>a.pause());
 
   // 1) scene + assets + loading counter
@@ -101,13 +101,15 @@ export function Intro(){
     const k=STAGES.findIndex(x=>x.id===id),a=voices.current[id],g=gain.current,ctx=actx.current;
     pauseAll();window.clearTimeout(unlockTimer.current);
     if(unlocked.current>k){setCanAdvance(true);return} // already heard: do not replay or lock again
-    const unlock=()=>{unlocked.current=Math.max(unlocked.current,k+1);setCanAdvance(true)};
+    const unlock=()=>{window.clearTimeout(unlockTimer.current);unlocked.current=Math.max(unlocked.current,k+1);setCanAdvance(true)};
     setCanAdvance(false);
-    if(!a||!g||!ctx){unlockTimer.current=window.setTimeout(unlock,2500);return}
-    g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(1,ctx.currentTime);
-    a.onended=unlock;a.currentTime=0;
-    a.play().catch(()=>{unlockTimer.current=window.setTimeout(unlock,1200)});
-    unlockTimer.current=window.setTimeout(unlock,(isFinite(a.duration)&&a.duration>0?a.duration:6)*1000+1500); // safety net
+    // Only an ended event releases a successfully playing voice line.
+    // If audio is unavailable, allow a short reading interval instead.
+    const fallback=()=>{window.clearTimeout(unlockTimer.current);unlockTimer.current=window.setTimeout(unlock,Math.max(2500,isFinite(a.duration)&&a.duration>0?a.duration*1000:4000))};
+    if(!a){unlockTimer.current=window.setTimeout(unlock,4000);return}
+    if(g&&ctx){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(1,ctx.currentTime)}
+    a.onended=unlock;a.onerror=fallback;a.currentTime=0;
+    a.play().catch(fallback);
   };
 
   // 3) virtual scroll: wheel, touch, keyboard
@@ -115,9 +117,10 @@ export function Intro(){
   useEffect(()=>{
     if(!live)return;
     const push=(d:number)=>{
-      if(!armed.current){if(d<=0)return;arm();}
+      if(!armed.current){if(d<=0)return;arm();setPhase('playing');return;}
+      // Discard input while the current line is speaking; never queue scroll.
+      if(unlocked.current<=stageAt(current.current)||unlocked.current<=stageAt(target.current))return;
       target.current=Math.min(cap(),Math.max(0,target.current+d));
-      setPhase(p=>p==='ready'&&target.current>0?'playing':p);
     };
     const wheel=(e:WheelEvent)=>{e.preventDefault();push(e.deltaY*.0006)};
     let ty=0;
@@ -140,7 +143,7 @@ export function Intro(){
       const an=analyser.current;
       if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}amp.current=Math.min(1,Math.sqrt(s/buf.length)*5)}
       setStage(s=>{const n=stageAt(current.current);return n===s?s:n});
-      if(current.current>=.995&&!leaving){leaving=true;{const r=voices.current.reveal;exitTimer=window.setTimeout(()=>setPhase('leaving'),r&&!r.paused&&isFinite(r.duration)?Math.min(650,Math.max(0,(r.duration-r.currentTime)*1000)):250)}}
+      if(current.current>=.995&&unlocked.current>=STAGES.length&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
       raf=requestAnimationFrame(loop);
     };
     raf=requestAnimationFrame(loop);
@@ -159,6 +162,7 @@ export function Intro(){
   useEffect(()=>{
     if(phase!=='leaving')return;
     pauseAll();window.clearTimeout(unlockTimer.current);
+    Object.values(voices.current).forEach(a=>{a.onended=null;a.onerror=null});
     const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},window.matchMedia('(prefers-reduced-motion: reduce)').matches?50:1450);
     return()=>window.clearTimeout(t);
   },[phase]);
@@ -177,7 +181,7 @@ export function Intro(){
           <p className={styles.counter}>{String(pct).padStart(3,'0')}<span>%</span></p>
           <div className={styles.track}><i style={{width:`${pct}%`}}/></div>
         </div>
-        {(phase==='ready'||playing)&&<button type="button" className={styles.entryPrompt} disabled={!black} onClick={()=>{arm();target.current=Math.max(target.current,.04);setPhase('playing')}}>
+        {(phase==='ready'||playing)&&<button type="button" className={styles.entryPrompt} disabled={!black} onClick={()=>{arm();setPhase('playing')}}>
           <span>CLICK TO ENTER THE PORTFOLIO</span><small>then scroll · sound on</small>
         </button>}
       </div>
