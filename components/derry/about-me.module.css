@@ -99,3 +99,4 @@
 @keyframes doomSkillReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .stage[data-orbit-visible='false'] .skillIconMotion::before{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.skillIconMotion,.skillIconMotion::before,.skillDescription:not([hidden]){animation:none!important;transform:none!important}.skillNode.active .skillIconMotion::before{opacity:.5}}
+@media(max-width:520px){.centerNav{padding-right:calc(max(8px,env(safe-area-inset-right)) + 50px)}}

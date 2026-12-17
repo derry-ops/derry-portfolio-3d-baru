@@ -211,3 +211,4 @@
   cursor:pointer;
 }
 .intro .hint:disabled { opacity:1; cursor:default; }
+.skip{right:calc(max(16px,env(safe-area-inset-right)) + 126px)}@media(max-width:820px){.skip{right:calc(max(8px,env(safe-area-inset-right)) + 52px)}}
