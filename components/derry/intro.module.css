@@ -190,3 +190,12 @@
 .doorSparks i{position:absolute;width:clamp(6px,1vw,16px);height:2px;border-radius:50%;background:#fff2bc;box-shadow:0 0 5px #ffb63d,0 0 10px #ff782b;opacity:0;animation:doorSpark .65s cubic-bezier(.15,.65,.45,1) both;}
 @keyframes doorSpark{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle)) scaleX(.4)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--angle)) scaleX(.15)}}
 @media(prefers-reduced-motion:reduce){.intro.leaving[data-stage='reveal'],.intro.leaving[data-stage='reveal'] .vortexTravel,.intro[data-stage='lock'][data-black='0'] .bulkhead{animation:none!important}.doorSparks{display:none}}
+
+@media (max-width:820px), (pointer:coarse) {
+  .intro[data-stage='impact'] .headline,
+  .intro[data-stage='lock'][data-black='0'] .bulkhead { animation:none; }
+  .intro[data-stage='reveal'] .portalCore { filter:none; }
+  .intro.leaving[data-stage='reveal'] .vortexTravel { animation-name:mobileTravel; }
+  .intro .scan { mix-blend-mode:normal; }
+}
+@keyframes mobileTravel { from { transform:scale(1) } to { transform:scale(1.65) } }

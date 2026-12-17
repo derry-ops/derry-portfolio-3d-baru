@@ -135,14 +135,21 @@ export function Intro(){
     window.addEventListener('touchmove',tm,{passive:false});
     window.addEventListener('keydown',key);
     let raf=0,exitTimer=0,leaving=false;const buf=new Uint8Array(128);
-    const loop=()=>{
-      current.current+=(target.current-current.current)*.08;
+    let lastTime=0,lastProgress=-1,lastStage=-1;
+    const loop=(now:number)=>{
+      const frames=lastTime?Math.min(50,now-lastTime)*.06:1;
+      lastTime=now;
+      current.current+=(target.current-current.current)*(1-Math.pow(.92,frames));
       if(Math.abs(target.current-current.current)<.0005)current.current=target.current;
-      root.current?.style.setProperty('--p',current.current.toFixed(4));
-      scene.current?.setProgress(current.current);
+      if(lastProgress!==current.current){
+        lastProgress=current.current;
+        root.current?.style.setProperty('--p',lastProgress.toFixed(4));
+        scene.current?.setProgress(lastProgress);
+      }
       const an=analyser.current;
       if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}amp.current=Math.min(1,Math.sqrt(s/buf.length)*5)}
-      setStage(s=>{const n=stageAt(current.current);return n===s?s:n});
+      const nextStage=stageAt(current.current);
+      if(nextStage!==lastStage){lastStage=nextStage;setStage(nextStage)}
       if(current.current>=.995&&unlocked.current>=STAGES.length&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
       raf=requestAnimationFrame(loop);
     };

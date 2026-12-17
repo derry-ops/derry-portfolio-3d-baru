@@ -52,9 +52,11 @@ function paint(s:Screen,mode:Mode,t:number){
 }
 
 export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  const mobile=window.matchMedia('(max-width:820px), (pointer:coarse)').matches;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.5));
   const actorRenderer=opts.actorCanvas?new THREE.WebGLRenderer({canvas:opts.actorCanvas,alpha:true,antialias:true}):null;
-  actorRenderer?.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  actorRenderer?.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.5));
   actorRenderer?.setClearColor(0x000000,0);
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x17110d);scene.fog=new THREE.Fog(0x17110d,20,46);
   const camera=new THREE.PerspectiveCamera(42,1,.1,100);
@@ -102,13 +104,20 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
   const onMove=(e:PointerEvent)=>{mx=e.clientX/window.innerWidth*2-1;my=-(e.clientY/window.innerHeight*2-1)};
   const resize=()=>{const w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;renderer.setSize(w,h,false);actorRenderer?.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   window.addEventListener('pointermove',onMove);window.addEventListener('resize',resize);resize();
+  let previous=0;
   const frame=(now:number)=>{
+    const frames=previous?Math.min(50,now-previous)*.06:1;
+    previous=now;
+    const ease=1-Math.pow(1-.065,frames);
+    // The opaque portal covers the room. Keep the foreground actor live.
+    const drawRoom=!mobile||!actorRenderer||mode!=='reveal';
     const t=now/1000;
-    if(t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
+    if(drawRoom&&t-last>.08){last=t;screens.forEach(s=>paint(s,mode,t))}
     const aim=THREE.MathUtils.smoothstep(p,0,.58);
-    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion=motion.matches;
     const hit=mode==='impact'&&!reducedMotion ? .65+.35*Math.sin(t*7)**2+Math.exp(-Math.max(0,t-impactAt)*3):0;
-    camera.position.set(mx*.18*(1-aim)+Math.sin(t*.65)*.22+Math.sin(t*49)*hit*.17,.5+.28*aim+my*.12+Math.cos(t*.5)*.10+Math.cos(t*41)*hit*.12,15-.65*aim);
+    const shake=mobile?0:hit;
+    camera.position.set(mx*.18*(1-aim)+Math.sin(t*.65)*.22+Math.sin(t*49)*shake*.17,.5+.28*aim+my*.12+Math.cos(t*.5)*.10+Math.cos(t*41)*shake*.12,15-.65*aim);
     camera.lookAt(0,.15+.75*aim,.2*aim);
     glow.color.set(mode==='impact'?0xff2a1a:0xff7a2a);glow.intensity=mode==='impact'?100+Math.sin(t*3)*12+hit*180:95;
     amp+=(opts.getAmp()-amp)*.35;
@@ -123,13 +132,13 @@ export function createTvaScene(canvas:HTMLCanvasElement,opts:Opts){
       const centerY=-1+2*(bottomGap+modelHeight/2)/height;
       const scale=halfH*2*(modelHeight/height)/2.1;
       const x=corner?(mode==='lock'?1:-1)*(1-2*Math.min(width*.15,125)/width):0;
-      actorX+=(x-actorX)*.065;actorY+=(centerY-actorY)*.065;actorScale+=(scale-actorScale)*.065;
+      actorX+=(x-actorX)*ease;actorY+=(centerY-actorY)*ease;actorScale+=(scale-actorScale)*ease;
       mm.position.set(actorX*halfH*camera.aspect,actorY*halfH+Math.sin(t*1.6)*.025,-distance).applyMatrix4(camera.matrixWorld);
       mm.rotation.y=mx*.22+Math.sin(t*.7)*.05;mm.rotation.z=Math.sin(t*9)*amp*.06;
       mm.visible=true;
       mm.scale.set(actorScale*(1-amp*.025),actorScale*(1+amp*.045),actorScale*(1-amp*.025));
     }
-    renderer.autoClear=true;renderer.render(scene,camera);
+    if(drawRoom){renderer.autoClear=true;renderer.render(scene,camera)}
     if(actorRenderer){actorRenderer.render(foreground,camera)}else{renderer.autoClear=false;renderer.clearDepth();renderer.render(foreground,camera)}
     raf=requestAnimationFrame(frame);
   };

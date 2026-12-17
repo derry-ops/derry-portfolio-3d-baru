@@ -171,3 +171,27 @@ html,body{background-color:#080b12;color-scheme:dark;overscroll-behavior-y:none}
 .report-coverflow .coverflow-card img{object-fit:contain}
 .report-coverflow .poster-caption{min-height:0}
 @media(max-width:680px){.report-coverflow .coverflow-stage{height:clamp(150px,48vw,290px)}.report-coverflow .coverflow-card{width:82%}}
+
+/* Keep controls reachable in short mobile embeds and above host overlays. */
+@media (max-width: 820px) {
+  .section-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: min(82vh, 560px);
+    max-height: min(82dvh, 560px);
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  .section-sheet-header { flex: none; }
+  .section-sheet-choices {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y pinch-zoom;
+    grid-auto-rows: max-content;
+    padding: 5px 5px calc(76px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block: 5px calc(76px + env(safe-area-inset-bottom, 0px));
+    margin-inline: -5px;
+  }
+}
