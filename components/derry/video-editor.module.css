@@ -44,12 +44,12 @@
 .shelfControls button:disabled { opacity: .25; }
 .shelfControls svg { width: 15px; height: 15px; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, calc((100% - 12px) / 2)); gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #ffffff30 transparent; padding: 4px 3px 10px; margin-inline: -3px; }
-.portraitRail { grid-auto-columns: minmax(0, calc((100% - 36px) / 4)); }
+.portraitRail { grid-auto-columns: minmax(0, calc((100% - 24px) / 3)); }
 .card { min-width: 0; display: block; text-align: left; border: 0; border-radius: 9px; background: transparent; padding: 0; scroll-snap-align: start; }
 .cardVisual { position: relative; isolation: isolate; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid #ffffff26; border-radius: 9px; background: #131a24; transition: border-color .2s; }
-.portraitRail .cardVisual { aspect-ratio: 3/4; }
+.portraitRail .cardVisual { aspect-ratio: 9/16; }
 .portraitRail .artwork img { object-position: center; }
-.rail:not(.portraitRail) .artwork[data-portrait='true'] img { object-fit: contain; }
+
 .cardShade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#0009,transparent 55%); }
 .cardPlay { display: grid; place-items: center; width: 34px; height: 34px; position: absolute; right: 8px; bottom: 8px; background: #090e16a8; color: #fff; border: 1px solid #ffffff9c; border-radius: 50%; transition: background .2s, color .2s; }
 .cardPlay svg { width: 20px; height: 20px; }

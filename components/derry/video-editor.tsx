@@ -10,7 +10,7 @@ type Video = {
   title: string;
   category: string;
   color: string;
-  cover?: string;
+  cover: string;
   portrait?: boolean;
 };
 
@@ -18,12 +18,12 @@ type Video = {
 const reels: Video[] = [
   {id:'1jWO_mhD-RTk9GkhVuRvImKFaSwFe9iHL',title:'Ecosystem',category:'Social media',color:'#385f46',cover:'/media/video-editor/ecosystem.webp',portrait:true},
   {id:'1SENjDgmDL5ypiyKNyyRYYvM0ZxqG3C-O',title:'Jualan Day',category:'Social media',color:'#913b43',cover:'/media/video-editor/jualan-day.webp',portrait:true},
-  {id:'1t9j1NG5PHgBerRX8RcRBoeNUl9WQDElN',title:'Family Day 2026',category:'Social media',color:'#65517f',portrait:true},
-  {id:'1s42R6znkpUcIP_cHF2phsjPs30zS3Voq',title:'Camping Kindy',category:'Social media',color:'#395b69',portrait:true},
+  {id:'1s42R6znkpUcIP_cHF2phsjPs30zS3Voq',title:'Camping Kindy',category:'Social media',color:'#395b69',cover:'/media/video-editor/camping-kindy.webp',portrait:true},
 ];
 const stories: Video[] = [
-  {id:'1LmornmiGfYNckfxoSRwLSC_vCb0MfIFq',title:'Life at MWS',category:'Company profile',color:'#405875'},
+  {id:'1hWfGQCY1XuoaXQ-mS5juLdC0w-fAsl5j',title:'Field Trip Kindy',category:'Social media',color:'#385f46',cover:'/media/video-editor/field-trip-kindy.webp',portrait:true},
   {id:'1DBGG2zJU7ZLHUYyjzBcAMlrUeZnhzfJ0',title:'Kick-off Week',category:'Video story',color:'#873737',cover:'/media/video-editor/kickoff.webp',portrait:true},
+  {id:'1MHYCtYA07Wve3PV-Y2Kb9duT3FtmW9zn',title:'Coming Soon',category:'Teaser',color:'#395b69',cover:'/media/video-editor/coming-soon.webp',portrait:true},
 ];
 const featured = reels[0];
 const driveView = (id: string) => `https://drive.google.com/file/d/${id}/view`;
@@ -41,10 +41,10 @@ function Arrow({left=false}:{left?:boolean}){
 function Artwork({video,hero=false}:{video:Video;hero?:boolean}){
   const [failed,setFailed]=useState(false);
   const [loaded,setLoaded]=useState(false);
-  const src=video.cover??`https://drive.google.com/thumbnail?id=${encodeURIComponent(video.id)}&sz=w800`;
+  const src=video.cover;
   return <div className={`${styles.artwork} ${hero?styles.heroArtwork:''}`} data-portrait={video.portrait?'true':undefined} style={{'--art-color':video.color} as CSSProperties} aria-hidden="true">
     {!loaded&&<div className={styles.artFallback}><FilmIcon/><span>{video.title}</span></div>}
-    {!failed&&<img src={src} alt="" loading={hero?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(true)} onError={()=>{setFailed(true);setLoaded(false)}} draggable={false}/>}
+    {!failed&&<img src={src} alt="" loading="eager" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(true)} onError={()=>{setFailed(true);setLoaded(false)}} draggable={false}/>}
   </div>;
 }
 
@@ -128,7 +128,7 @@ export function VideoEditor(){
       <div className={styles.heroNumber}>{String(reels.length+stories.length).padStart(2,'0')} <span>PROJECTS</span></div>
     </section>
     <Shelf title="Reels & social media" items={reels} portrait onPlay={play}/>
-    <Shelf title="Company & stories" items={stories} onPlay={play}/>
+    <Shelf title="Events & stories" items={stories} portrait onPlay={play}/>
     <a className={styles.library} href={collection} target="_blank" rel="noopener noreferrer">
       <span className={styles.libraryIcon}><FilmIcon/></span>
       <span className={styles.libraryText}><strong>Explore the full collection</strong><small>More video projects on Google Drive</small></span><span className={styles.libraryArrow} aria-hidden="true">↗</span>
