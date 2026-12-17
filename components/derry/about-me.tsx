@@ -1,6 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 import {useEffect,useRef,useState} from 'react';
+import WorldStory from './world-story';
 import styles from './about-me.module.css';
 import logos from './profile-logos.json';
 
@@ -132,7 +133,7 @@ export function AboutMe(){
       <div className={styles.bio} data-scroll-reveal="rise" data-scroll-delay="90"><h3>Derry Parmanto</h3><p className={styles.role}>Datawise &amp; Design</p><p>I am a creative professional with a focus on visual design, photography, video editing, audio production, and digital content development. I enjoy transforming ideas into engaging, meaningful, and visually compelling experiences.</p></div>
     </div>
     <div className={styles.profile}>
-      <div className={styles.toolbar} data-scroll-reveal="rise"><h3>Skills</h3><div className={styles.skillPlayback}><p>Explore each tool as it comes to life.</p><button type="button" className={styles.playbackButton} aria-pressed={autoPaused} onClick={()=>setAutoPaused(v=>!v)}>{autoPaused?'Resume autoplay':'Pause autoplay'}</button></div></div>
+      <div className={styles.toolbar} data-scroll-reveal="rise"><div style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:12}}><h3>Skills</h3><WorldStory/></div><div className={styles.skillPlayback}><p>Explore each tool as it comes to life.</p><button type="button" className={styles.playbackButton} aria-pressed={autoPaused} onClick={()=>setAutoPaused(v=>!v)}>{autoPaused?'Resume autoplay':'Pause autoplay'}</button></div></div>
       <div className={styles.stage} ref={stageRef} data-orbit-visible={orbitVisible?'true':'false'}>
         <div className={styles.orbitLine} aria-hidden="true"/>
         <div className={styles.portraitColumn} data-scroll-reveal="fade" data-scroll-delay="60">

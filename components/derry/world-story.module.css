@@ -1,0 +1,53 @@
+.launch {
+  display:inline-flex;align-items:center;gap:8px;border:0;border-radius:40px;
+  background:#cdff49;color:#100e14;padding:8px 14px;font:700 13px/1.2 Arial,sans-serif;
+  cursor:pointer;transition:transform .25s,background .25s;
+}
+.launch span{font-size:24px;transition:transform .5s}
+.launch:hover{transform:rotate(-2deg);background:#ffa3d7}
+.launch:hover span{transform:rotate(160deg)}
+:global(html):has(.viewer[open]),:global(body):has(.viewer[open]){overflow:hidden}
+.viewer {
+  position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:24px;
+  width:min(94vw,54dvh,440px);height:min(95dvh,174vw,780px);
+  max-height:none;max-width:none;overflow:hidden;color:#100d15;
+  container-type:size;font:400 16px/1.2 Arial,sans-serif;touch-action:pan-y;
+}
+.viewer::backdrop{background:#050411db;backdrop-filter:blur(12px)}
+.card{height:100%;display:flex;flex-direction:column;transition:background-color .4s}
+.track{display:flex;gap:1cqw;margin:4cqw 5cqw 1cqw}
+.track i{height:3px;flex:1;background:#0003;overflow:hidden;border-radius:5px}
+.track b{display:block;background:black;height:100%;transform-origin:left;animation:fill 7s linear forwards}
+.card header,.card footer{display:flex;align-items:center;gap:2cqw;padding:1.5cqw 5cqw;letter-spacing:.1em;font-size:3cqw}
+.card header strong{margin-right:auto}
+.card footer{justify-content:space-between;padding-bottom:4cqw}
+.card button{display:grid;place-items:center;width:10cqw;height:10cqw;color:inherit;
+  border:1.5px solid;border-radius:50%;background:transparent;font:700 5cqw Arial;cursor:pointer;padding:0}
+.card footer button,.card button:hover{background:#100d15;color:white;border-color:#100d15}
+.card button:disabled{opacity:.3}
+.card article{position:relative;flex:1;display:grid;grid-template-rows:56% 44%;min-height:0;isolation:isolate}
+.rays{position:absolute;inset:0 0 43%;overflow:hidden;z-index:-1;animation-play-state:inherit;
+  clip-path:polygon(0 11%,100% 0,100% 89%,0 100%)}
+.rays::before{content:"";position:absolute;inset:-55%;
+  background:repeating-conic-gradient(currentColor 0deg 9deg,transparent 9deg 18deg);
+  animation:spin 28s linear infinite;animation-play-state:inherit}
+.card figure{position:relative;height:94%;margin:auto;aspect-ratio:4/5;border:1.5cqw solid white;
+  box-shadow:1.6cqw 1.6cqw #100d15;animation:pop .6s cubic-bezier(.2,.85,.32,1.25)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.card img[src*="padel"]{object-position:center bottom}
+.card figure span{position:absolute;right:-10cqw;bottom:1cqw;color:#fcff44;font:bold 25cqw/.8 Arial;
+  -webkit-text-stroke:.6cqw #100d15;animation:spin 10s linear infinite;animation-play-state:inherit}
+.caption{align-self:center;text-align:center;padding:0 4cqw;animation:rise .45s both}
+.caption small,.caption a{display:inline-block;background:#100d15;color:white;padding:1.3cqw 3cqw;border-radius:50px;font:bold 3cqw/1.2 Arial}
+.caption small{text-transform:uppercase;letter-spacing:.12em}
+.card .caption h3{font:1000 12cqw/.95 Arial,sans-serif;letter-spacing:-.075em;color:inherit;margin:2cqw auto;text-wrap:balance}
+.card .caption p{font:600 4cqw/1.23 Arial;color:inherit;margin:0 auto;max-width:34ch;text-wrap:balance}
+.caption a{margin-top:2cqw;font-size:3.8cqw;text-decoration:none}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pop{from{scale:.65;rotate:-16deg}}
+@keyframes rise{from{translate:0 3cqw}}
+@media(prefers-reduced-motion:reduce){
+  .card figure,.card figure span,.rays::before,.caption{animation:none}
+  .card,.launch,.launch span{transition:none}
+}
