@@ -8,6 +8,8 @@ const stories = [
   ["kids", "The new arrival", "Meet Sky.", "Our newborn goes by Sky. And Alderaan just became a big brother.", "Alderaan smiling beside baby Sky", "#ff9fda", "#ed3824"],
   ["pool", "Dad mode", "Making waves.", "A little splash time with Alderaan.", "Derry and Alderaan in the pool", "#54edff", "#2342eb"],
   ["padel", "On court", "One more rally?", "When I put the camera down, I pick up a padel racket.", "Derry playing padel", "#d4ff38", "#007a58"],
+  ["crew", "Work friends", "My crew.", "These are the people I get to work with. I’m glad we got a photo together!", "Derry and two colleagues at an event", "#ffce39", "#ec3959"],
+  ["director", "A special thank you", "The best director.", "That’s my director in the middle. I couldn’t ask for a better person to lead us.", "Derry and a colleague with their director in the middle", "#69ffbd", "#8244ed"],
   ["camera", "Behind the lens", "My other view.", "Photography is how I hold on to moments like these.", "Derry taking photographs at an event", "#b49aff", "#5421e3"],
 ];
 
@@ -60,7 +62,7 @@ export default function WorldStory() {
         </header>
         <article key={photo} aria-live="polite" style={{animationPlayState:paused?"paused":"running"}}>
           <div className={s.rays} style={{color:ink}} aria-hidden="true"/>
-          <figure style={{transform:index%2?"rotate(4deg)":"rotate(-4deg)"}}>
+          <figure data-photo={photo} style={{transform:index%2?"rotate(4deg)":"rotate(-4deg)"}}>
             <img src={`/world/${photo}.webp`} alt={alt}/>
             <span style={{animationPlayState:paused?"paused":"running"}} aria-hidden="true">✳︎</span>
           </figure>
@@ -73,7 +75,7 @@ export default function WorldStory() {
         </article>
         <footer>
           <button type="button" disabled={!index} aria-label="Previous story" onClick={()=>move(-1)}>←</button>
-          <strong>0{index+1} / 05</strong>
+          <strong>0{index+1} / {String(stories.length).padStart(2,"0")}</strong>
           <button type="button" aria-label={last?"Replay":"Next story"} onClick={()=>last?open():move(1)}>{last?"↻":"→"}</button>
         </footer>
       </div>
