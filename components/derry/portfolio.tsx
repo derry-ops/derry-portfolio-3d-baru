@@ -10,6 +10,7 @@ import profileStyles from './about-me.module.css';
 import {AudioControl} from './audio';
 import {ContentBlock,External} from './content';
 import {Collapse,collapseBackdrop,playCollapseSound,stopCollapseSound} from './collapse';
+import WorldStory from './world-story';
 import {Intro} from './intro';
 
 // Keep the emblem in place; only its white halo reflects visited progress.
@@ -125,7 +126,10 @@ export default function Portfolio(){
       <div className="hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
         <p className="eyebrow"><span className="signal-dot"/> PORTFOLIO / SEMESTER 1</p><h1 className="gold-title">Derry<br/>Parmanto<span style={{color:'inherit'}}>.</span></h1>
         <p className="hero-lead">Four realities.<br className="desktop-break"/> One story.</p><p className="hero-description">My work in social media, design, professional learning, and event coverage at Millennia World School.</p>
-        <div className="hero-actions"><button className="primary-button" onClick={()=>go('social',0)}>Explore Portfolio <span aria-hidden="true">↗</span></button><a href="#scope" className="outline-button" onClick={e=>{e.preventDefault();go('scope',1)}}>View Scope of Work</a></div>
+        <div className="hero-actions">
+          <WorldStory/>
+          <a href="#highlights" className="outline-button" onClick={e=>{e.preventDefault();go('highlights',2)}}>View Highlights</a>
+        </div>
       </motion.div></div><div className="hero-caption" aria-hidden="true"><i/> THE MULTIVERSAL ARCHIVE <span>VOL. 01</span></div>
       <div className="hero-bottom"><nav className="realm-nav" aria-label="Four realities">{worlds.map((w,i)=><button key={w.id} type="button" onClick={()=>go(w.id,i)} style={{'--accent':w.accent} as CSSProperties}><span>{portfolio.chapters[i].n}</span><VisitEmblem visited={visited.includes(i)}/></button>)}</nav><div className="scroll-hint">SCROLL <span>↓</span></div></div>
     </section>
