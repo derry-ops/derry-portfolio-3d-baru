@@ -199,3 +199,24 @@
   .intro .scan { mix-blend-mode:normal; }
 }
 @keyframes mobileTravel { from { transform:scale(1) } to { transform:scale(1.65) } }
+
+.intro[data-phase='playing'] { touch-action:pinch-zoom; }
+.intro .hint {
+  z-index:10;
+  bottom:calc(42px + env(safe-area-inset-bottom, 0px));
+  min-height:44px;
+  padding:0 15px;
+  border:1px solid #d4b37c;
+  border-radius:24px;
+  background:#0a0c10ed;
+  color:#ffe4ac;
+  font-size:clamp(10px,2.9vw,12px);
+  font-weight:600;
+  letter-spacing:.1em;
+  cursor:pointer;
+}
+.intro .dialogue { bottom:max(calc(98px + env(safe-area-inset-bottom, 0px)),12vh); }
+@media(max-height:480px){
+  .intro .hint { bottom:calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .intro .dialogue { bottom:calc(64px + env(safe-area-inset-bottom, 0px)); }
+}

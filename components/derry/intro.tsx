@@ -24,9 +24,12 @@ export function Intro(){
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
   const TOTAL=9;
-  const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
-  // highest scroll position allowed: the next stage only opens after the current voice-over has finished
-  const cap=()=>unlocked.current>=STAGES.length?1:STAGES[unlocked.current].at;
+  const heard=useRef(new Set<string>());
+  const advance=()=>{
+    const index=stageAt(current.current);
+    if(stageAt(target.current)!==index)return;
+    target.current=STAGES[index+1]?.at??1;
+  };
   const pauseAll=()=>Object.values(voices.current).forEach(a=>a.pause());
 
   // 1) scene + assets + loading counter
@@ -98,37 +101,49 @@ export function Intro(){
     }catch{/* audio is optional */}
   };
   const speak=(id:string)=>{
-    const k=STAGES.findIndex(x=>x.id===id),a=voices.current[id],g=gain.current,ctx=actx.current;
-    pauseAll();window.clearTimeout(unlockTimer.current);
-    if(unlocked.current>k){setCanAdvance(true);return} // already heard: do not replay or lock again
-    const unlock=()=>{window.clearTimeout(unlockTimer.current);unlocked.current=Math.max(unlocked.current,k+1);setCanAdvance(true)};
-    setCanAdvance(false);
-    // Only an ended event releases a successfully playing voice line.
-    // If audio is unavailable, allow a short reading interval instead.
-    const fallback=()=>{window.clearTimeout(unlockTimer.current);unlockTimer.current=window.setTimeout(unlock,Math.max(2500,isFinite(a.duration)&&a.duration>0?a.duration*1000:4000))};
-    if(!a){unlockTimer.current=window.setTimeout(unlock,4000);return}
-    if(g&&ctx){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(1,ctx.currentTime)}
-    a.onended=unlock;a.onerror=fallback;a.currentTime=0;
-    a.play().catch(fallback);
+    pauseAll();
+    const audio=voices.current[id];
+    if(!audio||heard.current.has(id))return;
+    heard.current.add(id);
+    void audio.play().catch(()=>{/* Navigation is independent of playback. */});
   };
 
   // 3) virtual scroll: wheel, touch, keyboard
   const live=phase==='ready'||phase==='playing';
   useEffect(()=>{
     if(!live)return;
-    const push=(d:number)=>{
-      if(!armed.current){if(d<=0)return;arm();setPhase('playing');return;}
-      // Discard input while the current line is speaking; never queue scroll.
-      if(unlocked.current<=stageAt(current.current)||unlocked.current<=stageAt(target.current))return;
-      target.current=Math.min(cap(),Math.max(0,target.current+d));
+    const step=(direction:number)=>{
+      if(!armed.current){
+        if(direction>0){arm();setPhase('playing')}
+        return;
+      }
+      if(direction>0)advance();
+      else if(direction<0&&stageAt(target.current)===stageAt(current.current)){
+        target.current=STAGES[Math.max(0,stageAt(current.current)-1)].at;
+      }
     };
-    const wheel=(e:WheelEvent)=>{e.preventDefault();push(e.deltaY*.0006)};
-    let ty=0;
-    const ts=(e:TouchEvent)=>{ty=e.touches[0].clientY};
-    const tm=(e:TouchEvent)=>{e.preventDefault();const y=e.touches[0].clientY;push((ty-y)/(window.innerHeight*2.2));ty=y};
+    let lastWheel=-Infinity;
+    const wheel=(e:WheelEvent)=>{
+      if(e.ctrlKey||!e.deltaY)return;
+      e.preventDefault();
+      const now=performance.now();
+      if(now-lastWheel>180)step(e.deltaY);
+      lastWheel=now;
+    };
+    let startY:number|null=null;
+    const ts=(e:TouchEvent)=>{startY=e.touches.length===1?e.touches[0].clientY:null};
+    const tm=(e:TouchEvent)=>{
+      if(startY===null||e.touches.length!==1)return;
+      const delta=startY-e.touches[0].clientY;
+      if(Math.abs(delta)<32)return;
+      if(e.cancelable)e.preventDefault();
+      startY=null;
+      step(delta);
+    };
     const key=(e:KeyboardEvent)=>{
-      if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();push(.09)}
-      if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();push(-.09)}
+      if(e.target instanceof HTMLButtonElement&&[' ','Enter'].includes(e.key))return;
+      if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();step(1)}
+      if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)}
     };
     window.addEventListener('wheel',wheel,{passive:false});
     window.addEventListener('touchstart',ts,{passive:true});
@@ -150,7 +165,7 @@ export function Intro(){
       if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}amp.current=Math.min(1,Math.sqrt(s/buf.length)*5)}
       const nextStage=stageAt(current.current);
       if(nextStage!==lastStage){lastStage=nextStage;setStage(nextStage)}
-      if(current.current>=.995&&unlocked.current>=STAGES.length&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
+      if(current.current>=.995&&target.current===1&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
       raf=requestAnimationFrame(loop);
     };
     raf=requestAnimationFrame(loop);
@@ -168,7 +183,7 @@ export function Intro(){
 
   useEffect(()=>{
     if(phase!=='leaving')return;
-    pauseAll();window.clearTimeout(unlockTimer.current);
+    pauseAll();
     Object.values(voices.current).forEach(a=>{a.onended=null;a.onerror=null});
     const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},window.matchMedia('(prefers-reduced-motion: reduce)').matches?50:1450);
     return()=>window.clearTimeout(t);
@@ -206,6 +221,6 @@ export function Intro(){
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
     {phase==='playing'&&(s.id==='lock'||s.id==='reveal')&&<aside key={s.id} className={`${styles.dialogue} ${s.id==='reveal'?styles.dialogueLeft:styles.dialogueRight}`} aria-live="polite"><strong>Miss Minutes</strong><p>{s.id==='lock'?'Lockdown protocol engaged. Authorised visitor detected: access granted.':'The archive is ready. Welcome to the multiverse!'}</p></aside>}
-    {phase==='playing'&&<div className={styles.hint} aria-hidden="true"><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</div>}
+    {phase==='playing'&&<button type="button" className={styles.hint} onClick={advance}>SCROLL ↓ · TAP TO CONTINUE</button>}
   </div>;
 }
