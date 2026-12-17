@@ -38,6 +38,7 @@ export type Block = {
   items?: Pair[];
   trello?: TrelloWorkLog;
   lensflow?: boolean;
+  videoEditor?: boolean;
 };
 export type Chapter = {n:string; c:string; logo:string; blocks:Block[]};
 const sourcePortfolio = raw as unknown as {name:string;school:string;period:string;background:string;links:Pair[];chapters:Chapter[]};
@@ -52,6 +53,11 @@ const normalize = (value:string) => value.trim().toLowerCase();
 export const portfolio = {
   ...sourcePortfolio,
   chapters: sourcePortfolio.chapters.map(chapter => {
+    // Keep the original YouTube IDs in the source JSON; replace only the Scope video view.
+    if(normalize(chapter.n)==='scope') return {...chapter,blocks:chapter.blocks.map(block=>
+      ['video','video editor'].includes(normalize(block.h))
+        ? {...block,h:'Video Editor',videoEditor:true}
+        : block)};
     if(normalize(chapter.n)!=='highlights') return chapter;
     let blocks = chapter.blocks;
     for(const activity of reportedActivities){
