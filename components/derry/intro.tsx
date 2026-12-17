@@ -24,12 +24,9 @@ export function Intro(){
   const scene=useRef<ReturnType<typeof import('./tva-scene').createTvaScene>|null>(null);
   const voices=useRef<Record<string,HTMLAudioElement>>({}),analyser=useRef<AnalyserNode|null>(null),gain=useRef<GainNode|null>(null),actx=useRef<AudioContext|null>(null);
   const TOTAL=9;
-  const heard=useRef(new Set<string>());
-  const advance=()=>{
-    const index=stageAt(current.current);
-    if(stageAt(target.current)!==index)return;
-    target.current=STAGES[index+1]?.at??1;
-  };
+  const unlocked=useRef(0),unlockTimer=useRef(0);const [canAdvance,setCanAdvance]=useState(true);
+  // highest scroll position allowed: the next stage only opens after the current voice-over has finished
+  const cap=()=>unlocked.current>=STAGES.length?1:STAGES[unlocked.current].at;
   const pauseAll=()=>Object.values(voices.current).forEach(a=>a.pause());
 
   // 1) scene + assets + loading counter
@@ -91,81 +88,84 @@ export function Intro(){
   },[phase]);
 
   // audio: must be created from a click/key (browser autoplay rules)
+  const player=useRef<HTMLAudioElement|null>(null);
   const arm=()=>{
     if(armed.current)return;armed.current=true;
+    player.current=voices.current.detect;
     try{
       const AC=window.AudioContext||(window as unknown as {webkitAudioContext:typeof AudioContext}).webkitAudioContext;
-      const ctx=new AC();actx.current=ctx;void ctx.resume();
+      const ctx=new AC();actx.current=ctx;void ctx.resume().catch(()=>{});
       const an=ctx.createAnalyser(),g=ctx.createGain();an.fftSize=256;an.connect(g);g.connect(ctx.destination);analyser.current=an;gain.current=g;
-      Object.values(voices.current).forEach(a=>ctx.createMediaElementSource(a).connect(an));
-    }catch{/* audio is optional */}
+      ctx.createMediaElementSource(voices.current.detect).connect(an);
+    }catch{/* Native audio still works without the analyser. */}
+    // Start on the user gesture, then reuse the same media element on mobile.
+    speak('detect');
   };
   const speak=(id:string)=>{
-    pauseAll();
-    const audio=voices.current[id];
-    if(!audio||heard.current.has(id))return;
-    heard.current.add(id);
-    void audio.play().catch(()=>{/* Navigation is independent of playback. */});
+    const k=STAGES.findIndex(x=>x.id===id),a=player.current;
+    window.clearTimeout(unlockTimer.current);
+    if(a){a.onended=null;a.onerror=null;a.pause()}
+    if(unlocked.current>k){setCanAdvance(true);return}
+    setCanAdvance(false);
+    const unlock=()=>{
+      window.clearTimeout(unlockTimer.current);
+      if(a){a.onended=null;a.onerror=null}
+      unlocked.current=Math.max(unlocked.current,k+1);
+      setCanAdvance(true);
+    };
+    // Never block the intro indefinitely if playback stalls or is denied.
+    const duration=voices.current[id]?.duration??0;
+    const wait=Number.isFinite(duration)&&duration>0?duration*1000:6000;
+    unlockTimer.current=window.setTimeout(unlock,wait+2000);
+    if(!a)return;
+    if(a.getAttribute('src')!==VO[id])a.src=VO[id];
+    a.currentTime=0;
+    a.onended=unlock;
+    if(actx.current?.state==='suspended')void actx.current.resume().catch(()=>{});
+    void a.play().catch(()=>{
+      if(a.onended!==unlock)return;
+      window.clearTimeout(unlockTimer.current);
+      unlockTimer.current=window.setTimeout(unlock,wait);
+    });
   };
 
   // 3) virtual scroll: wheel, touch, keyboard
   const live=phase==='ready'||phase==='playing';
   useEffect(()=>{
     if(!live)return;
-    const step=(direction:number)=>{
-      if(!armed.current){
-        if(direction>0){arm();setPhase('playing')}
-        return;
-      }
-      if(direction>0)advance();
-      else if(direction<0&&stageAt(target.current)===stageAt(current.current)){
-        target.current=STAGES[Math.max(0,stageAt(current.current)-1)].at;
-      }
+    const push=(d:number)=>{
+      if(!armed.current){if(d<=0)return;arm();setPhase('playing');return;}
+      // Discard input while the current line is speaking; never queue scroll.
+      if(unlocked.current<=stageAt(current.current)||unlocked.current<=stageAt(target.current))return;
+      target.current=Math.min(cap(),Math.max(0,target.current+d));
     };
-    let lastWheel=-Infinity;
-    const wheel=(e:WheelEvent)=>{
-      if(e.ctrlKey||!e.deltaY)return;
-      e.preventDefault();
-      const now=performance.now();
-      if(now-lastWheel>180)step(e.deltaY);
-      lastWheel=now;
-    };
-    let startY:number|null=null;
-    const ts=(e:TouchEvent)=>{startY=e.touches.length===1?e.touches[0].clientY:null};
-    const tm=(e:TouchEvent)=>{
-      if(startY===null||e.touches.length!==1)return;
-      const delta=startY-e.touches[0].clientY;
-      if(Math.abs(delta)<32)return;
-      if(e.cancelable)e.preventDefault();
-      startY=null;
-      step(delta);
-    };
+    const wheel=(e:WheelEvent)=>{e.preventDefault();push(e.deltaY*.0006)};
+    let ty=0;
+    const ts=(e:TouchEvent)=>{ty=e.touches[0].clientY};
+    const tm=(e:TouchEvent)=>{e.preventDefault();const y=e.touches[0].clientY;push((ty-y)/(window.innerHeight*2.2));ty=y};
     const key=(e:KeyboardEvent)=>{
       if(e.target instanceof HTMLButtonElement&&[' ','Enter'].includes(e.key))return;
-      if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();step(1)}
-      if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)}
+      if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();push(.09)}
+      if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();push(-.09)}
     };
     window.addEventListener('wheel',wheel,{passive:false});
     window.addEventListener('touchstart',ts,{passive:true});
     window.addEventListener('touchmove',tm,{passive:false});
     window.addEventListener('keydown',key);
     let raf=0,exitTimer=0,leaving=false;const buf=new Uint8Array(128);
-    let lastTime=0,lastProgress=-1,lastStage=-1;
+    let previous=0;
     const loop=(now:number)=>{
-      const frames=lastTime?Math.min(50,now-lastTime)*.06:1;
-      lastTime=now;
+      const frames=previous?Math.min(50,now-previous)*.06:1;
+      previous=now;
+      const before=current.current;
       current.current+=(target.current-current.current)*(1-Math.pow(.92,frames));
       if(Math.abs(target.current-current.current)<.0005)current.current=target.current;
-      if(lastProgress!==current.current){
-        lastProgress=current.current;
-        root.current?.style.setProperty('--p',lastProgress.toFixed(4));
-        scene.current?.setProgress(lastProgress);
-      }
+      if(before!==current.current)root.current?.style.setProperty('--p',current.current.toFixed(4));
+      if(before!==current.current)scene.current?.setProgress(current.current);
       const an=analyser.current;
       if(an){an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}amp.current=Math.min(1,Math.sqrt(s/buf.length)*5)}
-      const nextStage=stageAt(current.current);
-      if(nextStage!==lastStage){lastStage=nextStage;setStage(nextStage)}
-      if(current.current>=.995&&target.current===1&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
+      if(stageAt(before)!==stageAt(current.current))setStage(stageAt(current.current));
+      if(current.current>=.995&&unlocked.current>=STAGES.length&&!leaving){leaving=true;exitTimer=window.setTimeout(()=>setPhase('leaving'),250)}
       raf=requestAnimationFrame(loop);
     };
     raf=requestAnimationFrame(loop);
@@ -178,12 +178,12 @@ export function Intro(){
 
   useEffect(()=>{ // each stage: switch screens + play its voice line
     const id=STAGES[stage].id;scene.current?.setMode(id as Mode);
-    if(phase==='playing')speak(id);
+    if(phase==='playing'&&(stage!==0||unlocked.current>0))speak(id);
   },[stage,phase==='playing']); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(()=>{
     if(phase!=='leaving')return;
-    pauseAll();
+    pauseAll();window.clearTimeout(unlockTimer.current);
     Object.values(voices.current).forEach(a=>{a.onended=null;a.onerror=null});
     const t=window.setTimeout(()=>{setPhase('done');window.scrollTo({top:0,behavior:'instant'})},window.matchMedia('(prefers-reduced-motion: reduce)').matches?50:1450);
     return()=>window.clearTimeout(t);
@@ -221,6 +221,6 @@ export function Intro(){
       <div className={styles.doorStatus}><b>LOCKDOWN</b><small>ARCHIVE ACCESS AUTHORISED</small></div>
     </div>
     {phase==='playing'&&(s.id==='lock'||s.id==='reveal')&&<aside key={s.id} className={`${styles.dialogue} ${s.id==='reveal'?styles.dialogueLeft:styles.dialogueRight}`} aria-live="polite"><strong>Miss Minutes</strong><p>{s.id==='lock'?'Lockdown protocol engaged. Authorised visitor detected: access granted.':'The archive is ready. Welcome to the multiverse!'}</p></aside>}
-    {phase==='playing'&&<button type="button" className={styles.hint} onClick={advance}>SCROLL ↓ · TAP TO CONTINUE</button>}
+    {phase==='playing'&&<button type="button" className={styles.hint} disabled={!canAdvance} onClick={()=>{target.current=cap()}}><i/> {canAdvance?'SCROLL ↓':'MISS MINUTES IS SPEAKING…'}</button>}
   </div>;
 }
