@@ -8,7 +8,7 @@ const stories = [
   ["kids", "The new arrival", "Meet Sky.", "Our newborn goes by Sky. And Alderaan just became a big brother.", "Alderaan smiling beside baby Sky", "#ff9fda", "#ed3824"],
   ["pool", "Dad mode", "Making waves.", "A little splash time with Alderaan.", "Derry and Alderaan in the pool", "#54edff", "#2342eb"],
   ["padel", "On court", "One more rally?", "When I put the camera down, I pick up a padel racket.", "Derry playing padel", "#d4ff38", "#007a58"],
-  ["crew", "Work friends", "My crew.", "These are the people I get to work with. I’m glad we got a photo together!", "Derry and two colleagues at an event", "#ffce39", "#ec3959"],
+  ["colleagues", "At work", "My colleagues.", "I’m grateful to work alongside these two.", "Derry and two colleagues at an event", "#ffce39", "#ec3959"],
   ["director", "A special thank you", "The best director.", "That’s my director in the middle. I couldn’t ask for a better person to lead us.", "Derry and a colleague with their director in the middle", "#69ffbd", "#8244ed"],
   ["camera", "Behind the lens", "My other view.", "Photography is how I hold on to moments like these.", "Derry taking photographs at an event", "#b49aff", "#5421e3"],
 ];

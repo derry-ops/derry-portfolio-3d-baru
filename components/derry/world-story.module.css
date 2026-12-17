@@ -51,6 +51,6 @@
   .card figure,.card figure span,.rays::before,.caption{animation:none}
   .card,.launch,.launch span{transition:none}
 }
-.card figure[data-photo="crew"]{width:86%;height:auto;aspect-ratio:1060/600}
+.card figure[data-photo="colleagues"]{width:86%;height:auto;aspect-ratio:1060/600}
 .card figure[data-photo="director"]{aspect-ratio:1}
-.card figure[data-photo="crew"] span,.card figure[data-photo="director"] span{right:-6cqw;bottom:-7cqw;font-size:19cqw}
+.card figure[data-photo="colleagues"] span,.card figure[data-photo="director"] span{right:-6cqw;bottom:-7cqw;font-size:19cqw}
