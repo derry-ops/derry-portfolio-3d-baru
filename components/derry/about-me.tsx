@@ -47,8 +47,8 @@ export function stopRevealSound(){finishReveal?.()}
 function playRevealSound(effect: HTMLAudioElement){
   stopRevealSound();
   const music=document.querySelector<HTMLAudioElement>('audio[src="/audio/backsound.mp3"]');
-  const previousVolume=music?.volume ?? .45;
-  const duckedVolume=Math.min(previousVolume,.10);
+  const previousVolume=music?.volume ?? .80;
+  const duckedVolume=Math.min(previousVolume,.35);
   let timeout:number|undefined;
   const finish=()=>{
     if(finishReveal!==finish)return;

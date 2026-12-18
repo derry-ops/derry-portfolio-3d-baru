@@ -5,7 +5,8 @@ export function AudioControl(){
   const [playing,setPlaying]=useState(false); const [error,setError]=useState(false);
   function play(){const el=audio.current;if(!el||intentional.current||!el.paused)return;el.play().then(()=>{setError(false);}).catch(()=>{/* browser may require a gesture */});}
   useEffect(()=>{
-    const el=audio.current;if(!el)return;el.volume=.45;el.loop=true;
+    const el=audio.current;if(!el)return;/* The soundtrack file is already attenuated by 12 dB for mobile browsers. */
+    el.volume=.80;el.loop=true;
     const kick=(event:Event)=>{if(event.target instanceof Element&&event.target.closest('.audio-toggle'))return;if(el.paused&&!intentional.current&&!started.current)play();};
     play(); window.addEventListener('pointerdown',kick);window.addEventListener('click',kick);window.addEventListener('touchend',kick,{passive:true});window.addEventListener('keydown',kick);
     return ()=>{window.removeEventListener('pointerdown',kick);window.removeEventListener('click',kick);window.removeEventListener('touchend',kick);window.removeEventListener('keydown',kick);};

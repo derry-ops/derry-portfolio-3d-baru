@@ -18,7 +18,7 @@ export function playCollapseSound(){
   const effect=document.getElementById('collapse-effect');
   if(!(effect instanceof HTMLAudioElement))return;
   const music=document.querySelector<HTMLAudioElement>('audio[src="/audio/backsound.mp3"]');
-  const previousVolume=music?.volume ?? .45;
+  const previousVolume=music?.volume ?? .80;
   let timeout:number|undefined;
   const finish=()=>{
     if(endEffect!==finish)return;
@@ -31,7 +31,7 @@ export function playCollapseSound(){
     if(music){try{music.volume=previousVolume}catch{}}
   };
   endEffect=finish;
-  if(music){try{music.volume=Math.min(previousVolume,.10)}catch{}}
+  if(music){try{music.volume=Math.min(previousVolume,.35)}catch{}}
   effect.addEventListener('ended',finish,{once:true});
   effect.addEventListener('error',finish,{once:true});
   timeout=window.setTimeout(finish,5500);

@@ -42,13 +42,13 @@
 @media(prefers-reduced-motion:reduce){.maskedPortrait,.softwareLogo,.numberLine{transition:none!important}.revealGlow,.revealHalo{animation:none!important;opacity:0!important}.numberLine{transform:scaleX(1)}}
 
 /* Centered global navigation; no brand, no extra cards. */
-.centerHeader{position:sticky;top:0;z-index:10;background:rgba(8,13,14,.92);border-bottom:1px solid #ffffff1c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.centerHeader{position:sticky;top:0;z-index:10;background:rgba(8,13,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .centerNav{display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,42px);padding:0 20px;min-height:60px;max-width:1100px;margin:0 auto}
 .centerNav a{display:block;position:relative;padding:19px 0;color:#c4cdc8;font:500 13px/1.45 Poppins,Inter,system-ui,sans-serif;text-align:center;white-space:nowrap;text-decoration:none;transition:color .2s}
 .centerNav a:hover,.centerNav a[aria-current="location"]{color:#e8c575}
-.centerNav a[aria-current="location"]:after{content:'';position:absolute;height:1px;left:0;right:0;bottom:11px;background:#e8c575}
+
 .centerProgress{height:2px;background:transparent;overflow:hidden}.centerProgress i{display:block;height:100%;background:#81dfad;transition:width .35s ease}
-@media(max-width:640px){.centerNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 9px;max-width:410px;padding:7px 13px;min-height:0}.centerNav a{padding:8px 0;font-size:11px}.centerNav a[aria-current="location"]:after{bottom:3px;left:12%;right:12%}}
+@media(max-width:640px){.centerNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 9px;max-width:410px;padding:7px 13px;min-height:0}.centerNav a{padding:8px 0;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.centerProgress i,.centerNav a{transition:none!important}}
 
 /* V38: calm motion on the icon only; text and orbit anchors never drift. */
@@ -100,3 +100,7 @@
 .stage[data-orbit-visible='false'] .skillIconMotion::before{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.skillIconMotion,.skillIconMotion::before,.skillDescription:not([hidden]){animation:none!important;transform:none!important}.skillNode.active .skillIconMotion::before{opacity:.5}}
 @media(max-width:520px){.centerNav{padding-right:calc(max(8px,env(safe-area-inset-right)) + 50px)}}
+
+/* Active navigation is indicated by text color, not an underline. */
+.centerNav a:focus:not(:focus-visible){outline:none}
+.centerNav a:focus-visible{outline:2px solid #81dfad;outline-offset:2px;border-radius:3px}

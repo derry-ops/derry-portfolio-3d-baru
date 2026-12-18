@@ -106,7 +106,19 @@ export default function Portfolio(){
     return()=>window.removeEventListener('keydown',closeOnEscape);
   },[image]);
   useEffect(()=>{if(!showCollapse&&!image)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old}},[showCollapse,image]);
-  const go=(id:string,index?:number)=>{if(index!==undefined)mark(index);setCurrent(id);document.getElementById(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});try{history.replaceState(null,'',`#${id}`)}catch{/* iframe may restrict */}};
+  const go=(id:string,index?:number)=>{
+    if(index!==undefined)mark(index);
+    setCurrent(id);
+    const target=document.getElementById(id);
+    if(target){
+      // Scroll only this page, not any surrounding preview iframe or host page.
+      const padding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+      const margin=parseFloat(getComputedStyle(target).scrollMarginTop)||0;
+      const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-padding-margin);
+      window.scrollTo({top,behavior:reduced?'instant':'smooth'});
+    }
+    try{history.replaceState(null,'',`#${id}`)}catch{/* iframe may restrict */}
+  };
   const reset=()=>{stopRevealSound();stopCollapseSound();skipMark.current=true;setShowCollapse(false);setVisited([]);setCurrent('home');setIntroRun(n=>n+1);window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#home')}catch{}window.setTimeout(()=>{skipMark.current=false},200)};
   const openImage=(src:string,alt:string)=>{lastFocused.current=document.activeElement as HTMLElement;setImage({src,alt})};
   const closeCollapse=()=>{stopCollapseSound();setShowCollapse(false);window.setTimeout(()=>collapseTrigger.current?.focus(),30)};
