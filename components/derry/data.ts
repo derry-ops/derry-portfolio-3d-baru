@@ -30,6 +30,7 @@ export type Block = {
   videos?: string[];
   badges?: Pair[];
   certificates?: Pair[];
+  featuredAward?: {title:string;distinction:string;period:string;reward:string;media:Pair[]};
   photos?: string[];
   photoSections?: PhotoSection[];
   albums?: AlbumCard[];

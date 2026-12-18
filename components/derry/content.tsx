@@ -5,6 +5,7 @@ import type {AlbumCard, Block, Pair} from './data';
 import {TrelloLog} from './trello-log';
 import {LensFlow} from './lensflow';
 import {VideoEditor} from './video-editor';
+import {AchievementShowcase,AchievementFlow} from './achievement-showcase';
 export function Counter({value}:{value:string}){
   const [display,setDisplay]=useState(value);
   useEffect(()=>{
@@ -133,6 +134,7 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
   if(block.videoEditor) return <VideoEditor/>;
   const images=block.imgs??[];const posterGallery=block.h==='Story Time & Studio Hour'&&images.length>0;const placeholders=Math.max(0,(block.ph??0)-images.length);
   return <div className="content-block"><div className="block-head" data-scroll-reveal="rise" data-scroll-delay="70"><h3>{block.h}</h3>{block.p&&<p>{block.p}</p>}</div>
+    {block.featuredAward&&<AchievementShowcase award={block.featuredAward} onImage={onImage}/>}
     {block.stats&&<div className="stat-grid">{block.stats.map(([value,label],i)=><div data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="stat" key={label}><strong><Counter value={value}/></strong><span>{label}</span></div>)}</div>}
     {block.pdf&&<PassionPhotoCoverflow report poster title={block.h} photos={Array.from({length:13},(_,i)=>`/media/semester-1/page-${String(i+1).padStart(2,"0")}.webp`)} labels={Array.from({length:13},(_,i)=>`Report · Page ${i+1} of 13`)} onImage={onImage}/>}
     {block.items&&<ul className="work-log" data-scroll-reveal="fade">{block.items.map(([title,status])=><li key={title}><span>{title}</span><small>{status}</small></li>)}</ul>}
@@ -147,7 +149,8 @@ export function ContentBlock({block,onImage}:{block:Block;onImage:(src:string,al
     {block.videos&&<MediaPreview key={block.h+'videos'} items={block.videos.map((id,i)=>[`Video ${i+1}`,id])} kind="video"/>}
     {block.albums&&<AlbumSlider albums={block.albums} onImage={onImage}/>}
     {block.photoSections&&<div className="passion-sections">{block.photoSections.map(section=><section className="passion-subsection" key={section.title}><div className="passion-subhead"><h4>{section.title}</h4>{section.subtitle&&<p>{section.subtitle}</p>}</div><PassionPhotoCoverflow photos={section.photos} title={section.title} onImage={onImage}/></section>)}</div>}
-    {block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
+    {block.featuredAward&&block.certificates&&<section className="achievement-training" aria-label="Certificates and training"><header><span>PROFESSIONAL GROWTH</span><h4>Certificates &amp; Training</h4><p>Explore the learning and milestones behind my professional journey.</p></header><AchievementFlow items={block.certificates} title="Certificates and training" onImage={onImage}/></section>}
+    {!block.featuredAward&&block.certificates&&<section className="certificate-gallery" aria-label="Certificates"><h4>Certificates & Training</h4><div className="certificate-grid">{block.certificates.map(([label,src],i)=><button type="button" key={src} className="certificate-card" data-scroll-reveal="rise" data-scroll-delay={(i%2)*70} onClick={()=>onImage(src,label)}><img src={src} alt={label} loading="lazy"/><span>{label}</span><small>View certificate ↗</small></button>)}</div></section>}
     {block.badges&&<div className="badge-grid">{block.badges.map(([label,src],i)=><button key={label} data-scroll-reveal="rise" data-scroll-delay={(i%3)*55} className="badge-item" onClick={()=>onImage(src,label)}><img src={src} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{label}</span></button>)}</div>}
     {posterGallery&&<PassionPhotoCoverflow key={block.h} poster title="Studio Hour" photos={images.map(item=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(typeof item==='string'?item:item[1])}&sz=w1600`)} labels={images.map((item,i)=>typeof item==='string'?`Poster ${i+1}`:item[0])} onImage={onImage}/>}
     {posterGallery&&<section className="passion-subsection"><div className="passion-subhead"><h4>Story Time</h4><p>Semester I · 2026</p></div><PassionPhotoCoverflow poster title="Story Time" photos={Array.from({length:14},(_,i)=>`/images/storytime/${String(i+1).padStart(2,'0')}.webp`)} labels={Array.from({length:14},(_,i)=>`Story Time · ${i+1}`)} onImage={onImage}/></section>}

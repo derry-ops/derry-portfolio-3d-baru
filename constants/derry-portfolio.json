@@ -753,20 +753,19 @@
             [
               "Training Modules Completed — Mentoring for Growth",
               "/media/certificates/certificate-4.jpg"
-            ],
-            [
-              "Additional Certificate 1",
-              "/media/certificates/additional-certificate-1.jpg"
-            ],
-            [
-              "Additional Certificate 2",
-              "/media/certificates/additional-certificate-2.jpg"
-            ],
-            [
-              "Additional Certificate 3",
-              "/media/certificates/additional-certificate-3.jpg"
             ]
-          ]
+          ],
+          "featuredAward": {
+            "title": "Millennia Excellence Award",
+            "distinction": "Best Performing Employee of the Year",
+            "period": "Academic Year 2025/2026",
+            "reward": "A trip to Japan",
+            "media": [
+              ["Millennia Excellence Award — Official Certificate", "/media/certificates/additional-certificate-1.jpg"],
+              ["Millennia Excellence Award — Group Photo", "/media/certificates/additional-certificate-2.jpg"],
+              ["Millennia Excellence Award — Award Presentation", "/media/certificates/additional-certificate-3.jpg"]
+            ]
+          }
         },
         {
           "h": "Projects & Courses",
